@@ -1,5 +1,5 @@
 const mem={};const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const opt=Object.assign({music:2,sfx:3,amb:2,detail:1,sens:2},store.get('fb-opt'));
+const opt=Object.assign({music:2,sfx:3,amb:2,detail:1,sens:2,fx:1},store.get('fb-opt'));
 let AC,slot=1,kills=0,time=0,shot=null,mode='title',rad=6,auto=0,note=0;
 function beep(f,d,v,type='triangle'){if(!AC||!v)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v*.04,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
 const sfx=(f,d,t)=>beep(f,d,opt.sfx,t);
@@ -24,7 +24,7 @@ const clockText=t=>Math.floor(t/60)+' min '+Math.floor(t%60)+' s';
 function slots(){menu('Saves','Escolha um espaço.',[1,2,3].map(n=>{const d=store.get('fb-'+n);return[d?`Save ${n}: ${d.lit.length} de 5 faróis, ${clockText(d.time)}`:`Save ${n}: novo jogo`,()=>d?saved(n):load(n)]}).concat([['Voltar',title]]))}
 function saved(n){menu('Save '+n,'O que fazer com este save?',[['Continuar',()=>load(n)],['Apagar e começar de novo',()=>{store.set('fb-'+n,null);load(n)}],['Voltar',slots]])}
 function options(back){const names=['desligado','baixo','médio','alto'],item=(label,key,vals,max)=>[`${label}: ${vals[opt[key]]}`,()=>{opt[key]=(opt[key]+1)%max;store.set('fb-opt',opt);quality();gx=1e9;for(const [key,k] of chunks){drop(k);chunks.delete(key)}options(back)}];
-menu('Opções','Toque para trocar.',[item('Música','music',names,4),item('Efeitos','sfx',names,4),item('Ambiente','amb',names,4),item('Detalhes','detail',['baixo','médio','alto'],3),item('Câmera','sens',['lenta','suave','normal','rápida'],4),['Voltar',back]])}
+menu('Opções','Toque para trocar.',[item('Música','music',names,4),item('Efeitos','sfx',names,4),item('Ambiente','amb',names,4),item('Detalhes','detail',['baixo','médio','alto'],3),item('Efeitos visuais','fx',['desligados','ligados'],2),item('Câmera','sens',['lenta','suave','normal','rápida'],4),['Voltar',back]])}
 function paint(b,l){b.lit=l;b.top.material.color.set(l?0xffb347:0x3a3f55);b.top.material.emissive.set(l?0xaa5500:0);b.ray.material.color.set(l?0xffc060:0x8fd8ff)}
 function load(n){slot=n;const d=store.get('fb-'+n),lit=d?d.lit:[];kills=d?d.kills:0;time=d?d.time:0;upg=Object.assign({},d&&d.upg);inv=Object.assign({maca:2,elixir:1},d&&d.inv);chests=new Set(d&&d.cx);quest=(d&&d.qm)||0;anciaMorta=!!(d&&d.an);mata=Object.assign({g:0,r:0,b:0,i:0},d&&d.mt);mata.c=[...(d&&d.mt&&d.mt.c||[0,0,0])];raioOnda=0;onda.visible=false;invul=0;for(const s of tiros)s.m.visible=false;fimConversa();found=new Set(d&&d.fd);done=new Set(d&&d.cl);climb=perch=lock=null;gliding=tired=false;em=(d&&d.em)||0;hp=maxHp();st=maxSt();slam=false;slow=0;vy=0;swing=dash=0;
 const x=d?d.x:MAPA[0].x,z=d?d.z:MAPA[0].z+10;P.position.set(x,H(x,z),z);beacons.forEach((b,i)=>paint(b,lit.includes(i)));

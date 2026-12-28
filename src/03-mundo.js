@@ -1,4 +1,4 @@
-const SZ=128,ground=new T.MeshLambertMaterial({vertexColors:true,flatShading:true}),leaf=sway(new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),'max(position.y+1.,0.)*.05'),cy=(a,b,h)=>new T.CylinderGeometry(a,b,h,5,1,true),co=(r,h)=>new T.ConeGeometry(r,h,7,1,true),orb=r=>new T.SphereGeometry(r,7,5),W=0x5a3b28,
+let ground;const SZ=128,leaf=sway(new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),'max(position.y+1.,0.)*.05'),cy=(a,b,h)=>new T.CylinderGeometry(a,b,h,5,1,true),co=(r,h)=>new T.ConeGeometry(r,h,7,1,true),orb=r=>new T.SphereGeometry(r,7,5),W=0x5a3b28,
 TREES=[[[cy(.3,.5,3),0,-1.8,W],[orb(2.2),0,.8,0x8cc63f],[orb(1.6),1.4,0,0x5b8c36],[orb(1.5),-1.2,1.6,0x79ab48]],
 [[cy(.3,.5,6.4),0,-3.1,W],[co(2.6,3.4),0,0,0x1f4228],[co(2,3),0,1.7,0x2a5433],[co(1.3,2.6),0,3.3,0x386a40]],
 [[cy(.55,.6,5),0,-.6,0x4f7a45],[cy(.3,.3,1.8),1,0,0x5d8a50],[cy(.3,.3,1.4),-1,.9,0x5d8a50],[orb(.55),0,1.9,0x5d8a50]],

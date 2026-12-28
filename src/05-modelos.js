@@ -11,8 +11,8 @@ add(k,ball(w),foot,0,-len/2,w*.55,1.12,.8,1.65);add(k,ball(w*.55),foot,w*.6,-len
 // peças do herói modeladas no Blender (dados em 04b)
 function peca(par,d,esc=4096){const bin=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
 const p=new Int16Array(bin(d[0])),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Float32Array.from(p,v=>v/esc),3));
-g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bin(d[1])),3,true));g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin(d[2])),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(bin(d[3])),1));
-const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x0c0806}));m.castShadow=true;m.userData.fica=1;par.add(m);return m}
+g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bin(d[1])),3,true));g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin(d[2])),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(bin(d[3])),1));marcar(g,{ouro:[0xe6b04a]});
+const m=new T.Mesh(g,materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0c0806},{recorta:false}));m.castShadow=true;m.userData.fica=1;par.add(m);return m}
 function membro(par,x,y,len,alto,baixo){const g=new T.Group();g.position.set(x,y,0);par.add(g);peca(g,alto);const k=new T.Group();k.position.set(0,-len/2,0);g.add(k);peca(k,baixo);g.userData.knee=k;return g}
 const P=new T.Group();S.add(P);
 const GOLD=0xe8b04a,LEATHER=0x5a3b28;

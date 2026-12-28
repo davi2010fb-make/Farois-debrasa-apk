@@ -1,8 +1,13 @@
 // Campos: vila, moinho, pomar e mirante (modelos do Blender em 04c e 04d)
-const vilaMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x0a0705});vilaMat.onBeforeCompile=vazar;
+const vilaMat=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0a0705});
+// o que acende e o que é metal em cada conjunto de modelos
+const JANELA=[0xffd98a,.75],LAMPIAO=[0xffc861,1.1],POSTE=[0xffd070,1.1],RUNA=[0x8fd8ff,.9];
+const LUZES={casaA:{luz:[JANELA,LAMPIAO]},casaB:{luz:[JANELA,LAMPIAO]},moinho:{luz:[JANELA]},poste:{luz:[POSTE]},torre:{},poco:{},barraca:{},pas:{ouro:[0xe6b04a]},
+vespaCorpo:{luz:[[0xff5a3c,.5]]},escEscudo:{ouro:[0xe6b04a]},anciaCorpo:{luz:[RUNA,[0x8fd8ff,.9]]},anciaBraco:{ouro:[0xe6b04a]},menir:{luz:[RUNA]},cuspCabeca:{luz:[[0xffe08a,.7],[0xffb347,.9]]},escCorpo:{luz:[[0xffb347,.9]]},
+portao:{luz:[RUNA]},raizCabeca:{luz:[RUNA]},raizCoracao:{},cogumelo:{}};
 const geos={};
 function geo(dados,nome,esc){return geos[nome]||(geos[nome]=(()=>{const bin=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer},d=dados[nome],g=new T.BufferGeometry();
-g.setAttribute('position',new T.Float32BufferAttribute(Float32Array.from(new Int16Array(bin(d[0])),v=>v/esc),3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bin(d[1])),3,true));g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin(d[2])),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(bin(d[3])),1));g.computeBoundingSphere();return g})())}
+g.setAttribute('position',new T.Float32BufferAttribute(Float32Array.from(new Int16Array(bin(d[0])),v=>v/esc),3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bin(d[1])),3,true));g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin(d[2])),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(bin(d[3])),1));g.computeBoundingSphere();return marcar(g,LUZES[nome])})())}
 function obra(par,nome,x=0,y=0,z=0,ry=0){const m=new T.Mesh(geo(VILA,nome,1500),vilaMat);m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;m.userData.fica=1;par.add(m);return m}
 const solidos=[],escalaveis=[],macasChao=[];
 const paraCentro=(x,z)=>Math.atan2(-x,-z);

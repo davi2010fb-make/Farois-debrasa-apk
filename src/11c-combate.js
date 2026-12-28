@@ -1,5 +1,5 @@
 // combate: inimigos novos, chefe dos Campos e a resposta dos golpes
-const bichoMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x0d0b10});bichoMat.onBeforeCompile=vazar;
+const bichoMat=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0d0b10});
 function bicho(par,nome,x=0,y=0,z=0){const m=new T.Mesh(geo(BICHOS,nome,4096),bichoMat);m.position.set(x,y,z);m.castShadow=true;m.userData.fica=1;par.add(m);return m}
 const junta=(par,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);par.add(g);return g};
 Object.assign(TIPOS,{cuspidora:{hp:4,v:0,dano:12,escala:1,brasas:4,alt:3},vespa:{hp:2,v:6,dano:8,escala:1,brasas:3,alt:1.4},escudeira:{hp:5,v:3,dano:16,escala:1.05,brasas:6,alt:4.2},ancia:{hp:36,v:3.4,dano:24,escala:1.15,brasas:60,alt:7}});
