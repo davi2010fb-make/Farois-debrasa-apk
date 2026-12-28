@@ -78,5 +78,5 @@ for(let i=1;i<=2;i++){pBorra.uniforms.t.value=rtA.texture;pBorra.uniforms.d.valu
 // raios, só com o sol à frente
 let f=Math.max(0,Math.min(1,(-vista.z-.25)*2));if(f>0){const s=C.position.clone().addScaledVector(dirS,500).project(C);pRaios.uniforms.sol.value.set(s.x*.5+.5,s.y*.5+.5);pRaios.uniforms.aspecto.value=C.aspect;pRaios.uniforms.tProf.value=rtCena.depthTexture;passa(pRaios,rtRaios)}
 const bm=biome(foco.x,foco.z);u.tinta.value.lerp(V(...TINTAS[bm]),Math.min(1,dt*2));u.tCena.value=rtCena.texture;u.tProf.value=rtCena.depthTexture;u.tBrilho.value=rtA.texture;u.tRaios.value=rtRaios.texture;
-u.forcaRaios.value=f*(bm===1?.5:.28);u.solVista.value.copy(vista);u.fov.value=Math.tan(C.fov*Math.PI/360);u.aspecto.value=C.aspect;u.perto.value=C.near;u.longe.value=C.far;u.neblina.value=[.006,.014,.007,.01,.02,.012][bm];u.tempo.value=(u.tempo.value+dt*7)%100;
+u.forcaRaios.value=f*(bm===1?.5:.28)*(1-dusk.value);u.solVista.value.copy(vista);u.fov.value=Math.tan(C.fov*Math.PI/360);u.aspecto.value=C.aspect;u.perto.value=C.near;u.longe.value=C.far;u.neblina.value=[.006,.014,.007,.01,.02,.012][bm];u.tempo.value=(u.tempo.value+dt*7)%100;
 passa(pFinal,null)}

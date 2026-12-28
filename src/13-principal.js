@@ -45,7 +45,7 @@ const fx_=shot?shot.p:p;for(const l of MAPA)l.g.visible=Math.hypot(l.x-fx_.x,l.z
 const cp=Math.cos(pitch),sx=Math.cos(yaw)*1.8,sz=-Math.sin(yaw)*1.8;
 C.position.set(aim.x+sx+Math.sin(yaw)*cp*dist,aim.y+3+Math.sin(pitch)*dist,aim.z+sz+Math.cos(yaw)*cp*dist);
 C.position.y=Math.max(C.position.y,H(C.position.x,C.position.z)+1.5,1);C.lookAt(aim.x+sx,aim.y+2.6,aim.z+sz);
-cam(dt);animaCombate(dt);animaMata(dt);ambient(shot?shot.p:p,dt);sea.position.set(p.x,Math.sin(clock.elapsedTime)*.12,p.z);
+cam(dt);animaCombate(dt);animaMata(dt);animaBrejo(dt);ambient(shot?shot.p:p,dt);sea.position.set(p.x,Math.sin(clock.elapsedTime)*.12,p.z);
 sun.position.set(p.x-100,p.y+45,p.z+40);sun.target.position.copy(p);
 acc+=dt;if(++frames===90){const fps=frames/acc;if(fps<26)semEspelho=true;if(fps<40&&ratio>.7){ratio-=.2;R.setPixelRatio(ratio);size()}frames=acc=0}
 desenhar(dt)})();

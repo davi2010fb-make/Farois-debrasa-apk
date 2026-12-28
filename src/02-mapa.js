@@ -4,7 +4,7 @@ const MAPA=[['Vila das Brasas',0,1.6,150,45],['Pomar Velho',0,3.8,280,40],['Mira
 ['Grande Obelisco',2,0,800,55],['Oásis Azul',2,-.3,1500,45],['Cemitério de Pilares',2,.3,1850,40],
 ['Círculo de Gelo',3,0,800,55],['Acampamento Branco',3,-.3,1500,40],['Agulhas do Norte',3,.3,1850,40],
 ['Vila Palafita',4,0,800,55],['Poço dos Sussurros',4,-.3,1500,40],['Cais Afundado',4,.3,1850,40],
-['Coroa de Cinzas',5,0,800,55],['Forja Antiga',5,-.3,1500,40],['Campo de Espinhos',5,.3,1850,40]].map(([nome,b,o,r,raio])=>{const a=b?(b-1)*1.2566+.5+o:o,x=Math.cos(a)*r,z=Math.sin(a)*r;return{nome,b,x,z,raio,y:Math.max(1,H0(x,z))}});
+['Coroa de Cinzas',5,0,800,55],['Forja Antiga',5,-.3,1500,40],['Campo de Espinhos',5,.3,1850,40]].map(([nome,b,o,r,raio])=>{const a=b?(b-1)*1.2566+.5+o:o,x=Math.cos(a)*r,z=Math.sin(a)*r;return{nome,b,x,z,raio,y:nome==='Vila Palafita'?-.45:Math.max(1,H0(x,z))}});
 const TRILHAS=[0,1,2,3,4].map(i=>[Math.cos(i*1.2566+.5),Math.sin(i*1.2566+.5)]);
 const trilha=(x,z)=>TRILHAS.some(([c,n])=>{const t=x*c+z*n;return t>0&&t<1250&&Math.abs(x*n-z*c+Math.sin(t/60)*6)<5});
 const lugar=(x,z,m=0)=>MAPA.find(l=>Math.abs(x-l.x)<l.raio+m&&Math.abs(z-l.z)<l.raio+m&&Math.hypot(x-l.x,z-l.z)<l.raio+m);

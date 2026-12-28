@@ -34,6 +34,6 @@ if(d<nd){nd=d;near={b,left}}
 if(d<7&&!left){paint(b,true);hp=maxHp();em+=20;[392,494,587].forEach(f=>sfx(f,1.2));save();if(beacons.some(q=>!q.lit))cine([[b,'O farol voltou a brilhar. Sua vida foi restaurada.']],play)}});
 if(near){const a=Math.atan2(near.b.x-p.x,near.b.z-p.z)-Math.atan2(-Math.sin(yaw),-Math.cos(yaw)),dir=['à frente','à esquerda','atrás','à direita'][((Math.round(a/1.5708)%4)+4)%4];
 $('obj').textContent=`${slow>0?'Esquiva perfeita! ':''}${em} brasas. ${(lugar(p.x,p.z,10)||{}).nome||BIO[biome(p.x,p.z)][0]}. Faróis ${lit} de 5. Próximo: ${Math.round(nd)} m ${dir}`+(nd<40&&near.left?`. Sentinelas: ${near.left}`:'')}
-hud(p,dt);vidaVila(dt,p);combate(dt,p);vidaMata(dt,p);
+hud(p,dt);vidaVila(dt,p);combate(dt,p);vidaMata(dt,p);vidaBrejo(dt,p);
 time+=dt;if((auto+=dt)>10){auto=0;save()}if(hp<=0||lit===5)end()}
 let swings=0,was=0;function swingId(){return swings}
