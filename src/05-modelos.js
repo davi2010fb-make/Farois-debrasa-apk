@@ -22,8 +22,13 @@ const head=new T.Group();head.position.set(0,2.83,0);P.add(head);head.scale.setS
 const olhos=new T.Group();olhos.position.y=.48;head.add(olhos);peca(olhos,HEROI.palpebra);olhos.visible=false;
 const lamp=new T.Group();lamp.position.set(-.45,1.77,.2);P.add(lamp);add(lamp,cyl(.012,.012,.2,6),LEATHER,0,-.1,0);add(lamp,new T.ConeGeometry(.13,.1,6),0x3a3440,0,-.22,0);
 add(lamp,ball(.085),0xffc35a,0,-.34,0,1,1.2,1).material.emissive.set(0xbb6600);for(let i=0;i<4;i++)add(lamp,box(.018,.22,.018),0x3a3440,Math.cos(i*1.57)*.1,-.34,Math.sin(i*1.57)*.1);add(lamp,cyl(.11,.09,.05,6),0x3a3440,0,-.47,0);
-const tails=[];let link=P;for(let i=0;i<5;i++){const g=new T.Group();g.position.set(i?0:.2,i?-.19:2.68,i?0:-.38);link.add(g);peca(g,HEROI.cachecol).scale.set(1.1-i*.13,1,1);tails.push(g);link=g}
-const cape=new T.Group();cape.position.set(0,2.6,-.3);P.add(cape);peca(cape,HEROI.capa);
+const tails=[];let link=P;for(let i=0;i<5;i++){const g=new T.Group();g.position.set(i?0:.2,i?-.19:2.68,i?0:-.38);link.add(g);peca(g,HEROI.cachecol).scale.set(1.7-i*.2,1,2.4-i*.3);tails.push(g);link=g}
+const cape=new T.Group();cape.position.set(0,2.6,-.3);P.add(cape);
+// a capa é um pano: cada altura dobra um pouco mais que a de cima e ondula com o movimento
+const capaM=peca(cape,HEROI.capa),capaG=capaM.geometry,capa0=capaG.attributes.position.array.slice(),CURVA=new Float32Array(26),QUEDA=2.05;capaM.frustumCulled=false;
+function pano(base,curva,onda,t){let y=0,z=0;const passo=QUEDA/12;for(let i=0;i<=12;i++){CURVA[i*2]=y;CURVA[i*2+1]=z;const k=(i+.5)/12,a=Math.min(1.5,base+curva*k*k)+Math.sin(t*9-k*6)*onda*k;y-=Math.cos(a)*passo;z-=Math.sin(a)*passo}
+const p=capaG.attributes.position,v=p.array;for(let i=0;i<v.length;i+=3){const d=Math.max(0,Math.min(.999,-capa0[i+1]/QUEDA))*12,j=d|0,f=d-j,k=d/12;
+v[i]=capa0[i]+Math.sin(t*7-k*5+capa0[i]*3)*onda*.25*k;v[i+1]=CURVA[j*2]+(CURVA[j*2+2]-CURVA[j*2])*f;v[i+2]=capa0[i+2]+CURVA[j*2+1]+(CURVA[j*2+3]-CURVA[j*2+1])*f}p.needsUpdate=true}
 const staff=new T.Group();staff.position.set(.74,1.7,.3);P.add(staff);add(staff,lathe([[0,-1],[.05,-.98],[.06,0],[.075,.2],[.06,.5],[.065,1.2],[.1,1.5],[0,1.52]]),LEATHER,0,0,0);for(const h of[-.95,-.1,.02,.14,1.35])add(staff,ring(.075,.025),GOLD,0,h,0).rotation.x=1.57;
 add(staff,ring(.3,.045),GOLD,0,1.78,0);for(const x of[-.2,.2])add(staff,capsule(.02,.08,.3),GOLD,x,1.62,0).rotation.z=x*2.6;
 const gem=add(staff,ball(.19,6),0xffb347,0,1.78,0,.85,1.35,.85);gem.material.emissive.set(0xcc5500);

@@ -7,7 +7,9 @@ v(a0,.55);v(a1,.55);v(m1,.95);v(a0,.55);v(m1,.95);v(m0,.95);v(m0,.95);v(m1,.95);
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));return g})();
 const grass=new T.InstancedMesh(touceira,gm,16000),go=new T.Object3D(),gc=new T.Color();grass.frustumCulled=false;grass.receiveShadow=true;S.add(grass);
 const flowers=new T.InstancedMesh(tree([[cy(.015,.025,.5),0,.25,0x6a9a40],...[0,1,2,3,4].map(i=>{const g=new T.SphereGeometry(.075,6,3);g.scale(1,.22,.6);g.translate(.085,0,0);g.rotateY(i*1.2566);return[g,0,.52,0xffffff]}),[new T.SphereGeometry(.04,6,4),0,.55,0xffcc33]]),gm,900);flowers.frustumCulled=false;S.add(flowers);
-const puffs=[...Array(20)].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:0xfff2d8,transparent:true,depthWrite:false}));m.visible=false;m.userData.t=1;S.add(m);return m});
+// poeira: manchas macias em vez de bolinhas
+const bola=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,2,16,16,15);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,32,32);return new T.CanvasTexture(c)})();
+const puffs=[...Array(20)].map(()=>{const m=new T.Sprite(new T.SpriteMaterial({map:bola,color:0xe9d6b0,transparent:true,depthWrite:false}));m.visible=false;m.userData.t=1;S.add(m);return m});
 let pn=0,step_=0,wasAir=false,squash=0;
 function puff(p,k){for(let i=0;i<k;i++){const m=puffs[pn++%20];m.position.set(p.x+(Math.random()-.5),p.y+.2,p.z+(Math.random()-.5));m.userData.t=0;m.visible=true}}
 // borboletas com asas recortadas, corpo e dobradiça
@@ -34,7 +36,6 @@ go.position.set(x,y,z);go.rotation.y=i+j;go.scale.setScalar(.6+noise(x/7,z/7)*.9
 grass.count=n;flowers.count=fn;flowers.instanceMatrix.needsUpdate=true;if(flowers.instanceColor)flowers.instanceColor.needsUpdate=true;grass.instanceMatrix.needsUpdate=true;if(grass.instanceColor)grass.instanceColor.needsUpdate=true}
 const dust=new Float32Array(600),dg=new T.BufferGeometry(),da=new T.BufferAttribute(dust,3);dg.setAttribute('position',da);
 for(let i=0;i<600;i++)dust[i]=(hash(i,9)-.5)*60;
-const bola=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,2,16,16,15);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,32,32);return new T.CanvasTexture(c)})();
 const dm=new T.PointsMaterial({size:.4,map:bola,transparent:true,depthWrite:false,opacity:.9}),motes=new T.Points(dg,dm);motes.frustumCulled=false;S.add(motes);
 const tone=new T.Color();
 function ambient(p,dt){const bm=biome(p.x,p.z);wind.value+=dt;sow(p);semeiaLonge(p);tone.setHex(BIO[bm][3]);S.fog.color.lerp(tone,dt);S.background.lerp(tone,dt);horizon.value.lerp(tone,dt);dm.color.setHex(BIO[bm][4]);

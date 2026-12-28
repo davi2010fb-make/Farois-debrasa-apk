@@ -12,7 +12,7 @@ const b=l[0].material,mesh=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:
 for(const c of S.children.slice())if(c.isGroup)assar(c);
 quality();aplicaTela();title();
 (function loop(){requestAnimationFrame(loop);devolve();const dt=Math.min(clock.getDelta(),.05);input(dt);
-animaVila(dt);if(swing>was)swings++;if(on)update(dt);was=swing;
+animaVila(dt);if(swing>was)swings++;if(trava>0)trava-=dt;if(on)update(trava>0?dt*.12:dt);was=swing;
 const p=P.position;stream(shot?shot.p:p,shot?6:2);
 const gone=Math.min(1,Math.hypot(p.x-last.x,p.z-last.z));last.copy(p);const spd=gone/(dt||1),mv=sm.m+=(Math.min(1,spd/1.5)-sm.m)*Math.min(1,dt*12),r_=sm.r+=(Math.min(1,Math.max(0,(spd-5.5)/6.5))-sm.r)*Math.min(1,dt*6),S_=.9+.1*r_,duty=.5-.25*r_;
 const floor_=Math.max(H(p.x,p.z),-.8),air_=p.y>floor_+.6||dash>0,before=walk;if(!air_)walk=(walk+gone*duty/S_)%1;
@@ -27,16 +27,16 @@ ease(rig,swing>0?(t<.3?-.45:t<.7?.45:0):sw*.12,22,'y');
 if(!air_&&mv>.8&&(before<.5)!==(walk<.5)){if(r_>.5)puff(p,2);passoSom()}
 if(wasAir&&!air_){squash=.25;puff(p,6)}if(!wasAir&&air_)squash=-.18;wasAir=air_;squash*=Math.exp(-9*dt);
 P.scale.set(1+squash*.6,1-squash,1+squash*.6);hero.value.copy(p);
-for(const m of puffs){if(!m.visible)continue;const u=m.userData;u.t+=dt*2.2;m.scale.setScalar(.6+u.t*1.6);m.position.y+=dt;m.material.opacity=.7*(1-u.t);if(u.t>=1)m.visible=false}
+for(const m of puffs){if(!m.visible)continue;const u=m.userData;u.t+=dt*2.2;m.scale.setScalar((.6+u.t*1.6)*.75);m.position.y+=dt;m.material.opacity=.55*(1-u.t);if(u.t>=1)m.visible=false}
 const bz=biome(p.x,p.z);flies.forEach((g,i)=>{g.visible=bz<2;const a=t_*.3+i*2.1,x=p.x+Math.sin(a)*(6+i),z=p.z+Math.cos(a*1.3)*(5+i);g.position.set(x,H(x,z)+1.5+Math.sin(t_*2+i)*.6,z);g.rotation.y=Math.atan2(Math.cos(a)*(6+i),-Math.sin(a*1.3)*1.3*(5+i));const bate=.25+Math.sin(t_*19+i)*.95;g.children[0].rotation.z=bate;g.children[1].rotation.z=-bate});
 ease(head,swing>0?.15:-rig.rotation.x*.7+Math.sin(t_*1.3)*.03,10);ease(head,-rig.rotation.y*.8+(mv<.1&&swing<=0?Math.sin(t_*.45)*Math.max(0,Math.sin(t_*.21))*.75:0),9,'y');
 olhos.visible=(t_%3.7)<.13||((t_+.3)%9.1)<.1;
-tails.forEach((g,i)=>ease(g,(i?.05:.25+mv*.6+r_*.7)+Math.sin(t_*8-i*.9)*(.05+mv*.16),13-i));
+tails.forEach((g,i)=>ease(g,(i?-.01:.25+mv*.35+r_*.3)+Math.sin(t_*8-i*.9)*(.05+mv*.13),13-i));
 arms.forEach((a,i)=>{const d=i?1:-1,c=Math.sin(cph)*d;ease(a,pose===1?-2.5+c*.5:pose===2?-2.9:pose===3?-1.3:a.rotation.x,16);ease(a,pose===3?d*1.3:pose===2?d*.35:0,12,'z');if(pose)ease(a.userData.knee,pose===1?-.7-c*.4:-.15)});
 if(pose)legs.forEach((l,i)=>{const c=Math.sin(cph)*(i?-1:1);ease(l,pose===1?-.6-c*.5:pose===2?.35+Math.sin(t_*5+i)*.08:(i?.4:-.4));ease(l.userData.knee,pose===1?1+c*.6:.4)});
 ease(rig,bank,9,'z');if(spin>0)P.rotation.y+=dt*13;
 ease(lamp,Math.sin(walk*12.566)*.35*mv+lean,7,'z');ease(lamp,-vy*.02-mv*.3,6);
-ease(cape,.15+mv*.35+r_*.45+(air_?.5:0)+Math.sin(t_*7)*.08*(mv+.3),8);
+const capaV=sm.c=(sm.c||0)+((mv*.5+r_*.5+(air_?.8:0))-(sm.c||0))*Math.min(1,dt*5);ease(cape,.03,8);pano(.08+capaV*.3,capaV*.75,.025+capaV*.13,t_);
 for(const f of foes){if(!f.m.visible)continue;const u=f.m.userData,b=f.body,q=f.m.position;
 if(f.die>0){f.die-=dt;if(f.die<=0)f.m.visible=false;const k=.7-f.die;b.rotation.x=-k*2.2;b.position.y=-k*k*4;if(f.die<=0)f.m.visible=false;continue}
 if(f.ia)continue;if(!u.last)u.last=q.clone();const g_=Math.min(1,Math.hypot(q.x-u.last.x,q.z-u.last.z));u.last.copy(q);const w=Math.min(1,g_/(dt||1)/1.5);u.ph=((u.ph||f.b*.2)+g_*.55/.7)%1;

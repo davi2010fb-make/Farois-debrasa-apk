@@ -3,7 +3,7 @@ const bichoMat=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0d0b1
 function bicho(par,nome,x=0,y=0,z=0){const m=new T.Mesh(geo(BICHOS,nome,4096),bichoMat);m.position.set(x,y,z);m.castShadow=true;m.userData.fica=1;par.add(m);return m}
 const junta=(par,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);par.add(g);return g};
 Object.assign(TIPOS,{cuspidora:{hp:4,v:0,dano:12,escala:1,brasas:4,alt:3},vespa:{hp:2,v:6,dano:8,escala:1,brasas:3,alt:1.4},escudeira:{hp:5,v:3,dano:16,escala:1.05,brasas:6,alt:4.2},ancia:{hp:36,v:3.4,dano:24,escala:1.15,brasas:60,alt:7}});
-let treme=0,invul=0,anciaMorta=false,poupado=0;
+let trava=0,treme=0,invul=0,anciaMorta=false,poupado=0;
 // faíscas dos golpes
 const faiscas=[...Array(36)].map(()=>{const m=new T.Mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:0xffe9a0}));m.visible=false;m.userData={v:V(0,0,0),t:0};S.add(m);return m});let fi=0;
 function faisca(x,y,z,n,cor=0xffe9a0){for(let i=0;i<n;i++){const m=faiscas[fi++%36];m.position.set(x,y,z);m.material.color.set(cor);m.userData.v.set(Math.random()*14-7,Math.random()*9,Math.random()*14-7);m.userData.t=.35;m.visible=true}}
@@ -68,5 +68,5 @@ const luta=ancia.hp>0&&Math.hypot(p.x-arena.x,p.z-arena.z)<34;$('chefe').style.d
 // faíscas, barras de vida e tremor rodam a cada quadro
 function animaCombate(dt){for(const m of faiscas){if(!m.visible)continue;const u=m.userData;u.t-=dt;u.v.y-=26*dt;m.position.addScaledVector(u.v,dt);m.scale.setScalar(Math.max(.1,u.t*3));if(u.t<=0)m.visible=false}
 for(const f of foes){const b=f.barra,ver=mode==='play'&&f.m.visible&&f.hp>0&&f.hp<f.tipo.hp&&f!==ancia;b.g.visible=ver;if(ver){b.g.position.copy(f.m.position);b.g.position.y+=(f.tipo.alt||4.2*f.tipo.escala);b.vida.scale.set(2.08*f.hp/f.tipo.hp,.18,1)}}
-if(treme>0){treme=Math.max(0,treme-dt*1.8);C.position.x+=(Math.random()-.5)*treme*opt.tremor;C.position.y+=(Math.random()-.5)*treme*opt.tremor}
+if(treme>0){treme=Math.max(0,treme-dt*1.8);const f_=clock.elapsedTime,a_=treme*treme*1.3*opt.tremor;C.position.x+=(Math.sin(f_*61)+Math.sin(f_*37+2))*.5*a_;C.position.y+=(Math.sin(f_*53+1)+Math.sin(f_*29))*.5*a_}
 if(mode!=='play'){$('chefe').style.display='none'}}
