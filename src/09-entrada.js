@@ -8,8 +8,8 @@ if(esperando){if(esperando.tipo==='botao'&&performance.now()-esperando.desde>250
 else{if(d(p.axes[0])||d(p.axes[1])){In.x=d(p.axes[0]);In.y=-d(p.axes[1])}
 yaw-=d(p.axes[2])*(1+opt.sens*.8)*dt*(opt.invx?-1:1);pitch+=d(p.axes[3])*1.6*dt*(opt.invy?-1:1);
 const B=a=>b(bot(a)),T=a=>tap(bot(a));
-In.jump=In.jump||B('pular')&&!perto_;In.run=In.run||B('correr')||(b(7)&&!ACOES.some(a=>a[3]!==null&&bot(a[0])===7));
-if(on){if(T('pular')&&perto_)falar();if(T('gancho'))lancar();if(T('lanterna'))acender();if(T('esquiva'))dodge();if(T('golpe'))hit();if(T('mira'))mira();if(T('maca'))use('maca');if(T('elixir'))use('elixir')}
+In.jump=In.jump||B('pular')&&!perto_&&!contexto;In.run=In.run||B('correr')||(b(7)&&!ACOES.some(a=>a[3]!==null&&bot(a[0])===7));
+if(on){if(T('pular')&&perto_)falar();else if(T('pular')&&contexto)contexto.f();if(T('arco'))atirar();if(T('bomba'))lancarBomba();if(T('gancho'))lancar();if(T('lanterna'))acender();if(T('esquiva'))dodge();if(T('golpe'))hit();if(T('mira'))mira();if(T('maca'))use('maca');if(T('elixir'))use('elixir')}
 atkT=B('golpe')||(atkT&&!padX);padX=B('golpe');
 if(T('bolsa')&&on){pause();bag()}else if(T('pausa')&&mode==='play'&&!shot)on?pause():play();
 else if(tap(0)&&shot)skip();else if((tap(1)||tap(9))&&shot)pula();else if(tap(0)&&conversa)proxima();

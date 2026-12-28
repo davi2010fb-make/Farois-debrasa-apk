@@ -10,7 +10,7 @@ for(const t of list){const ex=t[0]-p.x,ez=t[1]-p.z,d=Math.hypot(ex,ez);if(d<t[2]
 const sl=H(p.x+dx/len,p.z+dz/len)-H(p.x,p.z);if(sl>.85&&p.y<H(p.x,p.z)+.5){cph+=dt*9;if(tired){p.x-=dx*5*dt;p.z-=dz*5*dt}else{st-=12*dt;p.x+=dx*2.8*dt;p.z+=dz*2.8*dt}p.y=H(p.x,p.z);vy=0;P.rotation.y=Math.atan2(dx,dz);return true}
 return false}
 // só recompensas tocam o sininho; avisos comuns aparecem calados
-const PREMIO_=/^(Maçã|Missão concluída|Semente|Cristal aceso|Braseiro aceso|Sentinela)/;let sino_='',sinoT_=0;
+const PREMIO_=/^(Colhido|Maçã|Missão concluída|Semente|Cristal aceso|Braseiro aceso|Sentinela)/;let sino_='',sinoT_=0;
 const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;toastT=3;const agora=performance.now();
 if(PREMIO_.test(t)&&(t!==sino_||agora-sinoT_>8000)){sino_=t;sinoT_=agora;sfx(523,.3,'sine');setTimeout(()=>sfx(784,.45,'sine'),90)}};
 const mark=new T.Mesh(new T.ConeGeometry(.6,1.2,4),new T.MeshBasicMaterial({color:0xffd23f}));mark.rotation.x=Math.PI;mark.visible=false;S.add(mark);
@@ -20,7 +20,7 @@ function world(p,dt){MAPA.forEach((l,i)=>{if(!found.has(i)&&Math.hypot(p.x-l.x,p
 baus.forEach((b,i)=>{const open=chests.has(i);b.lid.rotation.x+=((open?-1.9:0)-b.lid.rotation.x)*Math.min(1,dt*6);if(!open&&Math.hypot(p.x-b.x,p.z-b.z)<3){chests.add(i);faz('abrirBau');faisca(b.x,H(b.x,b.z)+1.5,b.z,26,0xffd98a);inv.maca++;if(i%3===0)inv.elixir++;em+=5;toast(i%3===0?'Maçã, elixir e 5 brasas':'Maçã e 5 brasas');save()}});
 MISSOES.forEach(([n,v,meta,pr],i)=>{if(!done.has(i)&&v()>=meta){done.add(i);em+=pr;toast('Missão concluída: '+n)}})}
 function use(k){if(!inv[k])return toast('Você não tem esse item');
-if(k==='maca'){if(hp>=maxHp())return toast('Vida cheia');hp=Math.min(maxHp(),hp+40)}else if(k==='torta'){if(hp>=maxHp())return toast('Vida cheia');hp=maxHp()}
+if(k==='maca'){if(hp>=maxHp())return toast('Vida cheia');hp=Math.min(maxHp(),hp+40)}else if(k==='ensopado'){hp=maxHp();caldoT=60}else if(k==='torta'){if(hp>=maxHp())return toast('Vida cheia');hp=maxHp()}
 else{if(elixirT>0)return toast('O elixir ainda está fazendo efeito');elixirT=30;st=maxSt();tired=false;toast('Elixir de Brasa: 30 s de força')}inv[k]--;sfx(520,.3,'sine')}
 function hud(p,dt){const n=maxHp()/20,h=Math.max(0,hp)/20;let t='';for(let i=0;i<n;i++)t+=h>i?'♥':'♡';$('hearts').textContent=t;
 const m=MISSOES.findIndex((q,i)=>!done.has(i));$('quest').textContent=quest===1?`Maçãs para Dona Nilda (${Math.min(inv.maca,5)}/5)`:m<0?'Todas as missões concluídas':`${MISSOES[m][0]} (${Math.min(MISSOES[m][1](),MISSOES[m][2])}/${MISSOES[m][2]})`;

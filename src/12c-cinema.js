@@ -69,7 +69,7 @@ function animaHeroi(dt){if(mode!=='play'||shot)return;const t=clock.elapsedTime;
 if(hp<hpAntes-1)faz('dano');hpAntes=hp;
 if(airborne)arAlto=Math.min(arAlto,vy);else{if(arAlto<-17&&!slam)faz('pouso');arAlto=0}
 const parado=on&&!airborne&&!climb&&!gliding&&swing<=0&&dash<=0&&Math.hypot(vel.x,vel.z)<.4&&!conversa;
-if(ato&&!['dano','pouso','comer','abrirBau'].includes(ato.nome)&&!parado&&on)ato=null;
+if(ato&&!['dano','pouso','comer','abrirBau','atirar','arremessar','fisgar'].includes(ato.nome)&&!parado&&on)ato=null;
 quieto=parado&&!ato?quieto+dt:0;if(quieto>7){quieto=0;const l=['olhar','espreguica','lanterna','pensar','aquecer','cajado'];faz(l[Math.floor(Math.random()*l.length)])}
 if(ato){ato.t+=dt;const p=PACOTE[ato.nome];if(ato.t>=p.d)ato=null;else veste(qAnim(ato.nome,ato.t),Math.min(1,ato.t*6,(p.d-ato.t)*5))}
 if(swing>swAntes+.05)ultimoGolpe=combo;swAntes=swing;

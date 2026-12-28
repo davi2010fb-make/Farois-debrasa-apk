@@ -7,12 +7,21 @@ const MAPA=[['Vila das Brasas',0,1.6,150,45],['Pomar Velho',0,3.8,280,40],['Mira
 ['Coroa de Cinzas',5,0,800,55],['Forja Antiga',5,-.3,1500,40],['Campo de Espinhos',5,.3,1850,40]].map(([nome,b,o,r,raio])=>{const a=b?(b-1)*1.2566+.5+o:o,x=Math.cos(a)*r,z=Math.sin(a)*r;return{nome,b,x,z,raio,y:nome==='Vila Palafita'?-.45:Math.max(1,H0(x,z))}});
 const TRILHAS=[0,1,2,3,4].map(i=>[Math.cos(i*1.2566+.5),Math.sin(i*1.2566+.5)]);
 const trilha=(x,z)=>TRILHAS.some(([c,n])=>{const t=x*c+z*n;return t>0&&t<1250&&Math.abs(x*n-z*c+Math.sin(t/60)*6)<5});
+// postos entre os lugares, à beira das trilhas: um acampamento e um santuário por bioma, e dois nos Campos
+const POSTOS=(()=>{const l=[],plano=(x,z)=>{const h=[[0,0],[16,0],[-16,0],[0,16],[0,-16],[11,11],[-11,-11]].map(([a,b])=>H0(x+a,z+b));return Math.min(...h)>1.6&&Math.max(...h)-Math.min(...h)<7};
+const acha=(a,r,lado)=>{for(let d=0;d<260;d+=10)for(const s of[lado,-lado,lado*2,-lado*2]){const t=r+d,x=Math.cos(a)*t-Math.sin(a)*s,z=Math.sin(a)*t+Math.cos(a)*s;if(plano(x,z)&&!MAPA.some(m=>Math.hypot(x-m.x,z-m.z)<m.raio+45))return{x,z}}return null};
+const poe=(q,b,k,nome)=>{if(q)l.push({...q,b,k,nome,id:l.length,y:Math.max(1.6,H0(q.x,q.z))})};
+const NOMES=[['Pouso da Coruja','Santuário das Raízes'],['Parada das Caravanas','Santuário do Sol'],['Abrigo do Alpinista','Santuário do Gelo'],['Trapiche do Pescador','Santuário das Águas'],['Posto da Guarda','Santuário da Forja']];
+NOMES.forEach(([c,s],i)=>{const a=i*1.2566+.5;poe(acha(a,430,34),i+1,0,c);poe(acha(a,960,40),i+1,1,s)});
+poe(acha(1.13,210,0||20),0,0,'Sítio do Lenhador');poe(acha(3.64,240,20),0,0,'Sítio da Colina');return l})();
+const posto=(x,z,m=0)=>POSTOS.some(p=>Math.abs(x-p.x)<30+m&&Math.abs(z-p.z)<30+m&&Math.hypot(x-p.x,z-p.z)<22+m);
 const lugar=(x,z,m=0)=>MAPA.find(l=>Math.abs(x-l.x)<l.raio+m&&Math.abs(z-l.z)<l.raio+m&&Math.hypot(x-l.x,z-l.z)<l.raio+m);
 // casas e construções dos Campos (posições locais); o chão é de terra só na praça e nos caminhos
 const PLANTA=[['casaA',-24,-12],['casaB',-25,11],['casaB',24,-13],['casaA',25,11],['casaA',13,28],['casaB',-14,28],['moinho',-4,-32]];
-function terra(x,z){const l=lugar(x,z);if(!l)return false;if(l.b===1)return Math.hypot(x-l.x,z-l.z)<(l===MAPA[5]?22:8)+noise(x/4,z/4)*3;if(l.b===4)return Math.hypot(x-l.x,z-l.z)<l.raio-6;if(l.b!==0){const u=x-l.x,v=z-l.z;return Math.hypot(u,v)<13+noise(x/4,z/4)*3||v>0&&v<l.raio&&Math.abs(u)<4+noise(x/3,z/3)}const u=x-l.x,v=z-l.z,d=Math.hypot(u,v);
+function terra(x,z){if(posto(x,z,-13+noise(x/4,z/4)*3))return true;const l=lugar(x,z);if(!l)return false;if(l.b===1)return Math.hypot(x-l.x,z-l.z)<(l===MAPA[5]?22:8)+noise(x/4,z/4)*3;if(l.b===4)return Math.hypot(x-l.x,z-l.z)<l.raio-6;if(l.b!==0){const u=x-l.x,v=z-l.z;return Math.hypot(u,v)<13+noise(x/4,z/4)*3||v>0&&v<l.raio&&Math.abs(u)<4+noise(x/3,z/3)}const u=x-l.x,v=z-l.z,d=Math.hypot(u,v);
 if(l!==MAPA[0])return d<7;if(d<13+noise(x/4,z/4)*3)return true;return PLANTA.some(([,a,b])=>{const t=Math.max(0,Math.min(1,(u*a+v*b)/(a*a+b*b)));return t<.82&&Math.hypot(u-a*t,v-b*t)<1.7+noise(x/3,z/3)})}
-function H(x,z){const h=H0(x,z),l=lugar(x,z,30);if(!l)return h;return h+(l.y-h)*smooth((l.raio+30-Math.hypot(x-l.x,z-l.z))/30)}
+function H(x,z){let h=H0(x,z);const l=lugar(x,z,30);if(l)h+=(l.y-h)*smooth((l.raio+30-Math.hypot(x-l.x,z-l.z))/30);
+for(const p of POSTOS)if(Math.abs(x-p.x)<40&&Math.abs(z-p.z)<40){const d=Math.hypot(x-p.x,z-p.z);if(d<40)h+=(p.y-h)*smooth((40-d)/18)}return h}
 // arena do chefe dos Campos: procura, perto da vila, um chão seco e sem relevo forte
 const ARENA=(()=>{const v=MAPA[0];for(const r of[125,145,105,170,200,230])for(let i=0;i<24;i++){const x=v.x+Math.cos(i*.2618)*r,z=v.z+Math.sin(i*.2618)*r;
 if(MAPA.some(l=>Math.hypot(x-l.x,z-l.z)<l.raio+55))continue;const h=[[0,0]].concat(...[14,30].map(d=>[...Array(12)].map((_,k)=>[Math.cos(k*.5236)*d,Math.sin(k*.5236)*d]))).map(([a,b])=>H0(x+a,z+b));

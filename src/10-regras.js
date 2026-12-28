@@ -23,9 +23,9 @@ if(lock){const q=lock.m.position,a=Math.atan2(q.x-p.x,q.z-p.z);if(lock.hp<=0||Ma
 mark.visible=!!lock;if(lock){mark.position.copy(lock.m.position);mark.position.y+=6*lock.tipo.escala;mark.rotation.y+=dt*4}
 world(p,dt);
 for(const f of foes){if(f.hp<=0)continue;f.m.visible=Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<120;if(!f.m.visible)continue;const q=f.m.position,d=Math.hypot(p.x-q.x,p.z-q.z);
-f.stun-=fdt;if(f.ia){f.t+=fdt;f.cool-=fdt;f.body.scale.lerp(V(1,1,1),.15);f.ia(f,fdt,d,p);const dy=Math.abs(p.y+1.4-q.y-(f.nome==='vespa'?0:1.6));if(d<3.4+(f.nome==='ancia'?2:f.tipo.escala)&&dy<(f.nome==='ancia'?5:3)&&striking&&f.last!==swingId()){f.last=swingId();hurt(f,(combo===2?2:1)+lv('forca'),combo===2?4:1.5)}continue}const tgt=f.stun>0?q:d<35?p:f.home,tx=tgt.x-q.x,tz=tgt.z-q.z,td=Math.hypot(tx,tz);
+f.stun-=fdt;if(f.ia){f.t+=fdt;f.cool-=fdt;f.body.scale.lerp(V(1,1,1),.15);f.ia(f,fdt,d,p);const dy=Math.abs(p.y+1.4-q.y-(f.nome==='vespa'?0:1.6));if(d<3.4+(f.nome==='ancia'?2:f.tipo.escala)&&dy<(f.nome==='ancia'?5:3)&&striking&&f.last!==swingId()){f.last=swingId();hurt(f,(combo===2?2:1)+lv('forca'),combo===2?4:1.5)}continue}const tgt=f.stun>0?q:d<(f.alerta>0?70:35)?p:f.home,tx=tgt.x-q.x,tz=tgt.z-q.z,td=Math.hypot(tx,tz);
 if(td>.3){const r_=Math.atan2(tx,tz)-f.m.rotation.y;f.m.rotation.y+=Math.atan2(Math.sin(r_),Math.cos(r_))*Math.min(1,dt*7)}if(td>2.4&&!(f.wind>0)){q.x+=tx/td*f.tipo.v*fdt;q.z+=tz/td*f.tipo.v*fdt}
-q.y=H(q.x,q.z);f.cool-=fdt;f.body.scale.lerp(V(1,1,1),.15);
+if(d<5&&f.cool>.1&&!(f.stun>0)&&!(f.wind>0)){const l=Math.sin(f.home.x+time*.6)>0?1:-1;q.x+=-(p.z-q.z)/(d||1)*l*f.tipo.v*.6*fdt;q.z+=(p.x-q.x)/(d||1)*l*f.tipo.v*.6*fdt}q.y=H(q.x,q.z);f.cool-=fdt;f.body.scale.lerp(V(1,1,1),.15);
 if(d<3.5+f.tipo.escala&&striking&&f.last!==swingId()){f.last=swingId();hurt(f,(combo===2?2:1)+lv('forca'),combo===2?4:1.5)}
 if(d<3&&f.cool<=0&&!(f.wind>0)&&!(f.stun>0))f.wind=.5;if(f.wind>0&&(f.wind-=fdt)<=0){f.cool=1;if(d<3.5&&Math.abs(p.y-q.y)<3){if(dash>0){f.stun=1.8;slow=.8;st=maxSt();sfx(880,.5)}else ferir(f.tipo.dano)}}}
 let near=null,nd=1e9,lit=0;
@@ -34,6 +34,6 @@ if(d<nd){nd=d;near={b,left}}
 if(d<7&&!left){paint(b,true);hp=maxHp();em+=20;[392,494,587].forEach(f=>sfx(f,1.2));save();if(beacons.some(q=>!q.lit))cine(FILME.farol(i,b),play)}});
 if(near){const a=Math.atan2(near.b.x-p.x,near.b.z-p.z)-Math.atan2(-Math.sin(yaw),-Math.cos(yaw)),dir=['↑','←','↓','→'][((Math.round(a/1.5708)%4)+4)%4];
 $('obj').textContent=`🗼 ${lit}/5  ${dir} ${Math.round(nd)} m  🔥 ${em}`+(nd<40&&near.left?`  ⚔ ${near.left}`:'')+(slow>0?'  Esquiva perfeita!':'')}
-hud(p,dt);vidaVila(dt,p);combate(dt,p);vidaMata(dt,p);vidaBrejo(dt,p);
+hud(p,dt);vidaVila(dt,p);combate(dt,p);vidaMata(dt,p);vidaBrejo(dt,p);mecanicas(dt,p);
 time+=dt;if((auto+=dt)>10){auto=0;save()}if(hp<=0||lit===5)end()}
 let swings=0,was=0;function swingId(){return swings}

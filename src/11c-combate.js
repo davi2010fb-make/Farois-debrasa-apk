@@ -7,7 +7,7 @@ let treme=0,invul=0,anciaMorta=false,poupado=0;
 // faíscas dos golpes
 const faiscas=[...Array(36)].map(()=>{const m=new T.Mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:0xffe9a0}));m.visible=false;m.userData={v:V(0,0,0),t:0};S.add(m);return m});let fi=0;
 function faisca(x,y,z,n,cor=0xffe9a0){for(let i=0;i<n;i++){const m=faiscas[fi++%36];m.position.set(x,y,z);m.material.color.set(cor);m.userData.v.set(Math.random()*14-7,Math.random()*9,Math.random()*14-7);m.userData.t=.35;m.visible=true}}
-function ferir(n){if(invul>0||dash>0)return false;hp-=n*[.5,1,1.6][opt.dif];invul=.9;treme=.45;sfx(70,.35,'sawtooth');$('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,180);try{opt.vibra&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}return true}
+function ferir(n){if(invul>0||dash>0)return false;hp-=n*[.5,1,1.6][opt.dif]*(equip==='casca'?.75:1)*(caldoT>0?.6:1);invul=.9;treme=.45;sfx(70,.35,'sawtooth');$('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,180);try{opt.vibra&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}return true}
 function barraVida(){const g=new T.Group(),f=(c,z)=>{const s=new T.Sprite(new T.SpriteMaterial({color:c,depthTest:false,transparent:true,fog:false}));s.renderOrder=z;g.add(s);return s};const fundo=f(0x14101c,8),vida=f(0xff5a4a,9);fundo.scale.set(2.2,.26,1);vida.center.set(0,.5);vida.position.x=-1.04;g.visible=false;S.add(g);return{g,vida}}
 function novoFoe(nome,x,z,monta,ia){const tipo=TIPOS[nome],m=new T.Group(),body=new T.Group();m.add(body);S.add(m);m.position.set(x,H(x,z),z);const partes=monta(body);m.scale.setScalar(tipo.escala);
 const f={m,body,b:-1,nome,tipo,hp:tipo.hp,cool:1,home:m.position.clone(),partes,ia,t:Math.random()*9};foes.push(f);return f}

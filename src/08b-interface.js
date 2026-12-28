@@ -4,7 +4,7 @@ const salvaOpt=()=>store.set('fb-opt',opt);
 const ACOES=[ // id, nome, tecla, botão do controle (null = não muda)
 ['frente','Andar para frente','KeyW',null],['tras','Andar para trás','KeyS',null],['esq','Andar para a esquerda','KeyA',null],['dir','Andar para a direita','KeyD',null],
 ['correr','Correr','ShiftLeft',5],['pular','Pular / planar','Space',0],['golpe','Golpear','KeyJ',2],['esquiva','Esquivar','KeyK',1],['mira','Travar a mira','KeyQ',4],
-['falar','Falar','KeyE',null],['gancho','Gancho','KeyF',6],['lanterna','Lanterna','KeyL',12],['maca','Comer maçã','KeyH',13],['elixir','Beber elixir','KeyR',15],['bolsa','Abrir inventário','KeyI',3],['pausa','Pausar','KeyP',9]];
+['falar','Falar','KeyE',null],['gancho','Gancho','KeyF',6],['lanterna','Lanterna','KeyL',12],['maca','Comer maçã','KeyH',13],['elixir','Beber elixir','KeyR',15],['arco','Atirar com o arco','KeyV',7],['bomba','Lançar bomba','KeyB',8],['bolsa','Abrir inventário','KeyI',3],['pausa','Pausar','KeyP',9]];
 opt.teclas=opt.teclas||{};opt.botoes=opt.botoes||{};opt.pos=opt.pos||{};
 for(const [k,v] of Object.entries({dif:1,ui:1,objetivo:1,fps:0,tremor:1,vibra:1,res:2,campo:1,brilho:1,invx:0,invy:0,tam:1,opac:2,canhoto:0}))if(opt[k]===undefined)opt[k]=v;
 const tec=a=>opt.teclas[a]||ACOES.find(x=>x[0]===a)[2];
@@ -19,7 +19,7 @@ mapa[a]=valor;salvaOpt()}
 addEventListener('keydown',e=>{if(!esperando)return;e.preventDefault();e.stopImmediatePropagation();const w=esperando;esperando=null;
 if(e.code!=='Escape'&&w.tipo==='tecla')guarda_('tecla',w.a,e.code);w.volta()},true);
 // ---------- botões de toque ----------
-const TOQUE={atk:[22,24,80,'Golpe'],jmp:[112,18,66,'Pulo'],dg:[106,96,60,'Esquiva'],lk:[24,118,50,'Mira'],eat:[20,178,50,'Maçã'],elx:[80,178,50,'Elixir'],gan:[186,70,62,'Gancho'],lan:[186,142,62,'Lanterna']};
+const TOQUE={atk:[22,24,80,'Golpe'],jmp:[112,18,66,'Pulo'],dg:[106,96,60,'Esquiva'],lk:[24,118,50,'Mira'],eat:[20,178,50,'Maçã'],elx:[80,178,50,'Elixir'],gan:[186,70,62,'Gancho'],lan:[186,142,62,'Lanterna'],arco:[186,8,60,'Arco'],bombaB:[252,30,56,'Bomba']};
 const tamToque=id=>Math.round(TOQUE[id][2]*[.8,1,1.2,1.4][opt.tam]);
 function centroToque(id){const [r,b]=TOQUE[id],s=tamToque(id),p=opt.pos[id];if(p)return[p.x*innerWidth,p.y*innerHeight];
 const k=[.8,1,1.2,1.4][opt.tam],dx=r*k+s/2;return[opt.canhoto?dx:innerWidth-dx,innerHeight-(b*k+s/2)]}
@@ -81,10 +81,14 @@ function bag(foco){const volta=i=>()=>{bag(i)};const usa=(k,i)=>()=>{use(k);bag(
 menu('Inventário','',[cartao('🍎','Maçã',inv.maca,'Cura 2 corações.','Comer',usa('maca',0)),
 cartao('🧪','Elixir de Brasa',inv.elixir,'Por 30 s o fôlego não acaba e os golpes batem mais forte.','Beber',usa('elixir',1)),
 cartao('🥧','Torta de maçã',inv.torta||0,'Enche toda a vida.','Comer',usa('torta',2)),
-cartao('👩‍🍳','Fazer torta',null,`Junte 3 maçãs (você tem ${inv.maca}).`,inv.maca>=3?'Preparar':'Faltam maçãs',()=>{if(inv.maca>=3){inv.maca-=3;inv.torta=(inv.torta||0)+1;save();sfx(660,.4,'sine')}bag(3)}),
+cartao('🍲','Ensopado',inv.ensopado||0,'Enche a vida e protege por 60 s.','Comer',usa('ensopado',3)),
+cartao('🏹','Flechas',inv.flecha||0,`Atire com ${nomeTecla(tec('arco'))} ou o botão do arco.`,'',volta(4)),
+cartao('💣','Bombas',inv.bomba||0,`Lance com ${nomeTecla(tec('bomba'))}. Quebram rochas rachadas.`,'',volta(5)),
+cartao('🌼','Materiais',null,`Flores ${inv.flor||0} · Cogumelos ${inv.cogumelo||0} · Minério ${inv.minerio||0} · Peixes ${inv.peixe||0}. Cozinhe numa fogueira.`,'',volta(6)),
+...amuletos.map((k,i)=>cartao(AMULETOS[k][0],AMULETOS[k][1],null,AMULETOS[k][2],equip===k?'✓ Usando':'Usar',()=>{equipar(k);bag(7+i)})),
 cartao('🔥','Brasas',null,`${em} guardadas. Trocam-se por melhorias.`,'Ver melhorias',shop),
-cartao('🔱','Cajado do guardião',null,'Golpeie três vezes para o combo. Segure para o giro.','',volta(5)),
-cartao('🪽','Asa de planar',null,'Aperte pular no ar para abrir e fechar.','',volta(6)),
+cartao('🔱','Cajado do guardião',null,'Golpeie três vezes para o combo. Segure para o giro.','',volta(0)),
+cartao('🪽','Asa de planar',null,'Aperte pular no ar para abrir e fechar.','',volta(0)),
 ...(mata.g?[cartao('⚓','Gancho',null,'Puxa você até os anéis azuis.','',volta(7))]:[]),
 ...(brejo.l?[cartao('🏮','Lanterna',null,'Acende braseiros e revela espíritos.','',volta(8))]:[]),
 ['Voltar',back_]],{largo:true,stats:true,classe:'cartoes',foco})}
@@ -92,8 +96,8 @@ cartao('🪽','Asa de planar',null,'Aperte pular no ar para abrir e fechar.','',
 let abaGuia='jogar';
 function guia(volta){const card=(ic,n,d)=>cartao(ic,n,null,d,'');
 const PAG={
-jogar:()=>[card('🗼','Objetivo','Acenda os cinco faróis. Vença as sentinelas perto de cada um e chegue à porta.'),card('🏃','Andar e correr',`Teclado: ${['frente','esq','tras','dir'].map(a=>nomeTecla(tec(a))).join(' ')}, ${nomeTecla(tec('correr'))} corre. Celular: arraste no lado livre da tela. Controle: analógico.`),card('🪽','Pular e planar',`${nomeTecla(tec('pular'))} ou ${nomeBotao(bot('pular'))}. No ar, aperte de novo para abrir a asa.`),card('⚔','Lutar',`${nomeTecla(tec('golpe'))} ou ${nomeBotao(bot('golpe'))}. Três golpes fazem combo. Segure para o giro.`),card('💨','Esquivar',`${nomeTecla(tec('esquiva'))} ou ${nomeBotao(bot('esquiva'))}. Na hora do golpe inimigo, atordoa.`),card('🧗','Escalar','Ande contra árvores, faróis e encostas. A barrinha verde é o fôlego.')],
-inimigos:()=>[card('🗿','Sentinelas','Pedras que acordam quando você chega perto. Esquive no golpe e revide.'),card('🛡','Escudeiras','O golpe de frente não passa. Dê a volta, use o giro ou ataque do alto.'),card('👻','Fogos-fátuos','Só podem ser feridos sob a luz da lanterna.'),card('🌳','Guardião das Raízes','A casca é dura. Use o gancho no anel acima dele.'),card('🐸','Senhora do Lodo','Acenda os quatro braseiros para quebrar a proteção.')],
+jogar:()=>[card('🗼','Objetivo','Acenda os cinco faróis. Vença as sentinelas perto de cada um e chegue à porta.'),card('🏃','Andar e correr',`Teclado: ${['frente','esq','tras','dir'].map(a=>nomeTecla(tec(a))).join(' ')}, ${nomeTecla(tec('correr'))} corre. Celular: arraste no lado livre da tela. Controle: analógico.`),card('🪽','Pular e planar',`${nomeTecla(tec('pular'))} ou ${nomeBotao(bot('pular'))}. No ar, aperte de novo para abrir a asa.`),card('⚔','Lutar',`${nomeTecla(tec('golpe'))} ou ${nomeBotao(bot('golpe'))}. Três golpes fazem combo. Segure para o giro.`),card('💨','Esquivar',`${nomeTecla(tec('esquiva'))} ou ${nomeBotao(bot('esquiva'))}. Na hora do golpe inimigo, atordoa.`),card('🧗','Escalar','Ande contra árvores, faróis e encostas. A barrinha verde é o fôlego.'),card('🏹','Arco e bombas',`${nomeTecla(tec('arco'))} atira, ${nomeTecla(tec('bomba'))} lança bomba. Bombas abrem rochas rachadas.`),card('🔥','Fogueiras','Descanse para curar e salvar, e cozinhe com o que colheu.'),card('🎣','Pesca','Perto da água, pesque. Puxe quando aparecer o aviso.'),card('🛕','Santuários','Guardam amuletos. Há um colosso vigiando.')],
+inimigos:()=>[card('🗿','Sentinelas','Pedras que acordam quando você chega perto. Esquive no golpe e revide.'),card('🛡','Escudeiras','O golpe de frente não passa. Dê a volta, use o giro ou ataque do alto.'),card('👻','Fogos-fátuos','Só podem ser feridos sob a luz da lanterna.'),card('🌳','Guardião das Raízes','A casca é dura. Use o gancho no anel acima dele.'),card('🪲','Besouros de brasa','Correm até você e explodem. Acerte antes ou esquive.'),card('🏹','Arqueiros de ossos','Mantêm distância. O golpe rebate as flechas deles.'),card('🗿','Colossos','Pancada com onda de choque: pule na hora.'),card('🔴','Sentinelas rubras','Mais fortes, com prêmio melhor.'),card('🐸','Senhora do Lodo','Acenda os quatro braseiros para quebrar a proteção.')],
 lugares:()=>MAPA.map((l,i)=>found.has(i)||i===0?card('📍',l.nome,'Descoberto. Dá para viajar até aqui pelo menu de pausa.'):card('❔','Lugar desconhecido','Explore a ilha para descobrir.'))};
 const nomes={jogar:'Como jogar',inimigos:'Inimigos',lugares:'Lugares'};
 menu('Guia do guardião','',[...PAG[abaGuia](),['Voltar',volta]],{largo:true,classe:'cartoes',abas:Object.keys(nomes).map(k=>[nomes[k],()=>{abaGuia=k;guia(volta)},k===abaGuia])})}
