@@ -1,4 +1,4 @@
-let ground;const SZ=128,leaf=sway(new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}),'max(position.y+1.,0.)*.05'),cy=(a,b,h)=>new T.CylinderGeometry(a,b,h,5,1,true),co=(r,h)=>new T.ConeGeometry(r,h,7,1,true),orb=r=>new T.SphereGeometry(r,7,5),W=0x5a3b28,
+let ground;const SZ=128,leaf=folhagemMat('.22'),pedraMat=folhagemMat(0),cy=(a,b,h)=>new T.CylinderGeometry(a,b,h,5,1,true),co=(r,h)=>new T.ConeGeometry(r,h,7,1,true),orb=r=>new T.SphereGeometry(r,7,5),W=0x5a3b28,
 TREES=[[[cy(.3,.5,3),0,-1.8,W],[orb(2.2),0,.8,0x8cc63f],[orb(1.6),1.4,0,0x5b8c36],[orb(1.5),-1.2,1.6,0x79ab48]],
 [[cy(.3,.5,6.4),0,-3.1,W],[co(2.6,3.4),0,0,0x1f4228],[co(2,3),0,1.7,0x2a5433],[co(1.3,2.6),0,3.3,0x386a40]],
 [[cy(.55,.6,5),0,-.6,0x4f7a45],[cy(.3,.3,1.8),1,0,0x5d8a50],[cy(.3,.3,1.4),-1,.9,0x5d8a50],[orb(.55),0,1.9,0x5d8a50]],
@@ -13,14 +13,18 @@ for(let i=0;i<pos.count;i++){const a=i%w,b=Math.floor(i/w),u=Math.min(res,Math.m
 pos.setXYZ(i,x,skirt?y-8:y,z);const q=zone(x,z),k=(noise(x/9,z/9)-.5)*.12,bm=biome(x,z),hi=bm!==3&&y>60?0x8a7a70:0;const tr=trilha(x,z)||terra(x,z);for(let n=0;n<3;n++)col.push(tr&&y>.5?k+rgb(bm===3?0xb9c4d0:0xb08d5e)[n]:k+(y<1.5&&bm!==3?rgb(0xe8c88a)[n]:hi?rgb(hi)[n]:mix(q,j=>rgb(BIO[j][1])[n])))}
 g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeBoundingSphere();
 const mesh=new T.Mesh(g,ground);mesh.receiveShadow=true;const k={mesh,res,trees:null};
-if(res>=16){const mx=ox+SZ/2,mz=oz+SZ/2,bm=biome(mx,mz),[base,esc,alt,regra]=FLORA[bm],sp=base*[1.6,1.2,1][opt.detail],t=(res<48&&LONGE[bm]||res===48&&opt.detail===2&&HI[bm]||TREES[bm]).clone(),m=new T.InstancedMesh(t,leaf,220),o=new T.Object3D();let n=0;k.trunks=[];
-for(let j=Math.ceil(oz/sp);j*sp<oz+SZ;j++)for(let i=Math.ceil(ox/sp);i*sp<ox+SZ&&n<220;i++){const x=(i+(j&1)*.5)*sp+(hash(i,j)-.5)*3,z=j*sp+(hash(j,i)-.5)*3,y=H(x,z);if(y<(bm===4?-1:2.5)||y>75||!regra(x,z)||trilha(x,z)||lugar(x,z,6)||beacons.some(q=>Math.hypot(x-q.x,z-q.z)<48)||Math.hypot(x-ARENA.x,z-ARENA.z)<36)continue;
-const e=esc*(.85+hash(i*3,j)*.35);o.position.set(x,y+(bm===1?4.9:2.8)*e*alt,z);o.scale.set(e,e*alt,e);o.rotation.y=i+j*2;o.updateMatrix();m.setMatrixAt(n++,o.matrix);k.trunks.push([x,z,.45*e,y+(bm===1?6.7:4.6)*e*alt])}
-m.count=n;m.castShadow=res===48&&opt.detail===2;t.boundingSphere=new T.Sphere(V(mx,H(mx,mz)+15,mz),170);k.trees=m;S.add(m)}
-if(res===48&&opt.detail>0){const g2=deco.clone(),r=new T.InstancedMesh(g2,leafStill,24),o=new T.Object3D();let n=0;for(let i=0;i<24;i++){const x=ox+hash(cx*13+i,cz+4)*SZ,z=oz+hash(cz*17+i,cx+8)*SZ,y=H(x,z);if(y<2||y>60||lugar(x,z))continue;o.position.set(x,y,z);o.rotation.y=i*2;o.scale.setScalar(.5+hash(i,cx*3+cz)*1.3);o.updateMatrix();r.setMatrixAt(n++,o.matrix)}
-r.count=n;r.receiveShadow=true;g2.boundingSphere=new T.Sphere(V(ox+SZ/2,H(ox+SZ/2,oz+SZ/2),oz+SZ/2),150);k.rocks=r;S.add(r)}
+if(res>=8){const mx=ox+SZ/2,mz=oz+SZ/2,base=FLORA[biome(mx,mz)][0],sp=base*[1.6,1.2,1][opt.detail],lod=res===48?(opt.detail>0?0:1):res===16?1:2,o=new T.Object3D(),lotes={};k.trunks=[];
+for(let j=Math.ceil(oz/sp);j*sp<oz+SZ;j++)for(let i=Math.ceil(ox/sp);i*sp<ox+SZ;i++){const x=(i+(j&1)*.5)*sp+(hash(i,j)-.5)*3,z=j*sp+(hash(j,i)-.5)*3,y=H(x,z),bm=biome(x,z),[,esc,alt,regra]=FLORA[bm];if(y<(bm===4?-1:2.5)||y>75||!regra(x,z)||trilha(x,z)||lugar(x,z,6)||beacons.some(q=>Math.hypot(x-q.x,z-q.z)<48)||Math.hypot(x-ARENA.x,z-ARENA.z)<36||(res===8&&(i+j&1)))continue;
+const e=esc*(.82+hash(i*3,j)*.4),nome=ESPECIES[bm][noise(x/55+3,z/55)>.62?1:0],l=lotes[nome]||(lotes[nome]=[]);if(l.length>=220)continue;o.position.set(x,y-.25,z);o.scale.set(e,e*alt,e);o.rotation.y=i*1.7+j*2.3;o.updateMatrix();l.push(o.matrix.clone());k.trunks.push([x,z,.45*e,y+TOPO[bm]*e*alt])}
+k.trees=Object.entries(lotes).map(([nome,l])=>{const t=floraCopia(nome+lod),m=new T.InstancedMesh(t,leaf,l.length);l.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=res===48&&opt.detail>0;m.receiveShadow=res===48;m.customDepthMaterial=floraSombra;t.boundingSphere=new T.Sphere(V(mx,H(mx,mz)+18,mz),175);S.add(m);return m})}
+if(res>=16&&opt.detail>0){const mx=ox+SZ/2,mz=oz+SZ/2,bm=biome(mx,mz),o=new T.Object3D(),l=[],poe_=(x,z,e,ry)=>{const y=H(x,z);if(y<1||y>68||lugar(x,z,2)||l.length>=60)return;o.position.set(x,y-.15*e,z);o.scale.set(e,e*(.8+hash(x|0,z|0)*.4),e);o.rotation.y=ry;o.updateMatrix();l.push(o.matrix.clone())};
+// marcos ao longo das trilhas, alternando os lados
+TRILHAS.forEach(([c,n])=>{for(let t=20;t<1250;t+=22){const lado=(t/22&1)?1:-1,d=-Math.sin(t/60)*6+lado*6.6,x=c*t+n*d,z=n*t-c*d;if(x>=ox&&x<ox+SZ&&z>=oz&&z<oz+SZ){poe_(x,z,.75,t);poe_(x+c*1.3,z+n*1.3,.38,t*2)}}});
+// afloramentos onde o terreno é íngreme
+for(let x=ox+8;x<ox+SZ;x+=16)for(let z=oz+8;z<oz+SZ;z+=16){if(Math.hypot(H(x+3,z)-H(x-3,z),H(x,z+3)-H(x,z-3))>5&&!trilha(x,z)){poe_(x,z,2.4,x+z);poe_(x+2.6,z+1,1.3,x);poe_(x-1.5,z+2.4,.8,z)}}
+if(l.length){const g2=floraCopia('pedra'+bm),r=new T.InstancedMesh(g2,pedraMat,l.length);l.forEach((q,i)=>r.setMatrixAt(i,q));r.receiveShadow=true;r.castShadow=res===48;g2.boundingSphere=new T.Sphere(V(mx,H(mx,mz),mz),150);k.rocks=r;S.add(r)}}
 S.add(mesh);return k}
-function drop(k){if(k.rocks){S.remove(k.rocks);k.rocks.geometry.dispose();k.rocks.dispose&&k.rocks.dispose()}S.remove(k.mesh);k.mesh.geometry.dispose();if(k.trees){S.remove(k.trees);k.trees.geometry.dispose();k.trees.dispose&&k.trees.dispose()}}
+function drop(k){if(k.rocks){S.remove(k.rocks);k.rocks.dispose&&k.rocks.dispose()}S.remove(k.mesh);k.mesh.geometry.dispose();for(const t of k.trees||[]){S.remove(t);t.dispose&&t.dispose()}}
 let center='',queue=[];
 function stream(p,budget){const cx=Math.floor(p.x/SZ),cz=Math.floor(p.z/SZ),id=cx+','+cz;
 if(id!==center){center=id;queue=[];const keep=new Set();

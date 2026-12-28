@@ -1,7 +1,12 @@
 // grama com vento, partículas do bioma
 const gm=sway(toon({vertexColors:true,side:T.DoubleSide}),'max(position.y,0.)*.22',true);
-const grass=new T.InstancedMesh(tree([[new T.ConeGeometry(.09,1,3,1,true),0,.5,0xffffff],[new T.ConeGeometry(.08,.75,3,1,true),.25,.35,0xdddddd],[new T.ConeGeometry(.08,.6,3,1,true),-.22,.3,0xcccccc]]),gm,14000),go=new T.Object3D(),gc=new T.Color();grass.frustumCulled=false;grass.receiveShadow=true;S.add(grass);
-const flowers=new T.InstancedMesh(tree([[cy(.02,.03,.5),0,.25,0x6a9a40],[orb(.13),0,.55,0xffffff],[orb(.06),0,.66,0xffdd44]]),gm,900);flowers.frustumCulled=false;S.add(flowers);
+const touceira=(()=>{const P=[],N=[],C=[];const v=(p,c)=>{P.push(...p);N.push(0,1,0);C.push(c,c,c)};
+for(let i=0;i<7;i++){const q=i*2.4,r=i?.08+.05*(i%4):0,x=Math.cos(q)*r,z=Math.sin(q)*r,h=.55+.55*hash(i,7),w=.045,dx=Math.cos(q*1.7),dz=Math.sin(q*1.7),t=.16+.2*hash(i,3),sx=-dz*w,sz=dx*w;
+const a0=[x-sx,0,z-sz],a1=[x+sx,0,z+sz],m0=[x+dx*t*.35-sx*.7,h*.6,z+dz*t*.35-sz*.7],m1=[x+dx*t*.35+sx*.7,h*.6,z+dz*t*.35+sz*.7],p=[x+dx*t,h,z+dz*t];
+v(a0,.55);v(a1,.55);v(m1,.95);v(a0,.55);v(m1,.95);v(m0,.95);v(m0,.95);v(m1,.95);v(p,1.25)}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));return g})();
+const grass=new T.InstancedMesh(touceira,gm,14000),go=new T.Object3D(),gc=new T.Color();grass.frustumCulled=false;grass.receiveShadow=true;S.add(grass);
+const flowers=new T.InstancedMesh(tree([[cy(.015,.025,.5),0,.25,0x6a9a40],...[0,1,2,3,4].map(i=>{const g=new T.SphereGeometry(.075,6,3);g.scale(1,.22,.6);g.translate(.085,0,0);g.rotateY(i*1.2566);return[g,0,.52,0xffffff]}),[new T.SphereGeometry(.04,6,4),0,.55,0xffcc33]]),gm,900);flowers.frustumCulled=false;S.add(flowers);
 const puffs=[...Array(20)].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:0xfff2d8,transparent:true,depthWrite:false}));m.visible=false;m.userData.t=1;S.add(m);return m});
 let pn=0,step_=0,wasAir=false,squash=0;
 function puff(p,k){for(let i=0;i<k;i++){const m=puffs[pn++%20];m.position.set(p.x+(Math.random()-.5),p.y+.2,p.z+(Math.random()-.5));m.userData.t=0;m.visible=true}}
