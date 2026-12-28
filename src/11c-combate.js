@@ -7,7 +7,7 @@ let treme=0,invul=0,anciaMorta=false,poupado=0;
 // faíscas dos golpes
 const faiscas=[...Array(36)].map(()=>{const m=new T.Mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:0xffe9a0}));m.visible=false;m.userData={v:V(0,0,0),t:0};S.add(m);return m});let fi=0;
 function faisca(x,y,z,n,cor=0xffe9a0){for(let i=0;i<n;i++){const m=faiscas[fi++%36];m.position.set(x,y,z);m.material.color.set(cor);m.userData.v.set(Math.random()*14-7,Math.random()*9,Math.random()*14-7);m.userData.t=.35;m.visible=true}}
-function ferir(n){if(invul>0||dash>0)return false;hp-=n;invul=.9;treme=.45;sfx(70,.35,'sawtooth');$('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,180);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}return true}
+function ferir(n){if(invul>0||dash>0)return false;hp-=n*[.5,1,1.6][opt.dif];invul=.9;treme=.45;sfx(70,.35,'sawtooth');$('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,180);try{opt.vibra&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}return true}
 function barraVida(){const g=new T.Group(),f=(c,z)=>{const s=new T.Sprite(new T.SpriteMaterial({color:c,depthTest:false,transparent:true,fog:false}));s.renderOrder=z;g.add(s);return s};const fundo=f(0x14101c,8),vida=f(0xff5a4a,9);fundo.scale.set(2.2,.26,1);vida.center.set(0,.5);vida.position.x=-1.04;g.visible=false;S.add(g);return{g,vida}}
 function novoFoe(nome,x,z,monta,ia){const tipo=TIPOS[nome],m=new T.Group(),body=new T.Group();m.add(body);S.add(m);m.position.set(x,H(x,z),z);const partes=monta(body);m.scale.setScalar(tipo.escala);
 const f={m,body,b:-1,nome,tipo,hp:tipo.hp,cool:1,home:m.position.clone(),partes,ia,t:Math.random()*9};foes.push(f);return f}
@@ -68,5 +68,5 @@ const luta=ancia.hp>0&&Math.hypot(p.x-arena.x,p.z-arena.z)<34;$('chefe').style.d
 // faíscas, barras de vida e tremor rodam a cada quadro
 function animaCombate(dt){for(const m of faiscas){if(!m.visible)continue;const u=m.userData;u.t-=dt;u.v.y-=26*dt;m.position.addScaledVector(u.v,dt);m.scale.setScalar(Math.max(.1,u.t*3));if(u.t<=0)m.visible=false}
 for(const f of foes){const b=f.barra,ver=mode==='play'&&f.m.visible&&f.hp>0&&f.hp<f.tipo.hp&&f!==ancia;b.g.visible=ver;if(ver){b.g.position.copy(f.m.position);b.g.position.y+=(f.tipo.alt||4.2*f.tipo.escala);b.vida.scale.set(2.08*f.hp/f.tipo.hp,.18,1)}}
-if(treme>0){treme=Math.max(0,treme-dt*1.8);C.position.x+=(Math.random()-.5)*treme;C.position.y+=(Math.random()-.5)*treme}
+if(treme>0){treme=Math.max(0,treme-dt*1.8);C.position.x+=(Math.random()-.5)*treme*opt.tremor;C.position.y+=(Math.random()-.5)*treme*opt.tremor}
 if(mode!=='play'){$('chefe').style.display='none'}}

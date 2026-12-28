@@ -56,7 +56,7 @@ function mostrar(){const d=$('dlg').children;d[0].textContent=conversa.n.nome;d[
 function proxima(){if(!conversa)return;if(++conversa.i<conversa.falas.length){mostrar();return}fimConversa();if(mode==='play'){on=true;for(const k in keys)keys[k]=false}}
 function fimConversa(){conversa=null;$('dlg').style.display='none';$('talk').style.display='none'}
 $('dlg').onclick=proxima;$('talk').onclick=falar;
-addEventListener('keydown',e=>{if(e.repeat)return;if(conversa&&(e.code==='Space'||e.code==='KeyE'||e.code==='Enter'))proxima();else if(e.code==='KeyE'&&mode==='play')falar()});
+addEventListener('keydown',e=>{if(e.repeat)return;if(conversa&&(e.code==='Space'||eh(e,'falar')||e.code==='Enter'))proxima();else if(eh(e,'falar')&&mode==='play')falar()});
 function vidaVila(dt,p){const t=clock.elapsedTime;
 for(const a of macasChao){if(a.volta>0){if((a.volta-=dt)<=0)a.m.visible=true}else if(Math.hypot(p.x-a.x,p.z-a.z)<1.8){inv.maca++;a.m.visible=false;a.volta=90;toast('Maçã colhida: '+inv.maca)}}
 perto_=null;let md=3.6;

@@ -75,12 +75,53 @@ body:not(.jogando) #chefe{display:none!important}
 #pular{position:absolute;right:12px;top:calc(9vh + 8px);pointer-events:auto;margin:0;padding:7px 14px;font-size:13px;background:#0008;color:#fff;border:1px solid #fff6}
 body.cena #cap{z-index:7;background:linear-gradient(#0000,#000d);bottom:0;font-size:18px;transition:opacity .3s;min-height:9vh}body.cena #cap b{display:block;color:#ffd98a;font-size:14px;letter-spacing:2px}
 #lugar{position:fixed;left:0;right:0;top:16%;text-align:center;pointer-events:none;opacity:0;z-index:5}#lugar.ve{animation:titulo 4s ease both}#lugar h3{margin:0;font:700 34px 'Grenze Gotisch',serif;color:#fff4dc;text-shadow:0 2px 10px #000}#lugar p{margin:2px;color:#ffd98a;font-size:13px;letter-spacing:3px;text-shadow:0 1px 4px #000}
+
+/* interface nova: compacta, clara e ajustável */
+:root{--ui:1}
+#hud{left:calc(10px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));zoom:var(--ui);font-size:12px}
+#hearts{font-size:16px;letter-spacing:1px;line-height:1.1}
+#fol{width:104px;height:5px;margin:3px 0 4px;background:#0008;border-radius:3px;overflow:hidden;visibility:hidden}#fol i{display:block;height:100%}
+#obj{font-size:12px;max-width:none;width:max-content;background:#0006;border-radius:10px;padding:2px 9px;white-space:pre}
+#quest{font-size:11px;margin-top:4px;max-width:200px;opacity:.95}#buff{font-size:12px;color:#ffd98a;margin-top:3px}
+#pz,#bg{display:none;width:36px;height:36px;padding:0;font-size:15px;line-height:1;border-radius:50%;top:calc(8px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}#bg{right:calc(54px + env(safe-area-inset-right,0px));font-size:17px}
+#fps{display:none;position:fixed;right:100px;top:14px;font-size:11px;text-shadow:0 1px 2px #000;pointer-events:none}
+#toast{font-size:19px;top:13%;padding:0 130px}
+#lugar{top:13%}#lugar h3{font-size:24px}#lugar p{font-size:10px}
+#chefe{top:calc(44px + env(safe-area-inset-top,0px));width:min(300px,44vw);font-size:15px}#chefe div{height:8px;border-width:1px}
+#talk{font-size:14px;padding:8px 16px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#dlg{width:min(520px,70vw);font-size:15px;padding:10px 14px 6px}#dlg b{font-size:19px}
+.tb{font-size:10px;box-shadow:0 2px 6px #0005}.tb big{font-size:20px}#elx{display:none}
+#msg.painel #card{width:min(560px,94vw);margin:0 auto;padding:12px 16px;max-height:94%;scrollbar-width:thin}
+#msg.painel{align-items:center}#msg.painel.largo #card{width:min(720px,96vw)}
+#msg.painel h1{font-size:26px;padding-bottom:4px}#msg p{font-size:13px}#msg p:empty{display:none}
+#abas{display:flex;gap:6px;margin:0 0 8px}#abas:empty{display:none}#abas button{margin:0;flex:1;padding:8px 4px;font-size:14px;background:#0006;color:#fff4dc;border:1px solid #e8b04a66;border-radius:18px}#abas button.ativa{background:#e8b04a;color:#2a1a10}
+#btns{display:flex;flex-direction:column}
+#btns button,#msg.painel #btns button{font-size:15px;padding:9px 12px}
+#btns button:hover,#btns button:focus-visible{transform:none}
+#msg.painel #btns.grade{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#msg.painel #btns.linhas{display:flex;flex-direction:column;gap:5px}
+#btns button.linha{display:flex;justify-content:space-between;align-items:center;gap:10px}#btns button.linha::before{content:none}
+.linha em{font-style:normal;color:#ffd98a;white-space:nowrap}.linha em i{font-style:normal;opacity:.6;padding:0 6px}.linha em.tecla{border:1px solid #e8b04a88;border-radius:5px;padding:2px 9px;background:#0007}
+#btns button.linha:hover .linha em,#btns button.linha:focus em{color:#2a1a10}
+#msg.painel #btns.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cartao{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid #e8b04a66;border-radius:8px;background:#0e1a30cc;padding:9px 10px}
+#btns button.cartao{border-left-width:1px;animation:none}.cartao .ic{font-style:normal;font-size:26px;line-height:1}.cartao b{font-size:14px}.cartao u{text-decoration:none;color:#ffd98a}.cartao small{font-size:12px;font-weight:500;line-height:1.3;opacity:.85}.cartao em{margin-top:auto;font-style:normal;font-size:12px;border:1px solid #e8b04a;border-radius:12px;padding:2px 10px}.cartao.vazio{opacity:.5}
+#btns.cartoes .voltar,#btns.cartoes button[data-i]{grid-column:1/-1;max-width:none}
+#btns small{display:block;font-weight:500;font-size:12px;opacity:.8}#btns button.grande b{display:block}
+#msg.titulo #card{padding:10px 6vw}#msg.titulo h1{font-size:clamp(40px,13vh,76px)}#msg.titulo p{letter-spacing:1px}#msg.titulo #btns button{max-width:300px}
+#msg.titulo #card::before{content:'\2014  UMA AVENTURA NA ILHA  \2014';white-space:pre;display:block;color:#e8b04a;font-size:11px;letter-spacing:3px}
+#editor{display:none;position:fixed;inset:0;z-index:30;background:#0b1228cc;touch-action:none}
+#editor .barra{position:absolute;left:50%;transform:translateX(-50%);top:12px;display:flex;gap:10px;align-items:center;white-space:nowrap;font-size:14px}#editor .barra button{margin:0;padding:8px 14px;font-size:14px}
+#editor .bola{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed #e8b04a;background:#e8b04a33;font-size:12px;font-weight:800;touch-action:none}
+@media(pointer:coarse){body.jogando #elx{display:block}}
+.ic2{display:inline-block;width:28px}
+@media(orientation:portrait){#toast{padding:0 16px;top:16%}}
 </style>
 </head>
 <body>
-<div id="hud"><div id="hearts"></div><div id="obj"></div><div id="quest"></div></div><svg id="wheel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" pathLength="100" stroke="#0008"/><circle id="arc" cx="20" cy="20" r="15" pathLength="100"/></svg><div id="toast"></div><button class="tb" id="lk"><big>◎</big>Mira</button><button class="tb" id="eat">Maçã</button><button class="tb" id="gan"><big>⚓</big>Gancho</button><button class="tb" id="lan"><big>⚓</big>Lanterna</button><button id="bg">Bolsa</button>
+<div id="hud"><div id="hearts"></div><div id="fol"><i></i></div><div id="obj"></div><div id="quest"></div><div id="buff"></div></div><div id="toast"></div><button class="tb" id="lk"><big>◎</big>Mira</button><button class="tb" id="eat">Maçã</button><button class="tb" id="elx">Elixir</button><button class="tb" id="gan"><big>⚓</big>Gancho</button><button class="tb" id="lan"><big>⚓</big>Lanterna</button><button id="bg" title="Inventário">🎒</button>
 <button class="tb" id="atk"><big>⚔</big>Golpe</button><button class="tb" id="jmp"><big>⤒</big>Pulo</button><button class="tb" id="dg"><big>💨</big>Esquiva</button>
-<div id="msg"><div id="fx"><u></u><i style="left:0%;animation-delay:-0s;animation-duration:7s"></i><i style="left:53%;animation-delay:-7s;animation-duration:8s"></i><i style="left:6%;animation-delay:-3s;animation-duration:9s"></i><i style="left:59%;animation-delay:-10s;animation-duration:10s"></i><i style="left:12%;animation-delay:-6s;animation-duration:11s"></i><i style="left:65%;animation-delay:-2s;animation-duration:7s"></i><i style="left:18%;animation-delay:-9s;animation-duration:8s"></i><i style="left:71%;animation-delay:-5s;animation-duration:9s"></i><i style="left:24%;animation-delay:-1s;animation-duration:10s"></i><i style="left:77%;animation-delay:-8s;animation-duration:11s"></i><i style="left:30%;animation-delay:-4s;animation-duration:7s"></i><i style="left:83%;animation-delay:-0s;animation-duration:8s"></i><i style="left:36%;animation-delay:-7s;animation-duration:9s"></i><i style="left:89%;animation-delay:-3s;animation-duration:10s"></i><i style="left:42%;animation-delay:-10s;animation-duration:11s"></i><i style="left:95%;animation-delay:-6s;animation-duration:7s"></i><i style="left:48%;animation-delay:-2s;animation-duration:8s"></i><i style="left:1%;animation-delay:-9s;animation-duration:9s"></i><i style="left:54%;animation-delay:-5s;animation-duration:10s"></i><i style="left:7%;animation-delay:-1s;animation-duration:11s"></i><i style="left:60%;animation-delay:-8s;animation-duration:7s"></i><i style="left:13%;animation-delay:-4s;animation-duration:8s"></i></div><div id="card"><h1 id="ttl"></h1><p id="txt"></p><div id="stats"></div><div id="btns"></div></div></div><div id="cine"><i></i><i></i><div id="veu"></div><div id="titulo"></div><button id="pular">Pular ⏭</button></div><div id="cap"></div><div id="lugar"></div><button id="talk">Falar</button><div id="dano"></div><div id="chefe"><span>Sentinela Anciã</span><div><i></i></div></div><div id="dlg"><b></b><span></span><small>toque para continuar ▶</small></div><button id="pz">II Pausa</button><div id="joy"><b></b></div>
+<div id="msg"><div id="fx"><u></u><i style="left:0%;animation-delay:-0s;animation-duration:7s"></i><i style="left:53%;animation-delay:-7s;animation-duration:8s"></i><i style="left:6%;animation-delay:-3s;animation-duration:9s"></i><i style="left:59%;animation-delay:-10s;animation-duration:10s"></i><i style="left:12%;animation-delay:-6s;animation-duration:11s"></i><i style="left:65%;animation-delay:-2s;animation-duration:7s"></i><i style="left:18%;animation-delay:-9s;animation-duration:8s"></i><i style="left:71%;animation-delay:-5s;animation-duration:9s"></i><i style="left:24%;animation-delay:-1s;animation-duration:10s"></i><i style="left:77%;animation-delay:-8s;animation-duration:11s"></i><i style="left:30%;animation-delay:-4s;animation-duration:7s"></i><i style="left:83%;animation-delay:-0s;animation-duration:8s"></i><i style="left:36%;animation-delay:-7s;animation-duration:9s"></i><i style="left:89%;animation-delay:-3s;animation-duration:10s"></i><i style="left:42%;animation-delay:-10s;animation-duration:11s"></i><i style="left:95%;animation-delay:-6s;animation-duration:7s"></i><i style="left:48%;animation-delay:-2s;animation-duration:8s"></i><i style="left:1%;animation-delay:-9s;animation-duration:9s"></i><i style="left:54%;animation-delay:-5s;animation-duration:10s"></i><i style="left:7%;animation-delay:-1s;animation-duration:11s"></i><i style="left:60%;animation-delay:-8s;animation-duration:7s"></i><i style="left:13%;animation-delay:-4s;animation-duration:8s"></i></div><div id="card"><h1 id="ttl"></h1><p id="txt"></p><div id="stats"></div><div id="abas"></div><div id="btns"></div></div></div><div id="cine"><i></i><i></i><div id="veu"></div><div id="titulo"></div><button id="pular">Pular ⏭</button></div><div id="cap"></div><div id="lugar"></div><button id="talk">Falar</button><div id="dano"></div><div id="chefe"><span>Sentinela Anciã</span><div><i></i></div></div><div id="dlg"><b></b><span></span><small>toque para continuar ▶</small></div><button id="pz" title="Pausa">II</button><div id="fps"></div><div id="editor"></div><div id="joy"><b></b></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,$=id=>document.getElementById(id),V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -365,21 +406,21 @@ ink=false;f.position.set(x+Math.cos(q)*12,0,z+Math.sin(q)*12);f.position.y=H(f.p
 const nome_=k%5===4?'bruta':k%3===2?'corredora':'sentinela',tipo=TIPOS[nome_];adorna(body,f.userData,nome_,k);f.scale.setScalar(tipo.escala);if(nome_==="corredora"){f.scale.x*=.72;f.scale.z*=.82}foes.push({m:f,body,b:i,tipo,hp:tipo.hp,cool:0,home:f.position.clone()})}}
 const keys={},In={x:0,y:0,jump:false,run:false};let yaw=0,pitch=.35,vy=0,hp=100,st=100,swing=0,on=false,over=false,tJump=false,dash=0,dashKey=false,padB=false,dist=8,joy=null,look=null,padX=false;
 const hit=()=>{if(!on||swing>.08)return;const now=performance.now()/1000;combo=now-lastHit<.9?(combo+1)%3:0;lastHit=now;swing=.4;if(airborne&&!slam){slam=true;vy=-32}sfx(180+combo*60,.15,'square')};
-function hurt(f,n,push,forte){if(bloqueia(f,forte))return;const q=f.m.position,d=Math.hypot(q.x-P.position.x,q.z-P.position.z)||1;faisca(q.x,q.y+(f.nome==='vespa'?0:2),q.z,9);treme=Math.max(treme,forte?.35:.18);if(f.nome==='ancia')push=0;if(f.nome==='cuspidora'||f.nome==='raiz'||f.nome==='senhora')push=0;f.hp-=n;f.body.scale.set(1.5,.6,1.5);q.x+=(q.x-P.position.x)/d*push/f.tipo.escala;q.z+=(q.z-P.position.z)/d*push/f.tipo.escala;sfx(120,.2,'sawtooth');if(f.hp<=0&&!(f.die>0)){f.die=.7;kills++;em+=f.tipo.brasas;faisca(q.x,q.y+1.5,q.z,20,0x8fd8ff);if(f.nome==='ancia')morreAncia();if(f.nome==='raiz')morreRaiz();if(f.nome==='senhora')morreSenhora()}}
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyJ')hit();if(e.code==='Space')e.preventDefault()});
+function hurt(f,n,push,forte){if(bloqueia(f,forte))return;const q=f.m.position,d=Math.hypot(q.x-P.position.x,q.z-P.position.z)||1;faisca(q.x,q.y+(f.nome==='vespa'?0:2),q.z,9);treme=Math.max(treme,forte?.35:.18);if(f.nome==='ancia')push=0;if(f.nome==='cuspidora'||f.nome==='raiz'||f.nome==='senhora')push=0;f.hp-=n+(elixirT>0?1:0);f.body.scale.set(1.5,.6,1.5);q.x+=(q.x-P.position.x)/d*push/f.tipo.escala;q.z+=(q.z-P.position.z)/d*push/f.tipo.escala;sfx(120,.2,'sawtooth');if(f.hp<=0&&!(f.die>0)){f.die=.7;kills++;em+=f.tipo.brasas;faisca(q.x,q.y+1.5,q.z,20,0x8fd8ff);if(f.nome==='ancia')morreAncia();if(f.nome==='raiz')morreRaiz();if(f.nome==='senhora')morreSenhora()}}
+addEventListener('keydown',e=>{keys[e.code]=true;if(eh(e,'golpe')&&!e.repeat)hit();if(e.code==='Space')e.preventDefault()});
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const cv=R.domElement;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,moved:0};
-if(e.pointerType==='touch'&&e.clientX<innerWidth/2)joy=p;else look=p});
+if(e.pointerType==='touch'&&(opt.canhoto?e.clientX>innerWidth/2:e.clientX<innerWidth/2))joy=p;else look=p});
 cv.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){joy.lx=e.clientX;joy.ly=e.clientY}
-if(look&&e.pointerId===look.id){const dx=e.clientX-look.lx,dy=e.clientY-look.ly;yaw-=dx*(.003+opt.sens*.0015);pitch+=dy*.004;look.moved+=Math.abs(dx)+Math.abs(dy);look.lx=e.clientX;look.ly=e.clientY}});
+if(look&&e.pointerId===look.id){const dx=e.clientX-look.lx,dy=e.clientY-look.ly;yaw-=dx*(.003+opt.sens*.0015)*(opt.invx?-1:1);pitch+=dy*.004*(opt.invy?-1:1);look.moved+=Math.abs(dx)+Math.abs(dy);look.lx=e.clientX;look.ly=e.clientY}});
 const up=e=>{if(joy&&e.pointerId===joy.id)joy=null;if(look&&e.pointerId===look.id){if(e.pointerType==='mouse'&&look.moved<5)hit();look=null}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
 $('atk').onpointerdown=()=>{atkT=true;hit()};$('atk').onpointerup=$('atk').onpointercancel=$('atk').onpointerleave=()=>atkT=false;$('jmp').onpointerdown=e=>{$('jmp').setPointerCapture(e.pointerId);tJump=true};
 $('jmp').onpointerup=$('jmp').onpointercancel=()=>tJump=false;
 const dodge=()=>{if(on&&dash<=0&&st>=25){dash=.28;st-=25}};
-addEventListener('keydown',e=>{if(e.code==='KeyK'&&!e.repeat)dodge()});
+addEventListener('keydown',e=>{if(eh(e,'esquiva')&&!e.repeat)dodge()});
 addEventListener('wheel',e=>dist=Math.max(5,Math.min(16,dist+e.deltaY*.01)),{passive:true});
 $('dg').onpointerdown=dodge;
 const mem={};const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -403,53 +444,148 @@ const loop=f=>{const src=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC
 const v=opt.amb/3,t=clock.elapsedTime;air.g.gain.value=v*[.06,.04,.14,.18,.04,.12][bm]*(1+.4*Math.sin(t*.4));air.lp.frequency.value=[400,300,800,1100,250,180][bm];
 sea_.g.gain.value=v*Math.max(0,1-Math.max(0,H(p.x,p.z))/12)*.2*(.6+.4*Math.sin(t*.9));
 if((chirp-=dt)<0){chirp=.3+Math.random()*2.5;const f={0:2400,1:1800,4:3900,5:60}[bm];if(f){beep(f+Math.random()*400,bm===5?.8:.09,opt.amb*.35,'sine');if(bm!==5)setTimeout(()=>beep(f*1.25,.08,opt.amb*.3,'sine'),110)}}}catch(e){}}
-function quality(){const d=opt.detail;rad=[4,5,7][d];S.fog.far=rad*SZ*.95;sun.castShadow=d>0;R.setPixelRatio(Math.min(devicePixelRatio,[.8,1.25,1.75][d]));size();center=''}
-const ICONES={Jog:'▶',Opç:'⚙',Con:'🎮',Vol:'↩',Inv:'🎒',Mis:'📜',Mel:'✨',Sal:'💾',Sav:'💾',Apa:'🗑',Mús:'🎵',Efe:'🔔',Amb:'🌿',Det:'🔍',Câm:'🎥',Maç:'🍎',Eli:'🧪',Vid:'❤',Fôl:'💨',For:'💪',Tel:'🏠'};
-function menu(t,x,list){on=false;const tit=t==='Faróis de Brasa';document.body.className='';$('msg').className=tit?'titulo':'painel';$('joy').style.display='none';
-$('stats').innerHTML=mode==='play'?[`❤ ${Math.ceil(Math.max(0,hp)/20)}/${maxHp()/20}`,`🔥 ${em} brasas`,`🗼 ${beacons.filter(b=>b.lit).length}/5`,`🗺 ${found.size}/18`,`🍎 ${inv.maca}`].map(v=>'<span>'+v+'</span>').join(''):'';$('ttl').textContent=t;$('txt').textContent=x;const box=$('btns');box.innerHTML='';
-for(const [label,fn] of list){const b=document.createElement('button');b.textContent=label;if(b.dataset){b.dataset.i=label.startsWith('Continuar')?'▶':ICONES[label.slice(0,3)]||'◆';b.style.animationDelay=box.children.length*.05+'s'}b.onclick=()=>{audio();sfx(520,.1);fn()};box.append(b)}
-$('msg').style.display='flex';$('pz').style.display=$('hud').style.display=$('bg').style.display=$('wheel').style.display='none';box.firstChild&&box.firstChild.focus()}
-function play(){mode='play';on=true;document.body.className='jogando';atkT=tJump=false;joy=look=null;shot=null;$('msg').style.display=$('cap').style.display='none';$('pz').style.display=$('hud').style.display=$('bg').style.display=$('wheel').style.display='block';for(const k in keys)keys[k]=false}
-const title=()=>{mode='title';shot=null;$('cap').style.display='none';menu('Faróis de Brasa','A ilha apagou. Cinco faróis esperam por você.',[['Jogar',slots],['Opções',()=>options(title)],['Controles',help]])};
-const help=()=>menu('Controles','Teclado: WASD anda, Shift corre, Espaço pula e plana, J ou clique golpeia (três seguidos fazem um combo; no ar, investida), esquiva na hora do golpe atordoa, K esquiva, Esc pausa, Q mira, H come maçã, I abre a bolsa. Pulo no ar abre e fecha a asa. L acende a lanterna e F usa o gancho. Ande contra árvores, faróis e encostas para escalar. Segure o golpe para o giro. Controle: analógicos, A pula, X golpeia, B esquiva, RB corre, Start pausa. Toque: arraste à esquerda para andar e à direita para olhar.',[['Voltar',title]]);
+function quality(){const d=opt.detail,res=[.65,.82,1][opt.res??2];rad=[4,5,7][d];S.fog.far=rad*SZ*.95;sun.castShadow=d>0;R.setPixelRatio(Math.min(devicePixelRatio,[.8,1.25,1.75][d])*res);size();center=''}
+function play(){mode='play';on=true;document.body.className='jogando';atkT=tJump=false;joy=look=null;shot=null;$('msg').style.display=$('cap').style.display='none';$('pz').style.display=$('hud').style.display=$('bg').style.display='block';for(const k in keys)keys[k]=false}
 const clockText=t=>Math.floor(t/60)+' min '+Math.floor(t%60)+' s';
-function slots(){menu('Saves','Escolha um espaço.',[1,2,3].map(n=>{const d=store.get('fb-'+n);return[d?`Save ${n}: ${d.lit.length} de 5 faróis, ${clockText(d.time)}`:`Save ${n}: novo jogo`,()=>d?saved(n):load(n)]}).concat([['Voltar',title]]))}
-function saved(n){menu('Save '+n,'O que fazer com este save?',[['Continuar',()=>load(n)],['Apagar e começar de novo',()=>{store.set('fb-'+n,null);load(n)}],['Voltar',slots]])}
-function options(back){const names=['desligado','baixo','médio','alto'],item=(label,key,vals,max)=>[`${label}: ${vals[opt[key]]}`,()=>{opt[key]=(opt[key]+1)%max;store.set('fb-opt',opt);quality();gx=1e9;for(const [key,k] of chunks){drop(k);chunks.delete(key)}options(back)}];
-menu('Opções','Toque para trocar.',[item('Música','music',names,4),item('Efeitos','sfx',names,4),item('Ambiente','amb',names,4),item('Detalhes','detail',['baixo','médio','alto'],3),item('Efeitos visuais','fx',['desligados','ligados'],2),item('Câmera','sens',['lenta','suave','normal','rápida'],4),['Voltar',back]])}
 function paint(b,l){b.lit=l;b.top.material.color.set(l?0xffb347:0x3a3f55);b.top.material.emissive.set(l?0xaa5500:0);b.ray.material.color.set(l?0xffc060:0x8fd8ff)}
-function load(n){slot=n;const d=store.get('fb-'+n),lit=d?d.lit:[];kills=d?d.kills:0;time=d?d.time:0;upg=Object.assign({},d&&d.upg);inv=Object.assign({maca:2,elixir:1},d&&d.inv);chests=new Set(d&&d.cx);quest=(d&&d.qm)||0;anciaMorta=!!(d&&d.an);mata=Object.assign({g:0,r:0,b:0,i:0},d&&d.mt);brejo=Object.assign({l:0,s:0,b:0,i:0},d&&d.br);mata.c=[...(d&&d.mt&&d.mt.c||[0,0,0])];raioOnda=0;onda.visible=false;invul=0;for(const s of tiros)s.m.visible=false;fimConversa();found=new Set(d&&d.fd);vistos.clear();((d&&d.vi)||[]).forEach(x=>vistos.add(x));ato=null;hpAntes=0;done=new Set(d&&d.cl);climb=perch=lock=null;gliding=tired=false;em=(d&&d.em)||0;hp=maxHp();st=maxSt();slam=false;slow=0;vy=0;swing=dash=0;
+function load(n){slot=n;const d=store.get('fb-'+n),lit=d?d.lit:[];kills=d?d.kills:0;time=d?d.time:0;upg=Object.assign({},d&&d.upg);elixirT=0;inv=Object.assign({maca:2,elixir:1,torta:0},d&&d.inv);chests=new Set(d&&d.cx);quest=(d&&d.qm)||0;anciaMorta=!!(d&&d.an);mata=Object.assign({g:0,r:0,b:0,i:0},d&&d.mt);brejo=Object.assign({l:0,s:0,b:0,i:0},d&&d.br);mata.c=[...(d&&d.mt&&d.mt.c||[0,0,0])];raioOnda=0;onda.visible=false;invul=0;for(const s of tiros)s.m.visible=false;fimConversa();found=new Set(d&&d.fd);vistos.clear();((d&&d.vi)||[]).forEach(x=>vistos.add(x));ato=null;hpAntes=0;done=new Set(d&&d.cl);climb=perch=lock=null;gliding=tired=false;em=(d&&d.em)||0;hp=maxHp();st=maxSt();slam=false;slow=0;vy=0;swing=dash=0;
 const x=d?d.x:MAPA[0].x,z=d?d.z:MAPA[0].z+10;P.position.set(x,H(x,z),z);beacons.forEach((b,i)=>paint(b,lit.includes(i)));
 for(const f of foes){f.hp=lit.includes(f.b)?0:f.tipo.hp;f.stun=0;f.m.visible=f.hp>0;f.m.position.copy(f.home);f.die=f.wind=0;f.body.rotation.x=0;f.body.scale.set(1,1,1);f.cool=1;f.bote=f.corre=0;if(f===ancia&&anciaMorta){f.hp=0;f.m.visible=false}}
 aplicaMata();aplicaBrejo();if(d)play();else cine(FILME.abertura(),play)}
-function save(){store.set('fb-'+slot,{vi:[...vistos],v:3,mt:mata,br:brejo,an:anciaMorta,qm:quest,inv,cx:[...chests],fd:[...found],cl:[...done],em,upg,lit:beacons.map((b,i)=>b.lit?i:-1).filter(i=>i>=0),kills,time,x:P.position.x,z:P.position.z})}
-function shop(){menu('Melhorias',`Você tem ${em} brasas.`,Object.entries(SKILLS).map(([k,sk])=>{const n=lv(k),c=sk.custo*(n+1);return[n<sk.max?`${sk.nome} ${n}/${sk.max}: ${c} brasas`:`${sk.nome}: no máximo`,()=>{if(n<sk.max&&em>=c){em-=c;upg[k]=n+1;if(k==='vida')hp=maxHp();save()}shop()}]}).concat([['Voltar',()=>{on=true;pause()}]]))}
-function gestos(){menu('Gestos','O guardião também sabe se expressar.',Object.entries(NOMES_GESTO).map(([k,n])=>[n,()=>{play();faz(k)}]).concat([['Voltar',()=>{on=true;pause()}]]))}
-function cenas(){const rever=f=>()=>{const volta=()=>{play();save()};cine(f(),volta)};menu('Cenas','Reveja os momentos da história.',[['Abertura',rever(FILME.abertura)],...beacons.map((b,i)=>b.lit&&[FALA_FAROL[i][0],rever(()=>FILME.farol(i,b))]).filter(Boolean),['Voltar',()=>{on=true;pause()}]])}
-function pause(){if(mode!=='play'||!on)return;save();menu('Pausa',`${kills} sentinelas vencidas em ${clockText(time)}.`,[['Continuar',play],['Inventário',bag],['Viajar',viajar],['Missões',log],['Melhorias',shop],['Gestos',gestos],['Cenas',cenas],['Opções',()=>options(()=>{on=true;pause()})],['Salvar e sair',title]])}
+function save(){store.set('fb-ult',slot);store.set('fb-'+slot,{vi:[...vistos],v:3,mt:mata,br:brejo,an:anciaMorta,qm:quest,inv,cx:[...chests],fd:[...found],cl:[...done],em,upg,lit:beacons.map((b,i)=>b.lit?i:-1).filter(i=>i>=0),kills,time,x:P.position.x,z:P.position.z})}
+function shop(){menu('Melhorias',`Você tem ${em} brasas.`,Object.entries(SKILLS).map(([k,sk])=>{const n=lv(k),c=sk.custo*(n+1);return[n<sk.max?`${sk.nome} ${n}/${sk.max}: ${c} brasas`:`${sk.nome}: no máximo`,()=>{if(n<sk.max&&em>=c){em-=c;upg[k]=n+1;if(k==='vida')hp=maxHp();save()}shop()}]}).concat([['Voltar',()=>{on=true;pause()}]]),{stats:true})}
+function gestos(){menu('Gestos','O guardião também sabe se expressar.',Object.entries(NOMES_GESTO).map(([k,n])=>[n,()=>{play();faz(k)}]).concat([['Voltar',()=>{on=true;pause()}]]),{classe:'grade',largo:true})}
+function cenas(){const rever=f=>()=>{const volta=()=>{play();save()};cine(f(),volta)};menu('Cenas','Reveja os momentos da história.',[['Abertura',rever(FILME.abertura)],...beacons.map((b,i)=>b.lit&&[FALA_FAROL[i][0],rever(()=>FILME.farol(i,b))]).filter(Boolean),['Voltar',()=>{on=true;pause()}]],{classe:'grade',largo:true})}
+function pause(){if(mode!=='play'||!on)return;save();menu('Pausa',`${kills} sentinelas vencidas em ${clockText(time)}.`,[['Continuar',play],['Inventário',()=>bag()],['Viajar',viajar],['Missões',log],['Melhorias',shop],['Guia',()=>guia(()=>{on=true;pause()})],['Gestos',gestos],['Cenas',cenas],['Cfg',()=>options(()=>{on=true;pause()})],['Salvar e sair',title]].map(([t,f])=>t==='Cfg'?{html:'<span class="ic2">⚙</span>Configurações',f}:[t,f]),{stats:true,classe:'grade'})}
  // viagem rápida para os lugares já descobertos
 function viajar(){const ir=l=>()=>{const x=l===MAPA[0]?l.x:l.x+(l.b===1||l.b===4?0:14),z=l===MAPA[0]?l.z+10:l.z+Math.min(l.raio-4,l===MAPA[5]?34:30);P.position.set(x,H(x,z),z);vel.set(0,0,0);vy=0;climb=perch=puxa=null;gliding=false;yaw=0;gx=1e9;stream(P.position,60);play();save()};
-menu('Viajar','Escolha um lugar já descoberto.',MAPA.map((l,i)=>[l.nome,ir(l),i]).filter(([,,i])=>i===0||found.has(i)).map(([n,f])=>[n,f]).concat([['Voltar',()=>{on=true;pause()}]]))}
+menu('Viajar','Escolha um lugar já descoberto.',MAPA.map((l,i)=>[l.nome,ir(l),i]).filter(([,,i])=>i===0||found.has(i)).map(([n,f])=>[n,f]).concat([['Voltar',()=>{on=true;pause()}]]),{classe:'grade',largo:true})}
 $('pz').onclick=pause;addEventListener('blur',pause);
-addEventListener('keydown',e=>{if(shot&&(e.code==='Escape'||e.code==='KeyP')){pula();return}if(e.code==='Escape'||e.code==='KeyP'){if(mode==='play')on?pause():play()}else if(shot&&(e.code==='Space'||e.code==='Enter'))skip();
-else if(!on&&(e.code==='ArrowDown'||e.code==='ArrowUp'))nav(e.code==='ArrowDown'?1:-1)});
-function nav(d){const l=[...$('btns').children];if(l.length)l[(l.indexOf(document.activeElement)+d+l.length)%l.length].focus()}
+addEventListener('keydown',e=>{if(shot&&(e.code==='Escape'||eh(e,'pausa'))){pula();return}if(e.code==='Escape'&&!on&&voltar_){voltar_();return}if(e.code==='Escape'||eh(e,'pausa')){if(mode==='play')on?pause():play()}else if(shot&&(e.code==='Space'||e.code==='Enter'))skip();
+else if(!on&&(e.code==='ArrowDown'||e.code==='ArrowUp')){e.preventDefault();nav(e.code==='ArrowDown'?1:-1)}else if(!on&&(e.code==='ArrowLeft'||e.code==='ArrowRight')){const a=document.activeElement;if(a&&a.aj)a.aj(e.code==='ArrowLeft'?-1:1)}});
+function nav(d){const l=[...$('btns').children].filter(b=>b.onclick);if(l.length)l[(l.indexOf(document.activeElement)+d+l.length)%l.length].focus()}
 function end(){mode='end';const won=hp>0,n=beacons.filter(b=>b.lit).length;
 const show=()=>{mode='end';menu(won?'A ilha acordou':'A brasa enfraqueceu',`${n} de 5 faróis, ${kills} sentinelas, ${clockText(time)}.`,[[won?'Jogar de novo':'Voltar ao último save',()=>{if(won)store.set('fb-'+slot,null);load(slot)}],['Tela de título',title]])};
 if(won){save();cine(FILME.final(),show)}else cine(FILME.queda(),show)}
 let prev=[];
+// ===== interface: menus, configurações, controles ajustáveis, inventário e guia =====
+const salvaOpt=()=>store.set('fb-opt',opt);
+// ---------- controles ----------
+const ACOES=[ // id, nome, tecla, botão do controle (null = não muda)
+['frente','Andar para frente','KeyW',null],['tras','Andar para trás','KeyS',null],['esq','Andar para a esquerda','KeyA',null],['dir','Andar para a direita','KeyD',null],
+['correr','Correr','ShiftLeft',5],['pular','Pular / planar','Space',0],['golpe','Golpear','KeyJ',2],['esquiva','Esquivar','KeyK',1],['mira','Travar a mira','KeyQ',4],
+['falar','Falar','KeyE',null],['gancho','Gancho','KeyF',6],['lanterna','Lanterna','KeyL',12],['maca','Comer maçã','KeyH',13],['elixir','Beber elixir','KeyR',15],['bolsa','Abrir inventário','KeyI',3],['pausa','Pausar','KeyP',9]];
+opt.teclas=opt.teclas||{};opt.botoes=opt.botoes||{};opt.pos=opt.pos||{};
+for(const [k,v] of Object.entries({dif:1,ui:1,objetivo:1,fps:0,tremor:1,vibra:1,res:2,campo:1,brilho:1,invx:0,invy:0,tam:1,opac:2,canhoto:0}))if(opt[k]===undefined)opt[k]=v;
+const tec=a=>opt.teclas[a]||ACOES.find(x=>x[0]===a)[2];
+const bot=a=>opt.botoes[a]??ACOES.find(x=>x[0]===a)[3];
+const eh=(e,a)=>e.code===tec(a);
+const nomeTecla=c=>({Space:'Espaço',ShiftLeft:'Shift',ShiftRight:'Shift direito',ControlLeft:'Ctrl',AltLeft:'Alt',Enter:'Enter',Tab:'Tab',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[c]||c.replace(/^Key|^Digit/,'').replace('Numpad','Num '));
+const nomeBotao=i=>['A ✕','B ○','X □','Y △','LB / L1','RB / R1','LT / L2','RT / R2','Select','Start','Analógico esq.','Analógico dir.','↑ no direcional','↓ no direcional','← no direcional','→ no direcional'][i]||'Botão '+i;
+let esperando=null; // ação esperando uma tecla ou botão novo
+function guarda_(tipo,a,valor){const mapa=tipo==='tecla'?opt.teclas:opt.botoes,atual=tipo==='tecla'?tec:bot,antigo=atual(a);
+for(const [o,, , pb] of ACOES)if(o!==a&&atual(o)===valor&&(tipo==='tecla'||pb!==null))mapa[o]=antigo; // troca em vez de duplicar
+mapa[a]=valor;salvaOpt()}
+addEventListener('keydown',e=>{if(!esperando)return;e.preventDefault();e.stopImmediatePropagation();const w=esperando;esperando=null;
+if(e.code!=='Escape'&&w.tipo==='tecla')guarda_('tecla',w.a,e.code);w.volta()},true);
+// ---------- botões de toque ----------
+const TOQUE={atk:[22,24,80,'Golpe'],jmp:[112,18,66,'Pulo'],dg:[106,96,60,'Esquiva'],lk:[24,118,50,'Mira'],eat:[20,178,50,'Maçã'],elx:[80,178,50,'Elixir'],gan:[186,70,62,'Gancho'],lan:[186,142,62,'Lanterna']};
+const tamToque=id=>Math.round(TOQUE[id][2]*[.8,1,1.2,1.4][opt.tam]);
+function centroToque(id){const [r,b]=TOQUE[id],s=tamToque(id),p=opt.pos[id];if(p)return[p.x*innerWidth,p.y*innerHeight];
+const k=[.8,1,1.2,1.4][opt.tam],dx=r*k+s/2;return[opt.canhoto?dx:innerWidth-dx,innerHeight-(b*k+s/2)]}
+function aplicaToque(){for(const id in TOQUE){const e=$(id);if(!e||!e.style)continue;const s=tamToque(id),[x,y]=centroToque(id);
+Object.assign(e.style,{width:s+'px',height:s+'px',left:(x-s/2)+'px',top:(y-s/2)+'px',right:'auto',bottom:'auto',opacity:[.4,.65,.85,1][opt.opac]})}}
+addEventListener('resize',aplicaToque);
+function editarToque(volta){menu('Posição dos botões','',[]);$('msg').style.display='none';const ed=$('editor');ed.innerHTML='';ed.style.display='block';
+const barra=document.createElement('div');barra.className='barra';barra.innerHTML='<span>Arraste os botões para onde quiser</span>';ed.append(barra);
+for(const [t,f] of [['Restaurar',()=>{opt.pos={};salvaOpt();aplicaToque();editarToque(volta)}],['Pronto',()=>{ed.style.display='none';salvaOpt();aplicaToque();volta()}]]){const b=document.createElement('button');b.textContent=t;b.onclick=f;barra.append(b)}
+for(const id in TOQUE){const d=document.createElement('div'),s=tamToque(id);let [x,y]=centroToque(id);d.className='bola';d.textContent=TOQUE[id][3];
+const poe=()=>Object.assign(d.style,{width:s+'px',height:s+'px',left:(x-s/2)+'px',top:(y-s/2)+'px'});poe();
+d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);const ox=x-e.clientX,oy=y-e.clientY;d.onpointermove=m=>{x=Math.max(s/2,Math.min(innerWidth-s/2,m.clientX+ox));y=Math.max(s/2,Math.min(innerHeight-s/2,m.clientY+oy));poe();opt.pos[id]={x:x/innerWidth,y:y/innerHeight}}};
+d.onpointerup=d.onpointercancel=()=>d.onpointermove=null;ed.append(d)}}
+// ---------- aparência ----------
+let fovBase=0;
+function aplicaTela(){if(!fovBase)fovBase=C.fov;C.fov=fovBase+[-8,0,9][opt.campo];C.updateProjectionMatrix&&C.updateProjectionMatrix();
+const b=[.85,1,1.15,1.3][opt.brilho];R.domElement.style.filter=b===1?'':`brightness(${b})`;
+document.documentElement.style.setProperty&&document.documentElement.style.setProperty('--ui',[.85,1,1.2][opt.ui]);$('fps').style.display=opt.fps?'block':'none';aplicaToque()}
+// ---------- menus ----------
+const ICONES={Con:'▶',Nov:'✚',Jog:'💾',Gui:'📖',Cfg:'⚙',Vol:'↩',Inv:'🎒',Mis:'📜',Mel:'✨',Via:'🧭',Ges:'👋',Cen:'🎬',Sal:'💾',Apa:'🗑',Res:'↺',Vid:'❤',Fôl:'💨',For:'💪',Tel:'🏠'};
+let voltar_=null; // para o botão B do controle e a tecla Esc nos submenus
+function menu(t,x,list,o={}){on=false;const tit=t==='Faróis de Brasa';document.body.className='';$('msg').className=(tit?'titulo':'painel')+(o.largo?' largo':'');$('joy').style.display='none';
+$('stats').innerHTML=mode==='play'&&o.stats?[`❤ ${Math.ceil(Math.max(0,hp)/20)}/${maxHp()/20}`,`🔥 ${em} brasas`,`🗼 ${beacons.filter(b=>b.lit).length}/5`,`🗺 ${found.size}/18`].map(v=>'<span>'+v+'</span>').join(''):'';
+$('ttl').textContent=t;$('txt').textContent=x;const box=$('btns');box.innerHTML='';box.className=o.classe||'';voltar_=null;
+const abas=$('abas');abas.innerHTML='';for(const [nome,fn,ativa] of o.abas||[]){const b=document.createElement('button');b.textContent=nome;b.className=ativa?'ativa':'';b.onclick=()=>{sfx(520,.08);fn()};abas.append(b)}
+for(const item of list){const it=Array.isArray(item)?{t:item[0],f:item[1]}:item,b=document.createElement(it.f||it.aj?'button':'div');
+if(it.html)b.innerHTML=it.html;else{b.textContent=it.t;if(b.dataset)b.dataset.i=ICONES[it.t.slice(0,3)]||'◆'}
+b.className=it.cls||'';if(it.f||it.aj)b.onclick=e=>{audio();sfx(520,.1);if(it.aj){const r=b.getBoundingClientRect();it.aj(e&&e.clientX&&e.clientX<r.left+r.width*.7?-1:1)}else it.f()};
+b.aj=it.aj;if(it.t==='Voltar'){voltar_=it.f;b.className='voltar'}box.append(b)}
+$('msg').style.display='flex';$('pz').style.display=$('hud').style.display=$('bg').style.display='none';
+const foco=o.foco!==undefined?box.children[o.foco]:box.firstChild;foco&&foco.focus&&foco.focus({preventScroll:o.foco===undefined});$('card').scrollTop=o.rola||0}
+const resumoSave=d=>`${d.lit.length} de 5 faróis · ${clockText(d.time)}`;
+function title(){mode='title';shot=null;$('cap').style.display='none';const u=store.get('fb-ult'),d=u&&store.get('fb-'+u);
+menu('Faróis de Brasa','A ilha apagou. Cinco faróis esperam por você.',[...(d?[{html:`<b>▶ Continuar</b><small>Jogo ${u} · ${resumoSave(d)}</small>`,f:()=>load(u),cls:'grande'}]:[]),[d?'Jogos salvos':'Jogar',slots],{html:'<span class="ic2">⚙</span>Configurações',f:()=>options(title)},['Guia do guardião',()=>guia(title)]])}
+function slots(){menu('Seus jogos','Escolha um espaço.',[...[1,2,3].map(n=>{const d=store.get('fb-'+n);return{html:`<b>Jogo ${n}</b><small>${d?resumoSave(d):'vazio — começar uma nova aventura'}</small>`,f:()=>d?saved(n):load(n),cls:'grande'}}),['Voltar',title]])}
+function saved(n){menu('Jogo '+n,resumoSave(store.get('fb-'+n)),[['Continuar',()=>load(n)],['Apagar e começar de novo',()=>menu('Apagar o jogo '+n+'?','Isso não pode ser desfeito.',[['Voltar',()=>saved(n)],['Apagar e começar de novo',()=>{store.set('fb-'+n,null);load(n)}]])],['Voltar',slots]])}
+// ---------- configurações ----------
+let abaCfg='jogo',voltaCfg=title;
+function options(back,foco,rola){voltaCfg=back||voltaCfg;
+const linha=(nome,chave,vals,apos)=>({html:`<span>${nome}</span><em><i>◀</i> ${vals[opt[chave]]} <i>▶</i></em>`,cls:'linha',aj:d=>{opt[chave]=(opt[chave]+d+vals.length)%vals.length;salvaOpt();aplicaTela();apos&&apos();refaz()}});
+const acao=(nome,f,dica='')=>({html:`<span>${nome}</span><em>${dica} ›</em>`,cls:'linha',f});
+const refaz=()=>{const l=[...$('btns').children],i=l.indexOf(document.activeElement);options(null,i<0?undefined:i,$('card').scrollTop)};
+const detalhes=()=>{quality();gx=1e9;for(const [key,k] of chunks){drop(k);chunks.delete(key)}};
+const nao=['não','sim'],vol=['desligado','▮','▮▮','▮▮▮','▮▮▮▮','▮▮▮▮▮'];
+const ABAS={
+jogo:[linha('Dificuldade','dif',['tranquila','normal','difícil']),linha('Tamanho da interface','ui',['pequeno','normal','grande']),linha('Mostrar objetivo na tela','objetivo',nao),linha('Tremor da tela','tremor',nao),linha('Vibração','vibra',nao),linha('Contador de FPS','fps',nao)],
+video:[linha('Qualidade dos detalhes','detail',['baixa','média','alta'],detalhes),linha('Resolução','res',['econômica','média','nítida'],quality),linha('Efeitos visuais','fx',['desligados','ligados']),linha('Brilho','brilho',['escuro','normal','claro','muito claro']),linha('Campo de visão','campo',['fechado','normal','aberto']),acao('Tela cheia',()=>{const d=document;try{d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()}catch(e){}})],
+audio:[linha('Música','music',vol),linha('Efeitos','sfx',vol),linha('Sons do ambiente','amb',vol),acao('Testar o som',()=>{sfx(523,.3,'sine');setTimeout(()=>sfx(784,.45,'sine'),120)})],
+controles:[linha('Velocidade da câmera','sens',['lenta','suave','normal','rápida']),linha('Inverter câmera na horizontal','invx',nao),linha('Inverter câmera na vertical','invy',nao),acao('Teclas do teclado',()=>remapear('tecla')),acao('Botões do controle',()=>remapear('botao')),linha('Tamanho dos botões na tela','tam',['pequeno','normal','grande','enorme']),linha('Transparência dos botões','opac',['muito','média','pouca','nenhuma']),linha('Lado dos botões','canhoto',['direita','esquerda'],()=>{opt.pos={};salvaOpt();aplicaToque()}),acao('Mudar posição dos botões',()=>editarToque(()=>options()))]};
+const nomes={jogo:'Jogo',video:'Vídeo',audio:'Áudio',controles:'Controles'};
+menu('Configurações','Toque à esquerda ou à direita de uma linha para mudar.',[...ABAS[abaCfg],['Voltar',voltaCfg]],{largo:true,classe:'linhas',foco,rola,abas:Object.keys(nomes).map(k=>[nomes[k],()=>{abaCfg=k;options()},k===abaCfg])})}
+function remapear(tipo,foco,rola){const volta=()=>options(),lista=ACOES.filter(a=>tipo==='tecla'||a[3]!==null);
+menu(tipo==='tecla'?'Teclas do teclado':'Botões do controle',tipo==='tecla'?'Escolha uma ação e aperte a nova tecla. Esc cancela. As setas também andam.':'Escolha uma ação e aperte o novo botão do controle. Andar e olhar ficam nos analógicos.',
+[...lista.map(([a,nome],i)=>({html:`<span>${nome}</span><em class="tecla">${tipo==='tecla'?nomeTecla(tec(a)):nomeBotao(bot(a))}</em>`,cls:'linha',f:()=>{const b=$('btns').children[i];b.lastElementChild.textContent='aperte…';const r=$('card').scrollTop;esperando={tipo,a,volta:()=>remapear(tipo,i,r),desde:performance.now()}}})),
+['Restaurar o padrão',()=>{opt[tipo==='tecla'?'teclas':'botoes']={};salvaOpt();remapear(tipo)}],['Voltar',()=>{esperando=null;volta()}]],{largo:true,classe:'linhas',foco,rola})}
+// ---------- inventário ----------
+const cartao=(icone,nome,qtd,desc,acao,f)=>({html:`<i class="ic">${icone}</i><b>${nome}${qtd===null?'':' <u>x'+qtd+'</u>'}</b><small>${desc}</small>${acao?'<em>'+acao+'</em>':''}`,cls:'cartao'+(qtd===0?' vazio':''),f});
+function bag(foco){const volta=i=>()=>{bag(i)};const usa=(k,i)=>()=>{use(k);bag(i)};
+menu('Inventário','',[cartao('🍎','Maçã',inv.maca,'Cura 2 corações.','Comer',usa('maca',0)),
+cartao('🧪','Elixir de Brasa',inv.elixir,'Por 30 s o fôlego não acaba e os golpes batem mais forte.','Beber',usa('elixir',1)),
+cartao('🥧','Torta de maçã',inv.torta||0,'Enche toda a vida.','Comer',usa('torta',2)),
+cartao('👩‍🍳','Fazer torta',null,`Junte 3 maçãs (você tem ${inv.maca}).`,inv.maca>=3?'Preparar':'Faltam maçãs',()=>{if(inv.maca>=3){inv.maca-=3;inv.torta=(inv.torta||0)+1;save();sfx(660,.4,'sine')}bag(3)}),
+cartao('🔥','Brasas',null,`${em} guardadas. Trocam-se por melhorias.`,'Ver melhorias',shop),
+cartao('🔱','Cajado do guardião',null,'Golpeie três vezes para o combo. Segure para o giro.','',volta(5)),
+cartao('🪽','Asa de planar',null,'Aperte pular no ar para abrir e fechar.','',volta(6)),
+...(mata.g?[cartao('⚓','Gancho',null,'Puxa você até os anéis azuis.','',volta(7))]:[]),
+...(brejo.l?[cartao('🏮','Lanterna',null,'Acende braseiros e revela espíritos.','',volta(8))]:[]),
+['Voltar',back_]],{largo:true,stats:true,classe:'cartoes',foco})}
+// ---------- guia ----------
+let abaGuia='jogar';
+function guia(volta){const card=(ic,n,d)=>cartao(ic,n,null,d,'');
+const PAG={
+jogar:()=>[card('🗼','Objetivo','Acenda os cinco faróis. Vença as sentinelas perto de cada um e chegue à porta.'),card('🏃','Andar e correr',`Teclado: ${['frente','esq','tras','dir'].map(a=>nomeTecla(tec(a))).join(' ')}, ${nomeTecla(tec('correr'))} corre. Celular: arraste no lado livre da tela. Controle: analógico.`),card('🪽','Pular e planar',`${nomeTecla(tec('pular'))} ou ${nomeBotao(bot('pular'))}. No ar, aperte de novo para abrir a asa.`),card('⚔','Lutar',`${nomeTecla(tec('golpe'))} ou ${nomeBotao(bot('golpe'))}. Três golpes fazem combo. Segure para o giro.`),card('💨','Esquivar',`${nomeTecla(tec('esquiva'))} ou ${nomeBotao(bot('esquiva'))}. Na hora do golpe inimigo, atordoa.`),card('🧗','Escalar','Ande contra árvores, faróis e encostas. A barrinha verde é o fôlego.')],
+inimigos:()=>[card('🗿','Sentinelas','Pedras que acordam quando você chega perto. Esquive no golpe e revide.'),card('🛡','Escudeiras','O golpe de frente não passa. Dê a volta, use o giro ou ataque do alto.'),card('👻','Fogos-fátuos','Só podem ser feridos sob a luz da lanterna.'),card('🌳','Guardião das Raízes','A casca é dura. Use o gancho no anel acima dele.'),card('🐸','Senhora do Lodo','Acenda os quatro braseiros para quebrar a proteção.')],
+lugares:()=>MAPA.map((l,i)=>found.has(i)||i===0?card('📍',l.nome,'Descoberto. Dá para viajar até aqui pelo menu de pausa.'):card('❔','Lugar desconhecido','Explore a ilha para descobrir.'))};
+const nomes={jogar:'Como jogar',inimigos:'Inimigos',lugares:'Lugares'};
+menu('Guia do guardião','',[...PAG[abaGuia](),['Voltar',volta]],{largo:true,classe:'cartoes',abas:Object.keys(nomes).map(k=>[nomes[k],()=>{abaGuia=k;guia(volta)},k===abaGuia])})}
 function input(dt){const k=c=>keys[c]?1:0;
-In.x=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft');In.y=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown');
-In.jump=!!keys.Space||tJump;In.run=!!(keys.ShiftLeft||keys.ShiftRight);
+In.x=k(tec('dir'))+k('ArrowRight')-k(tec('esq'))-k('ArrowLeft');In.y=k(tec('frente'))+k('ArrowUp')-k(tec('tras'))-k('ArrowDown');
+In.jump=!!keys[tec('pular')]||tJump;In.run=!!(keys[tec('correr')]||keys.ShiftRight);
 if(joy){const x=(joy.lx-joy.x)/55,y=(joy.y-joy.ly)/55;if(Math.hypot(x,y)>.15){In.x=x;In.y=y;if(Math.hypot(x,y)>1.3)In.run=true}}
 let pads=[];try{pads=navigator.getGamepads()}catch(e){}
-for(const p of pads){if(!p)continue;const d=v=>Math.abs(v||0)>.18?v:0,b=i=>!!(p.buttons[i]&&p.buttons[i].pressed);
-if(d(p.axes[0])||d(p.axes[1])){In.x=d(p.axes[0]);In.y=-d(p.axes[1])}
-yaw-=d(p.axes[2])*(1+opt.sens*.8)*dt;pitch+=d(p.axes[3])*1.6*dt;In.jump=In.jump||b(0)&&!perto_;if(on&&b(0)&&!prev[0]&&perto_)falar();In.run=In.run||b(5)||b(7);
-if(b(6)&&!prev[6])lancar();if(b(12)&&!prev[12])acender();if(b(1)&&!padB)dodge();padB=b(1);atkT=b(2)||(atkT&&!padX);if(b(2)&&!padX)hit();if(on){if(b(4)&&!prev[4])mira();if(b(3)&&!prev[3]){pause();bag()}if(b(13)&&!prev[13])use('maca')}padX=b(2);
-const tap=i=>b(i)&&!prev[i],v=p.axes[1]>.5?1:p.axes[1]<-.5?-1:0;
-if(tap(9)&&mode==='play'&&!shot)on?pause():play();else if(tap(0)&&shot)skip();else if((tap(1)||tap(9))&&shot)pula();else if(tap(0)&&conversa)proxima();else if(!on&&!shot&&!conversa){if(tap(13)||(v===1&&prev.v!==1))nav(1);if(tap(12)||(v===-1&&prev.v!==-1))nav(-1);if(tap(0)&&document.activeElement&&document.activeElement.click)document.activeElement.click()}
-prev=p.buttons.map(x=>x.pressed);prev.v=v;break}
+for(const p of pads){if(!p)continue;const d=v=>Math.abs(v||0)>.18?v:0,b=i=>!!(p.buttons[i]&&p.buttons[i].pressed),tap=i=>b(i)&&!prev[i],v=p.axes[1]>.5?1:p.axes[1]<-.5?-1:0,h=p.axes[0]>.5?1:p.axes[0]<-.5?-1:0;
+if(esperando){if(esperando.tipo==='botao'&&performance.now()-esperando.desde>250){const i=p.buttons.findIndex((x,i)=>x.pressed&&!prev[i]);if(i>=0){const w=esperando;esperando=null;guarda_('botao',w.a,i);w.volta()}}}
+else{if(d(p.axes[0])||d(p.axes[1])){In.x=d(p.axes[0]);In.y=-d(p.axes[1])}
+yaw-=d(p.axes[2])*(1+opt.sens*.8)*dt*(opt.invx?-1:1);pitch+=d(p.axes[3])*1.6*dt*(opt.invy?-1:1);
+const B=a=>b(bot(a)),T=a=>tap(bot(a));
+In.jump=In.jump||B('pular')&&!perto_;In.run=In.run||B('correr')||(b(7)&&!ACOES.some(a=>a[3]!==null&&bot(a[0])===7));
+if(on){if(T('pular')&&perto_)falar();if(T('gancho'))lancar();if(T('lanterna'))acender();if(T('esquiva'))dodge();if(T('golpe'))hit();if(T('mira'))mira();if(T('maca'))use('maca');if(T('elixir'))use('elixir')}
+atkT=B('golpe')||(atkT&&!padX);padX=B('golpe');
+if(T('bolsa')&&on){pause();bag()}else if(T('pausa')&&mode==='play'&&!shot)on?pause():play();
+else if(tap(0)&&shot)skip();else if((tap(1)||tap(9))&&shot)pula();else if(tap(0)&&conversa)proxima();
+else if(!on&&!shot&&!conversa){if(tap(13)||(v===1&&prev.v!==1))nav(1);if(tap(12)||(v===-1&&prev.v!==-1))nav(-1);const a=document.activeElement;
+if(a&&a.aj){if(tap(14)||(h===-1&&prev.h!==-1))a.aj(-1);if(tap(15)||(h===1&&prev.h!==1))a.aj(1)}
+if(tap(0)&&a&&a.click)a.click();if(tap(1)&&voltar_)voltar_()}}
+prev=p.buttons.map(x=>x.pressed);prev.v=v;prev.h=h;break}
 pitch=Math.max(-.1,Math.min(1.1,pitch))}
 P.position.set(0,H(0,0),0);
 function update(dt){const p=P.position;let len=Math.hypot(In.x,In.y);if(len>1){In.x/=len;In.y/=len;len=1}
@@ -470,9 +606,9 @@ wing.visible=glide;p.y+=vy*dt;if(p.y<floor||(ground&&vy<0)){p.y=floor;vy=0}
 for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const c=chunks.get((Math.floor(p.x/SZ)+a)+','+(Math.floor(p.z/SZ)+b));if(c&&c.trunks)for(const [tx,tz,r] of c.trunks){const ex=p.x-tx,ez=p.z-tz,d=Math.hypot(ex,ez);if(d<r+.5&&d>.01&&!(perch&&perch[0]===tx)){p.x=tx+ex/d*(r+.5);p.z=tz+ez/d*(r+.5)}}}
 for(const q of plataformas)if(p.y>=q.top-.7&&p.y<q.top+40&&q.top>floor&&Math.hypot(p.x-q.x,p.z-q.z)<q.r){floor=q.top;if(p.y<=floor+.02&&vy<0){p.y=floor;vy=0}}if(!puxa)colidir(p);if(p.y<floor){p.y=floor;if(vy<0)vy=0}airborne=p.y>floor+1.2;if(slam&&!airborne){slam=false;puff(p,14);sfx(60,.5,'sawtooth');for(const f of foes)if(f.hp>0&&Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<8)hurt(f,2+lv('forca'),5,true)}
 slow-=dt;const fdt=dt*(slow>0?.3:1);
-st=Math.max(0,Math.min(maxSt(),st+(glide?-9:run?-9:climb?(len<0?-9:-14):ground?26:0)*dt));
+elixirT-=dt;if(elixirT>0){st=maxSt();tired=false}st=Math.max(0,Math.min(maxSt(),st+(glide?-9:run?-9:climb?(len<0?-9:-14):ground?26:0)*dt));
 const striking=swing>.25;swing-=dt;spin-=dt;
-if(atkT||keys.KeyJ)charge+=dt;else{if(charge>.6&&!tired&&spin<=0){spin=.5;st-=30;sfx(300,.5,'sawtooth');puff(p,10);for(const f of foes)if(f.hp>0&&Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<7)hurt(f,2+lv('forca'),5,true)}charge=0}
+if(atkT||keys[tec('golpe')])charge+=dt;else{if(charge>.6&&!tired&&spin<=0){spin=.5;st-=30;sfx(300,.5,'sawtooth');puff(p,10);for(const f of foes)if(f.hp>0&&Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<7)hurt(f,2+lv('forca'),5,true)}charge=0}
 if(lock){const q=lock.m.position,a=Math.atan2(q.x-p.x,q.z-p.z);if(lock.hp<=0||Math.hypot(q.x-p.x,q.z-p.z)>35)lock=null;else{P.rotation.y=a;const e_=a+Math.PI-yaw;yaw+=Math.atan2(Math.sin(e_),Math.cos(e_))*Math.min(1,dt*4)}}
 mark.visible=!!lock;if(lock){mark.position.copy(lock.m.position);mark.position.y+=6*lock.tipo.escala;mark.rotation.y+=dt*4}
 world(p,dt);
@@ -486,8 +622,8 @@ let near=null,nd=1e9,lit=0;
 beacons.forEach((b,i)=>{b.top.rotation.y+=dt;if(b.lit){lit++;return}const d=Math.hypot(p.x-b.x,p.z-b.z),left=foes.filter(f=>f.b===i&&f.hp>0).length;
 if(d<nd){nd=d;near={b,left}}
 if(d<7&&!left){paint(b,true);hp=maxHp();em+=20;[392,494,587].forEach(f=>sfx(f,1.2));save();if(beacons.some(q=>!q.lit))cine(FILME.farol(i,b),play)}});
-if(near){const a=Math.atan2(near.b.x-p.x,near.b.z-p.z)-Math.atan2(-Math.sin(yaw),-Math.cos(yaw)),dir=['à frente','à esquerda','atrás','à direita'][((Math.round(a/1.5708)%4)+4)%4];
-$('obj').textContent=`${slow>0?'Esquiva perfeita! ':''}${em} brasas. ${(lugar(p.x,p.z,10)||{}).nome||BIO[biome(p.x,p.z)][0]}. Faróis ${lit} de 5. Próximo: ${Math.round(nd)} m ${dir}`+(nd<40&&near.left?`. Sentinelas: ${near.left}`:'')}
+if(near){const a=Math.atan2(near.b.x-p.x,near.b.z-p.z)-Math.atan2(-Math.sin(yaw),-Math.cos(yaw)),dir=['↑','←','↓','→'][((Math.round(a/1.5708)%4)+4)%4];
+$('obj').textContent=`🗼 ${lit}/5  ${dir} ${Math.round(nd)} m  🔥 ${em}`+(nd<40&&near.left?`  ⚔ ${near.left}`:'')+(slow>0?'  Esquiva perfeita!':'')}
 hud(p,dt);vidaVila(dt,p);combate(dt,p);vidaMata(dt,p);vidaBrejo(dt,p);
 time+=dt;if((auto+=dt)>10){auto=0;save()}if(hp<=0||lit===5)end()}
 let swings=0,was=0;function swingId(){return swings}
@@ -556,7 +692,7 @@ function mostrar(){const d=$('dlg').children;d[0].textContent=conversa.n.nome;d[
 function proxima(){if(!conversa)return;if(++conversa.i<conversa.falas.length){mostrar();return}fimConversa();if(mode==='play'){on=true;for(const k in keys)keys[k]=false}}
 function fimConversa(){conversa=null;$('dlg').style.display='none';$('talk').style.display='none'}
 $('dlg').onclick=proxima;$('talk').onclick=falar;
-addEventListener('keydown',e=>{if(e.repeat)return;if(conversa&&(e.code==='Space'||e.code==='KeyE'||e.code==='Enter'))proxima();else if(e.code==='KeyE'&&mode==='play')falar()});
+addEventListener('keydown',e=>{if(e.repeat)return;if(conversa&&(e.code==='Space'||eh(e,'falar')||e.code==='Enter'))proxima();else if(eh(e,'falar')&&mode==='play')falar()});
 function vidaVila(dt,p){const t=clock.elapsedTime;
 for(const a of macasChao){if(a.volta>0){if((a.volta-=dt)<=0)a.m.visible=true}else if(Math.hypot(p.x-a.x,p.z-a.z)<1.8){inv.maca++;a.m.visible=false;a.volta=90;toast('Maçã colhida: '+inv.maca)}}
 perto_=null;let md=3.6;
@@ -586,7 +722,7 @@ let treme=0,invul=0,anciaMorta=false,poupado=0;
 // faíscas dos golpes
 const faiscas=[...Array(36)].map(()=>{const m=new T.Mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:0xffe9a0}));m.visible=false;m.userData={v:V(0,0,0),t:0};S.add(m);return m});let fi=0;
 function faisca(x,y,z,n,cor=0xffe9a0){for(let i=0;i<n;i++){const m=faiscas[fi++%36];m.position.set(x,y,z);m.material.color.set(cor);m.userData.v.set(Math.random()*14-7,Math.random()*9,Math.random()*14-7);m.userData.t=.35;m.visible=true}}
-function ferir(n){if(invul>0||dash>0)return false;hp-=n;invul=.9;treme=.45;sfx(70,.35,'sawtooth');$('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,180);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}return true}
+function ferir(n){if(invul>0||dash>0)return false;hp-=n*[.5,1,1.6][opt.dif];invul=.9;treme=.45;sfx(70,.35,'sawtooth');$('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,180);try{opt.vibra&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}return true}
 function barraVida(){const g=new T.Group(),f=(c,z)=>{const s=new T.Sprite(new T.SpriteMaterial({color:c,depthTest:false,transparent:true,fog:false}));s.renderOrder=z;g.add(s);return s};const fundo=f(0x14101c,8),vida=f(0xff5a4a,9);fundo.scale.set(2.2,.26,1);vida.center.set(0,.5);vida.position.x=-1.04;g.visible=false;S.add(g);return{g,vida}}
 function novoFoe(nome,x,z,monta,ia){const tipo=TIPOS[nome],m=new T.Group(),body=new T.Group();m.add(body);S.add(m);m.position.set(x,H(x,z),z);const partes=monta(body);m.scale.setScalar(tipo.escala);
 const f={m,body,b:-1,nome,tipo,hp:tipo.hp,cool:1,home:m.position.clone(),partes,ia,t:Math.random()*9};foes.push(f);return f}
@@ -647,7 +783,7 @@ const luta=ancia.hp>0&&Math.hypot(p.x-arena.x,p.z-arena.z)<34;$('chefe').style.d
 // faíscas, barras de vida e tremor rodam a cada quadro
 function animaCombate(dt){for(const m of faiscas){if(!m.visible)continue;const u=m.userData;u.t-=dt;u.v.y-=26*dt;m.position.addScaledVector(u.v,dt);m.scale.setScalar(Math.max(.1,u.t*3));if(u.t<=0)m.visible=false}
 for(const f of foes){const b=f.barra,ver=mode==='play'&&f.m.visible&&f.hp>0&&f.hp<f.tipo.hp&&f!==ancia;b.g.visible=ver;if(ver){b.g.position.copy(f.m.position);b.g.position.y+=(f.tipo.alt||4.2*f.tipo.escala);b.vida.scale.set(2.08*f.hp/f.tipo.hp,.18,1)}}
-if(treme>0){treme=Math.max(0,treme-dt*1.8);C.position.x+=(Math.random()-.5)*treme;C.position.y+=(Math.random()-.5)*treme}
+if(treme>0){treme=Math.max(0,treme-dt*1.8);C.position.x+=(Math.random()-.5)*treme*opt.tremor;C.position.y+=(Math.random()-.5)*treme*opt.tremor}
 if(mode!=='play'){$('chefe').style.display='none'}}
 // Mata: Árvore-Mãe, gancho, clareira dos cogumelos, ruínas e o Guardião das Raízes
 const arvoreL=MAPA[3],clarL=MAPA[4],ruinaL=MAPA[5];
@@ -701,7 +837,7 @@ const q=raiz.m.position;p.x=q.x+Math.sin(raiz.m.rotation.y)*5.2;p.z=q.z+Math.cos
 else{const q=plataformas.find(q=>Math.hypot(a.x-q.x,a.z-q.z)<7&&a.y>q.top&&a.y-q.top<5);if(q){const k=Math.hypot(a.x-q.x,a.z-q.z)||1;p.x=q.x+(a.x-q.x)/k*1.2;p.z=q.z+(a.z-q.z)/k*1.2;p.y=q.top+.6;vy=2}}}
 function gancho(dt,p){if(!puxa)return false;const a=puxa.a;puxa.t+=dt;const d=V(a.x-p.x,a.y-1.2-p.y,a.z-p.z),l=d.length(),passo=34*dt*Math.min(1,puxa.t*5);
 vel.set(0,0,0);vy=0;P.rotation.y=Math.atan2(d.x,d.z);if(l<=passo+.6||puxa.t>2){p.y=Math.max(p.y,a.y-1.2);chegou(p,a)}else p.addScaledVector(d,passo/l);return true}
-addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&mode==='play')lancar()});
+addEventListener('keydown',e=>{if(eh(e,'gancho')&&!e.repeat&&mode==='play')lancar()});
 function morreRaiz(){mata.b=1;upg.folego=Math.min(5,(upg.folego||0)+1);st=maxSt();for(const e of espinhos){e.viva=false;e.g.visible=e.aviso.visible=false}ancoraR.ativa=false;save();
 cine(quedaChefe(raiz,'Guardião vencido','FÔLEGO +1','As raízes se soltam. A Mata volta a respirar.'),play)}
 // o que mostrar conforme o save
@@ -832,7 +968,7 @@ luzP.position.copy(lanterna.position);luzP.position.y+=.4;if(acesa){luzP.intensi
 for(const q of degraus){const v=q.top>-999;q.m.visible=v;}espiritoM.opacity=.6+Math.sin(t*3)*.15;semente.visible=acesa&&!brejo.s&&Math.hypot(semente.position.x-p.x,semente.position.z-p.z)<120;semente.rotation.y=t*2;
 for(const b of braseiros){b.c.visible=b.on;if(b.on){b.c.scale.set(1+Math.sin(t*11+b.x)*.08,1+Math.sin(t*8+b.z)*.18,1+Math.cos(t*9)*.08);b.c.rotation.y=t*2}}
 bauL.g.visible=Math.hypot(bauL.x-p.x,bauL.z-p.z)<130}
-$('lan').onpointerdown=acender;addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat)acender()});
+$('lan').onpointerdown=acender;addEventListener('keydown',e=>{if(eh(e,'lanterna')&&!e.repeat)acender()});
 // lugares do Deserto, dos Picos e da Terra Queimada, e os cinco faróis: cada um com planta e arquitetura próprias
 const AZUL_V=[0x8fd8ff,.9],JAN=[0xffd166,.8],JAN2=[0xffd98a,.8],OURO_=[0xe6b04a],BRASA_V=[0xff6a20,1],FOGO=[[0xff6a20,.9],[0xff9a30,.9],[0xff4a10,.9],[0xff8a20,1],[0xffc040,1],[0xff5a20,.9]];
 for(let i=0;i<5;i++)LUZES['farol'+i]={luz:[JAN,...(i===4?[BRASA_V]:[])],ouro:OURO_};
@@ -884,7 +1020,7 @@ for(const[b,cor]of[[bauG,0x8fd8ff],[bauL,0xbfff70]]){b.g.clear();b.g.scale.setSc
 const anel_=new T.Mesh(new T.RingGeometry(1.6,1.85,32),new T.MeshBasicMaterial({color:cor,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));anel_.rotation.x=-Math.PI/2;anel_.position.y=.12;anel_.userData.fica=1;b.g.add(anel_)}
 // o baú especial é o centro da cena: não some quando a câmera chega perto
 {const m=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0a0705},{recorta:false});for(const b of[bauG,bauL])b.g.traverse(o=>{if(o.material===vilaMat)o.material=m})}
-let grab=0,climb=null,perch=null,gliding=false,jumpPrev=false,tired=false,charge=0,atkT=false,spin=0,lock=null,bank=0,cph=0,inv={maca:2,elixir:1},chests=new Set,found=new Set,done=new Set,toastT=0;
+let grab=0,climb=null,perch=null,gliding=false,jumpPrev=false,tired=false,charge=0,atkT=false,spin=0,lock=null,bank=0,cph=0,inv={maca:2,elixir:1,torta:0},elixirT=0,chests=new Set,found=new Set,done=new Set,toastT=0;
 function climbing(p,dt,len,jp){
 const dx=-Math.sin(yaw)*In.y+Math.cos(yaw)*In.x,dz=-Math.cos(yaw)*In.y-Math.sin(yaw)*In.x;
 if(climb){const [x,z,r,top]=climb;let a=Math.atan2(p.x-x,p.z-z)+In.x*3*dt/(r+.6);p.y+=In.y*3.6*dt;cph+=dt*len*9;st-=(len>.1?12:3)*dt;
@@ -905,18 +1041,20 @@ const MISSOES=[['Acenda os cinco faróis',()=>beacons.filter(b=>b.lit).length,5,
 function world(p,dt){MAPA.forEach((l,i)=>{if(!found.has(i)&&Math.hypot(p.x-l.x,p.z-l.z)<l.raio){found.add(i);cartaz(l.nome,'LUGAR DESCOBERTO')}});
 baus.forEach((b,i)=>{const open=chests.has(i);b.lid.rotation.x+=((open?-1.9:0)-b.lid.rotation.x)*Math.min(1,dt*6);if(!open&&Math.hypot(p.x-b.x,p.z-b.z)<3){chests.add(i);faz('abrirBau');faisca(b.x,H(b.x,b.z)+1.5,b.z,26,0xffd98a);inv.maca++;if(i%3===0)inv.elixir++;em+=5;toast(i%3===0?'Maçã, elixir e 5 brasas':'Maçã e 5 brasas');save()}});
 MISSOES.forEach(([n,v,meta,pr],i)=>{if(!done.has(i)&&v()>=meta){done.add(i);em+=pr;toast('Missão concluída: '+n)}})}
-function use(k){if(!inv[k])return toast('Você não tem esse item');if(k==='maca'){if(hp>=maxHp())return toast('Vida cheia');hp=Math.min(maxHp(),hp+40)}else{st=maxSt();tired=false}inv[k]--;sfx(520,.3,'sine')}
+function use(k){if(!inv[k])return toast('Você não tem esse item');
+if(k==='maca'){if(hp>=maxHp())return toast('Vida cheia');hp=Math.min(maxHp(),hp+40)}else if(k==='torta'){if(hp>=maxHp())return toast('Vida cheia');hp=maxHp()}
+else{if(elixirT>0)return toast('O elixir ainda está fazendo efeito');elixirT=30;st=maxSt();tired=false;toast('Elixir de Brasa: 30 s de força')}inv[k]--;sfx(520,.3,'sine')}
 function hud(p,dt){const n=maxHp()/20,h=Math.max(0,hp)/20;let t='';for(let i=0;i<n;i++)t+=h>i?'♥':'♡';$('hearts').textContent=t;
 const m=MISSOES.findIndex((q,i)=>!done.has(i));$('quest').textContent=quest===1?`Maçãs para Dona Nilda (${Math.min(inv.maca,5)}/5)`:m<0?'Todas as missões concluídas':`${MISSOES[m][0]} (${Math.min(MISSOES[m][1](),MISSOES[m][2])}/${MISSOES[m][2]})`;
-$('eat').textContent='🍎 '+inv.maca;const J=$('joy');J.style.display=joy?'block':'none';if(joy){J.style.left=joy.x+'px';J.style.top=joy.y+'px';const k=J.firstChild,dx=joy.lx-joy.x,dy=joy.ly-joy.y,m=Math.min(1,45/(Math.hypot(dx,dy)||1));if(k&&k.style)k.style.transform=`translate(${dx*m}px,${dy*m}px)`}if((toastT-=dt)<0)$('toast').style.opacity=0;
-const w=$('wheel').style,r=Math.max(0,st)/maxSt();w.opacity=r<.999?1:0;$('arc').style.strokeDasharray=r*100+' 100';$('arc').style.stroke=tired||r<.25?'#ff5a3c':'#6ee04a';
-const v=V(p.x,p.y+3,p.z);if(v.project){v.project(C);w.left=((v.x+1)/2*innerWidth+34)+'px';w.top=((1-v.y)/2*innerHeight-30)+'px'}}
+$('eat').innerHTML='<big>🍎</big>'+inv.maca;$('elx').innerHTML='<big>🧪</big>'+inv.elixir;$('quest').style.display=$('obj').style.display=opt.objetivo?'':'none';
+const J=$('joy');J.style.display=joy?'block':'none';if(joy){J.style.left=joy.x+'px';J.style.top=joy.y+'px';const k=J.firstChild,dx=joy.lx-joy.x,dy=joy.ly-joy.y,m=Math.min(1,45/(Math.hypot(dx,dy)||1));if(k&&k.style)k.style.transform=`translate(${dx*m}px,${dy*m}px)`}if((toastT-=dt)<0)$('toast').style.opacity=0;
+const r=Math.max(0,Math.min(1,st/maxSt())),fb=$('fol');fb.style.visibility=r<.999||elixirT>0?'visible':'hidden';fb.firstElementChild.style.width=r*100+'%';fb.firstElementChild.style.background=elixirT>0?'#ffb347':tired||r<.25?'#ff5a3c':'#6ee04a';
+$('buff').textContent=elixirT>0?'🧪 '+Math.ceil(elixirT)+' s':''}
 const back_=()=>{on=true;pause()};
-function bag(){menu('Inventário',`${em} brasas. Toque em um item para usar.`,[[`Maçã x${inv.maca}: cura 2 corações`,()=>{use('maca');bag()}],[`Elixir x${inv.elixir}: enche o fôlego`,()=>{use('elixir');bag()}],['Voltar',back_]])}
-function log(){menu('Missões','',MISSOES.map(([n,v,meta,pr],i)=>[`${done.has(i)?'✓ ':''}${n}: ${Math.min(v(),meta)}/${meta} (${pr} brasas)`,log]).concat([['Voltar',back_]]))}
+function log(){menu('Missões','',MISSOES.map(([n,v,meta,pr],i)=>[`${done.has(i)?'✓ ':''}${n}: ${Math.min(v(),meta)}/${meta} (${pr} brasas)`,log]).concat([['Voltar',back_]]),{classe:'grade',largo:true})}
 function mira(){if(lock){lock=null;return}let bd=30;for(const f of foes){const d=Math.hypot(P.position.x-f.m.position.x,P.position.z-f.m.position.z);if(f.hp>0&&d<bd){bd=d;lock=f}}}
-addEventListener('keydown',e=>{if(e.repeat||mode!=='play'||!on)return;if(e.code==='KeyQ')mira();if(e.code==='KeyH')use('maca');if(e.code==='KeyI'){pause();bag()}});
-$('lk').onpointerdown=mira;$('gan').onpointerdown=()=>lancar();$('eat').onpointerdown=()=>use('maca');$('pular').onclick=pula;
+addEventListener('keydown',e=>{if(e.repeat||mode!=='play'||!on)return;if(eh(e,'mira'))mira();if(eh(e,'maca'))use('maca');if(eh(e,'elixir'))use('elixir');if(eh(e,'bolsa')){pause();bag()}});
+$('lk').onpointerdown=mira;$('gan').onpointerdown=()=>lancar();$('eat').onpointerdown=()=>use('maca');$('elx').onpointerdown=()=>use('elixir');$('pular').onclick=pula;
 const usaAntes=use;use=function(n){const a=hp;usaAntes(n);if(on&&hp>=a&&mode==='play')faz('comer')};$('bg').onclick=()=>{if(on){pause();bag()}};
 P.position.set(MAPA[0].x,MAPA[0].y,MAPA[0].z+10);
 const clock=new T.Clock();let walk=0;const sm={m:0,r:0},aim=P.position.clone();const vel=V(0,0,0);const last=P.position.clone();let acc=0,frames=0,ratio=Math.min(devicePixelRatio,1.5);stream(P.position,200);
@@ -1121,7 +1259,7 @@ const trilho=(de,ate,ol,ol2)=>k=>[de.map((v,i)=>v+(ate[i]-v)*k),ol.map((v,i)=>v+
 // os planos do herói são calculados quando o plano começa (depois de ele ser posicionado)
 const noHeroi=(a,b,c,d)=>{let f;const g=k=>{f=f||trilho(relH(...a),relH(...b),relH(...c),relH(...(d||c)));return f(k)};g.zera=()=>f=null;return g};
 function cine(lista,done,extra={}){on=false;mode='cine';document.body.className='cena';ato=null;fimConversa();
-for(const id of['joy','msg','pz','hud','bg','wheel','chefe','talk'])$(id).style.display='none';$('cap').style.display='block';$('cine').style.display='block';
+for(const id of['joy','msg','pz','hud','bg','chefe','talk'])$(id).style.display='none';$('cap').style.display='block';$('cine').style.display='block';
 const guarda={pos:P.position.clone(),rot:P.rotation.y,asa:wing.visible,luzes:beacons.map(b=>b.lit)};wing.visible=false;
 filme={fila:lista.slice(),done,guarda,extra};proximoPlano()}
 function proximoPlano(){const f=filme;if(!f)return;if(shot&&shot.fim)shot.fim();const c=f.fila.shift();if(!c)return acabaFilme();
@@ -1230,7 +1368,7 @@ for(let i=0;i<n*3;i++){P_.push(a.position.array[i]);N_.push(a.normal.array[i])}f
 const g=new T.BufferGeometry();[['position',P_,3],['normal',N_,3],['uv',U_,2],['color',C_,3]].forEach(([k,v,t])=>g.setAttribute(k,new T.Float32BufferAttribute(v,t)));
 const b=l[0].material,mesh=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,map:b.map,emissive:b.emissive,side:b.side,flatShading:b.flatShading}));mesh.castShadow=true;no.add(mesh)}}
 for(const c of S.children.slice())if(c.isGroup)assar(c);
-quality();title();
+quality();aplicaTela();title();
 (function loop(){requestAnimationFrame(loop);devolve();const dt=Math.min(clock.getDelta(),.05);input(dt);
 animaVila(dt);if(swing>was)swings++;if(on)update(dt);was=swing;
 const p=P.position;stream(shot?shot.p:p,shot?6:2);
@@ -1270,7 +1408,7 @@ C.position.set(aim.x+sx+Math.sin(yaw)*cp*dist,aim.y+3+Math.sin(pitch)*dist,aim.z
 C.position.y=Math.max(C.position.y,H(C.position.x,C.position.z)+1.5,1);C.lookAt(aim.x+sx,aim.y+2.6,aim.z+sz);
 cam(dt);animaCombate(dt);animaMata(dt);animaBrejo(dt);ambient(shot?shot.p:p,dt);sea.position.set(p.x,Math.sin(clock.elapsedTime)*.12,p.z);
 sun.position.set(p.x-100,p.y+45,p.z+40);sun.target.position.copy(p);animaCinema(dt);gatilhos();
-acc+=dt;if(++frames===90){const fps=frames/acc;if(fps<26)semEspelho=true;if(fps<40&&ratio>.7){ratio-=.2;R.setPixelRatio(ratio);size()}frames=acc=0}
+acc+=dt;if(++frames===90){const fps=frames/acc;if(fps<26)semEspelho=true;if(fps<40&&ratio>.7){ratio-=.2;R.setPixelRatio(ratio);size()}$('fps').textContent=Math.round(fps)+' fps';frames=acc=0}
 desenhar(dt)})();
 </script>
 </body>

@@ -106,4 +106,4 @@ luzP.position.copy(lanterna.position);luzP.position.y+=.4;if(acesa){luzP.intensi
 for(const q of degraus){const v=q.top>-999;q.m.visible=v;}espiritoM.opacity=.6+Math.sin(t*3)*.15;semente.visible=acesa&&!brejo.s&&Math.hypot(semente.position.x-p.x,semente.position.z-p.z)<120;semente.rotation.y=t*2;
 for(const b of braseiros){b.c.visible=b.on;if(b.on){b.c.scale.set(1+Math.sin(t*11+b.x)*.08,1+Math.sin(t*8+b.z)*.18,1+Math.cos(t*9)*.08);b.c.rotation.y=t*2}}
 bauL.g.visible=Math.hypot(bauL.x-p.x,bauL.z-p.z)<130}
-$('lan').onpointerdown=acender;addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat)acender()});
+$('lan').onpointerdown=acender;addEventListener('keydown',e=>{if(eh(e,'lanterna')&&!e.repeat)acender()});

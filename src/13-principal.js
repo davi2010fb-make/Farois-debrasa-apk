@@ -7,7 +7,7 @@ for(let i=0;i<n*3;i++){P_.push(a.position.array[i]);N_.push(a.normal.array[i])}f
 const g=new T.BufferGeometry();[['position',P_,3],['normal',N_,3],['uv',U_,2],['color',C_,3]].forEach(([k,v,t])=>g.setAttribute(k,new T.Float32BufferAttribute(v,t)));
 const b=l[0].material,mesh=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,map:b.map,emissive:b.emissive,side:b.side,flatShading:b.flatShading}));mesh.castShadow=true;no.add(mesh)}}
 for(const c of S.children.slice())if(c.isGroup)assar(c);
-quality();title();
+quality();aplicaTela();title();
 (function loop(){requestAnimationFrame(loop);devolve();const dt=Math.min(clock.getDelta(),.05);input(dt);
 animaVila(dt);if(swing>was)swings++;if(on)update(dt);was=swing;
 const p=P.position;stream(shot?shot.p:p,shot?6:2);
@@ -47,5 +47,5 @@ C.position.set(aim.x+sx+Math.sin(yaw)*cp*dist,aim.y+3+Math.sin(pitch)*dist,aim.z
 C.position.y=Math.max(C.position.y,H(C.position.x,C.position.z)+1.5,1);C.lookAt(aim.x+sx,aim.y+2.6,aim.z+sz);
 cam(dt);animaCombate(dt);animaMata(dt);animaBrejo(dt);ambient(shot?shot.p:p,dt);sea.position.set(p.x,Math.sin(clock.elapsedTime)*.12,p.z);
 sun.position.set(p.x-100,p.y+45,p.z+40);sun.target.position.copy(p);animaCinema(dt);gatilhos();
-acc+=dt;if(++frames===90){const fps=frames/acc;if(fps<26)semEspelho=true;if(fps<40&&ratio>.7){ratio-=.2;R.setPixelRatio(ratio);size()}frames=acc=0}
+acc+=dt;if(++frames===90){const fps=frames/acc;if(fps<26)semEspelho=true;if(fps<40&&ratio>.7){ratio-=.2;R.setPixelRatio(ratio);size()}$('fps').textContent=Math.round(fps)+' fps';frames=acc=0}
 desenhar(dt)})();

@@ -1,4 +1,4 @@
-let grab=0,climb=null,perch=null,gliding=false,jumpPrev=false,tired=false,charge=0,atkT=false,spin=0,lock=null,bank=0,cph=0,inv={maca:2,elixir:1},chests=new Set,found=new Set,done=new Set,toastT=0;
+let grab=0,climb=null,perch=null,gliding=false,jumpPrev=false,tired=false,charge=0,atkT=false,spin=0,lock=null,bank=0,cph=0,inv={maca:2,elixir:1,torta:0},elixirT=0,chests=new Set,found=new Set,done=new Set,toastT=0;
 function climbing(p,dt,len,jp){
 const dx=-Math.sin(yaw)*In.y+Math.cos(yaw)*In.x,dz=-Math.cos(yaw)*In.y-Math.sin(yaw)*In.x;
 if(climb){const [x,z,r,top]=climb;let a=Math.atan2(p.x-x,p.z-z)+In.x*3*dt/(r+.6);p.y+=In.y*3.6*dt;cph+=dt*len*9;st-=(len>.1?12:3)*dt;
@@ -19,18 +19,20 @@ const MISSOES=[['Acenda os cinco faróis',()=>beacons.filter(b=>b.lit).length,5,
 function world(p,dt){MAPA.forEach((l,i)=>{if(!found.has(i)&&Math.hypot(p.x-l.x,p.z-l.z)<l.raio){found.add(i);cartaz(l.nome,'LUGAR DESCOBERTO')}});
 baus.forEach((b,i)=>{const open=chests.has(i);b.lid.rotation.x+=((open?-1.9:0)-b.lid.rotation.x)*Math.min(1,dt*6);if(!open&&Math.hypot(p.x-b.x,p.z-b.z)<3){chests.add(i);faz('abrirBau');faisca(b.x,H(b.x,b.z)+1.5,b.z,26,0xffd98a);inv.maca++;if(i%3===0)inv.elixir++;em+=5;toast(i%3===0?'Maçã, elixir e 5 brasas':'Maçã e 5 brasas');save()}});
 MISSOES.forEach(([n,v,meta,pr],i)=>{if(!done.has(i)&&v()>=meta){done.add(i);em+=pr;toast('Missão concluída: '+n)}})}
-function use(k){if(!inv[k])return toast('Você não tem esse item');if(k==='maca'){if(hp>=maxHp())return toast('Vida cheia');hp=Math.min(maxHp(),hp+40)}else{st=maxSt();tired=false}inv[k]--;sfx(520,.3,'sine')}
+function use(k){if(!inv[k])return toast('Você não tem esse item');
+if(k==='maca'){if(hp>=maxHp())return toast('Vida cheia');hp=Math.min(maxHp(),hp+40)}else if(k==='torta'){if(hp>=maxHp())return toast('Vida cheia');hp=maxHp()}
+else{if(elixirT>0)return toast('O elixir ainda está fazendo efeito');elixirT=30;st=maxSt();tired=false;toast('Elixir de Brasa: 30 s de força')}inv[k]--;sfx(520,.3,'sine')}
 function hud(p,dt){const n=maxHp()/20,h=Math.max(0,hp)/20;let t='';for(let i=0;i<n;i++)t+=h>i?'♥':'♡';$('hearts').textContent=t;
 const m=MISSOES.findIndex((q,i)=>!done.has(i));$('quest').textContent=quest===1?`Maçãs para Dona Nilda (${Math.min(inv.maca,5)}/5)`:m<0?'Todas as missões concluídas':`${MISSOES[m][0]} (${Math.min(MISSOES[m][1](),MISSOES[m][2])}/${MISSOES[m][2]})`;
-$('eat').textContent='🍎 '+inv.maca;const J=$('joy');J.style.display=joy?'block':'none';if(joy){J.style.left=joy.x+'px';J.style.top=joy.y+'px';const k=J.firstChild,dx=joy.lx-joy.x,dy=joy.ly-joy.y,m=Math.min(1,45/(Math.hypot(dx,dy)||1));if(k&&k.style)k.style.transform=`translate(${dx*m}px,${dy*m}px)`}if((toastT-=dt)<0)$('toast').style.opacity=0;
-const w=$('wheel').style,r=Math.max(0,st)/maxSt();w.opacity=r<.999?1:0;$('arc').style.strokeDasharray=r*100+' 100';$('arc').style.stroke=tired||r<.25?'#ff5a3c':'#6ee04a';
-const v=V(p.x,p.y+3,p.z);if(v.project){v.project(C);w.left=((v.x+1)/2*innerWidth+34)+'px';w.top=((1-v.y)/2*innerHeight-30)+'px'}}
+$('eat').innerHTML='<big>🍎</big>'+inv.maca;$('elx').innerHTML='<big>🧪</big>'+inv.elixir;$('quest').style.display=$('obj').style.display=opt.objetivo?'':'none';
+const J=$('joy');J.style.display=joy?'block':'none';if(joy){J.style.left=joy.x+'px';J.style.top=joy.y+'px';const k=J.firstChild,dx=joy.lx-joy.x,dy=joy.ly-joy.y,m=Math.min(1,45/(Math.hypot(dx,dy)||1));if(k&&k.style)k.style.transform=`translate(${dx*m}px,${dy*m}px)`}if((toastT-=dt)<0)$('toast').style.opacity=0;
+const r=Math.max(0,Math.min(1,st/maxSt())),fb=$('fol');fb.style.visibility=r<.999||elixirT>0?'visible':'hidden';fb.firstElementChild.style.width=r*100+'%';fb.firstElementChild.style.background=elixirT>0?'#ffb347':tired||r<.25?'#ff5a3c':'#6ee04a';
+$('buff').textContent=elixirT>0?'🧪 '+Math.ceil(elixirT)+' s':''}
 const back_=()=>{on=true;pause()};
-function bag(){menu('Inventário',`${em} brasas. Toque em um item para usar.`,[[`Maçã x${inv.maca}: cura 2 corações`,()=>{use('maca');bag()}],[`Elixir x${inv.elixir}: enche o fôlego`,()=>{use('elixir');bag()}],['Voltar',back_]])}
-function log(){menu('Missões','',MISSOES.map(([n,v,meta,pr],i)=>[`${done.has(i)?'✓ ':''}${n}: ${Math.min(v(),meta)}/${meta} (${pr} brasas)`,log]).concat([['Voltar',back_]]))}
+function log(){menu('Missões','',MISSOES.map(([n,v,meta,pr],i)=>[`${done.has(i)?'✓ ':''}${n}: ${Math.min(v(),meta)}/${meta} (${pr} brasas)`,log]).concat([['Voltar',back_]]),{classe:'grade',largo:true})}
 function mira(){if(lock){lock=null;return}let bd=30;for(const f of foes){const d=Math.hypot(P.position.x-f.m.position.x,P.position.z-f.m.position.z);if(f.hp>0&&d<bd){bd=d;lock=f}}}
-addEventListener('keydown',e=>{if(e.repeat||mode!=='play'||!on)return;if(e.code==='KeyQ')mira();if(e.code==='KeyH')use('maca');if(e.code==='KeyI'){pause();bag()}});
-$('lk').onpointerdown=mira;$('gan').onpointerdown=()=>lancar();$('eat').onpointerdown=()=>use('maca');$('pular').onclick=pula;
+addEventListener('keydown',e=>{if(e.repeat||mode!=='play'||!on)return;if(eh(e,'mira'))mira();if(eh(e,'maca'))use('maca');if(eh(e,'elixir'))use('elixir');if(eh(e,'bolsa')){pause();bag()}});
+$('lk').onpointerdown=mira;$('gan').onpointerdown=()=>lancar();$('eat').onpointerdown=()=>use('maca');$('elx').onpointerdown=()=>use('elixir');$('pular').onclick=pula;
 const usaAntes=use;use=function(n){const a=hp;usaAntes(n);if(on&&hp>=a&&mode==='play')faz('comer')};$('bg').onclick=()=>{if(on){pause();bag()}};
 P.position.set(MAPA[0].x,MAPA[0].y,MAPA[0].z+10);
 const clock=new T.Clock();let walk=0;const sm={m:0,r:0},aim=P.position.clone();const vel=V(0,0,0);const last=P.position.clone();let acc=0,frames=0,ratio=Math.min(devicePixelRatio,1.5);stream(P.position,200);

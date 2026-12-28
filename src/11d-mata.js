@@ -50,7 +50,7 @@ const q=raiz.m.position;p.x=q.x+Math.sin(raiz.m.rotation.y)*5.2;p.z=q.z+Math.cos
 else{const q=plataformas.find(q=>Math.hypot(a.x-q.x,a.z-q.z)<7&&a.y>q.top&&a.y-q.top<5);if(q){const k=Math.hypot(a.x-q.x,a.z-q.z)||1;p.x=q.x+(a.x-q.x)/k*1.2;p.z=q.z+(a.z-q.z)/k*1.2;p.y=q.top+.6;vy=2}}}
 function gancho(dt,p){if(!puxa)return false;const a=puxa.a;puxa.t+=dt;const d=V(a.x-p.x,a.y-1.2-p.y,a.z-p.z),l=d.length(),passo=34*dt*Math.min(1,puxa.t*5);
 vel.set(0,0,0);vy=0;P.rotation.y=Math.atan2(d.x,d.z);if(l<=passo+.6||puxa.t>2){p.y=Math.max(p.y,a.y-1.2);chegou(p,a)}else p.addScaledVector(d,passo/l);return true}
-addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&mode==='play')lancar()});
+addEventListener('keydown',e=>{if(eh(e,'gancho')&&!e.repeat&&mode==='play')lancar()});
 function morreRaiz(){mata.b=1;upg.folego=Math.min(5,(upg.folego||0)+1);st=maxSt();for(const e of espinhos){e.viva=false;e.g.visible=e.aviso.visible=false}ancoraR.ativa=false;save();
 cine(quedaChefe(raiz,'Guardião vencido','FÔLEGO +1','As raízes se soltam. A Mata volta a respirar.'),play)}
 // o que mostrar conforme o save

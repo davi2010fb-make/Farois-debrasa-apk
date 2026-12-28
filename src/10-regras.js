@@ -16,9 +16,9 @@ wing.visible=glide;p.y+=vy*dt;if(p.y<floor||(ground&&vy<0)){p.y=floor;vy=0}
 for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const c=chunks.get((Math.floor(p.x/SZ)+a)+','+(Math.floor(p.z/SZ)+b));if(c&&c.trunks)for(const [tx,tz,r] of c.trunks){const ex=p.x-tx,ez=p.z-tz,d=Math.hypot(ex,ez);if(d<r+.5&&d>.01&&!(perch&&perch[0]===tx)){p.x=tx+ex/d*(r+.5);p.z=tz+ez/d*(r+.5)}}}
 for(const q of plataformas)if(p.y>=q.top-.7&&p.y<q.top+40&&q.top>floor&&Math.hypot(p.x-q.x,p.z-q.z)<q.r){floor=q.top;if(p.y<=floor+.02&&vy<0){p.y=floor;vy=0}}if(!puxa)colidir(p);if(p.y<floor){p.y=floor;if(vy<0)vy=0}airborne=p.y>floor+1.2;if(slam&&!airborne){slam=false;puff(p,14);sfx(60,.5,'sawtooth');for(const f of foes)if(f.hp>0&&Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<8)hurt(f,2+lv('forca'),5,true)}
 slow-=dt;const fdt=dt*(slow>0?.3:1);
-st=Math.max(0,Math.min(maxSt(),st+(glide?-9:run?-9:climb?(len<0?-9:-14):ground?26:0)*dt));
+elixirT-=dt;if(elixirT>0){st=maxSt();tired=false}st=Math.max(0,Math.min(maxSt(),st+(glide?-9:run?-9:climb?(len<0?-9:-14):ground?26:0)*dt));
 const striking=swing>.25;swing-=dt;spin-=dt;
-if(atkT||keys.KeyJ)charge+=dt;else{if(charge>.6&&!tired&&spin<=0){spin=.5;st-=30;sfx(300,.5,'sawtooth');puff(p,10);for(const f of foes)if(f.hp>0&&Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<7)hurt(f,2+lv('forca'),5,true)}charge=0}
+if(atkT||keys[tec('golpe')])charge+=dt;else{if(charge>.6&&!tired&&spin<=0){spin=.5;st-=30;sfx(300,.5,'sawtooth');puff(p,10);for(const f of foes)if(f.hp>0&&Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<7)hurt(f,2+lv('forca'),5,true)}charge=0}
 if(lock){const q=lock.m.position,a=Math.atan2(q.x-p.x,q.z-p.z);if(lock.hp<=0||Math.hypot(q.x-p.x,q.z-p.z)>35)lock=null;else{P.rotation.y=a;const e_=a+Math.PI-yaw;yaw+=Math.atan2(Math.sin(e_),Math.cos(e_))*Math.min(1,dt*4)}}
 mark.visible=!!lock;if(lock){mark.position.copy(lock.m.position);mark.position.y+=6*lock.tipo.escala;mark.rotation.y+=dt*4}
 world(p,dt);
@@ -32,8 +32,8 @@ let near=null,nd=1e9,lit=0;
 beacons.forEach((b,i)=>{b.top.rotation.y+=dt;if(b.lit){lit++;return}const d=Math.hypot(p.x-b.x,p.z-b.z),left=foes.filter(f=>f.b===i&&f.hp>0).length;
 if(d<nd){nd=d;near={b,left}}
 if(d<7&&!left){paint(b,true);hp=maxHp();em+=20;[392,494,587].forEach(f=>sfx(f,1.2));save();if(beacons.some(q=>!q.lit))cine(FILME.farol(i,b),play)}});
-if(near){const a=Math.atan2(near.b.x-p.x,near.b.z-p.z)-Math.atan2(-Math.sin(yaw),-Math.cos(yaw)),dir=['à frente','à esquerda','atrás','à direita'][((Math.round(a/1.5708)%4)+4)%4];
-$('obj').textContent=`${slow>0?'Esquiva perfeita! ':''}${em} brasas. ${(lugar(p.x,p.z,10)||{}).nome||BIO[biome(p.x,p.z)][0]}. Faróis ${lit} de 5. Próximo: ${Math.round(nd)} m ${dir}`+(nd<40&&near.left?`. Sentinelas: ${near.left}`:'')}
+if(near){const a=Math.atan2(near.b.x-p.x,near.b.z-p.z)-Math.atan2(-Math.sin(yaw),-Math.cos(yaw)),dir=['↑','←','↓','→'][((Math.round(a/1.5708)%4)+4)%4];
+$('obj').textContent=`🗼 ${lit}/5  ${dir} ${Math.round(nd)} m  🔥 ${em}`+(nd<40&&near.left?`  ⚔ ${near.left}`:'')+(slow>0?'  Esquiva perfeita!':'')}
 hud(p,dt);vidaVila(dt,p);combate(dt,p);vidaMata(dt,p);vidaBrejo(dt,p);
 time+=dt;if((auto+=dt)>10){auto=0;save()}if(hp<=0||lit===5)end()}
 let swings=0,was=0;function swingId(){return swings}

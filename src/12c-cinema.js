@@ -117,7 +117,7 @@ const trilho=(de,ate,ol,ol2)=>k=>[de.map((v,i)=>v+(ate[i]-v)*k),ol.map((v,i)=>v+
 // os planos do herói são calculados quando o plano começa (depois de ele ser posicionado)
 const noHeroi=(a,b,c,d)=>{let f;const g=k=>{f=f||trilho(relH(...a),relH(...b),relH(...c),relH(...(d||c)));return f(k)};g.zera=()=>f=null;return g};
 function cine(lista,done,extra={}){on=false;mode='cine';document.body.className='cena';ato=null;fimConversa();
-for(const id of['joy','msg','pz','hud','bg','wheel','chefe','talk'])$(id).style.display='none';$('cap').style.display='block';$('cine').style.display='block';
+for(const id of['joy','msg','pz','hud','bg','chefe','talk'])$(id).style.display='none';$('cap').style.display='block';$('cine').style.display='block';
 const guarda={pos:P.position.clone(),rot:P.rotation.y,asa:wing.visible,luzes:beacons.map(b=>b.lit)};wing.visible=false;
 filme={fila:lista.slice(),done,guarda,extra};proximoPlano()}
 function proximoPlano(){const f=filme;if(!f)return;if(shot&&shot.fim)shot.fim();const c=f.fila.shift();if(!c)return acabaFilme();
