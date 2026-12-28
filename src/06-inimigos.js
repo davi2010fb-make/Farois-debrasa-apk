@@ -13,15 +13,6 @@ for(let i=0;i<5;i++)g(add(b,box(.04,.2+i%2*.12,.02),0x8fd8ff,-.32+i*.16,1.62+(i%
 const GOLD_=0xe8b04a,beacons=[],foes=[];
 for(let i=0;i<5;i++){const a=i*1.2566+.5;let r=1200,x,z;do{x=Math.cos(a)*r;z=Math.sin(a)*r;r-=8}while(H(x,z)<5&&r>60);
 const y=H(x,z),b=new T.Group();b.position.set(x,y,z);S.add(b);
-add(b,lathe([[0,0],[5,0],[4.8,.8],[4,1],[0,1]]),0x7b7266,0,0,0);
-for(let k=0;k<22;k++){const q=k*.2856;add(b,stone(.65,.5),k%3?0x8a8174:0x6d675e,Math.cos(q)*4.5,.8,Math.sin(q)*4.5,1.1,.8,1)}
-add(b,lathe([[2.9,1],[2.45,2.5],[2.15,5],[1.95,8],[1.85,11],[2.1,12.3],[0,12.3]]),0xe6dac0,0,0,0);
-for(const [h,r] of[[3.6,2.34],[7.2,2.04],[10.6,1.9]]){add(b,new T.CylinderGeometry(r-.03,r+.05,1.1,28,1,true),0xa8432f,0,h,0);for(const d of[-.55,.55])add(b,ring(r+(d<0?.05:-.01),.07),0xd9cbb0,0,h+d,0).rotation.x=1.57}
-add(b,box(1.3,1.9,.5),0x4a2f22,0,1.95,2.62);add(b,cyl(.65,.65,.5),0x4a2f22,0,2.9,2.62).rotation.x=1.57;add(b,ring(.74,.14),0x8a8174,0,2.9,2.9);add(b,ball(.09),0xe8b04a,.35,2,2.9);
-for(const [h,z] of[[5.3,2.2],[8.8,1.98]]){add(b,box(.55,.8,.2),0xffd166,0,h,z).material.emissive.set(0x885500);add(b,box(.75,.13,.4),0x7b7266,0,h-.47,z);add(b,box(.06,.8,.24),0x3a3440,0,h,z);add(b,ring(.34,.07),0x7b7266,0,h+.4,z,1,.6,1)}
-add(b,lathe([[0,12.2],[2,12.2],[2.8,12.6],[2.8,12.9],[0,12.9]]),0x5b5560,0,0,0);add(b,ring(2.65,.08),0x3a3440,0,14,0).rotation.x=1.57;
-for(let k=0;k<16;k++){const q=k*.3927;add(b,cyl(.05,.05,1.1,8),0x3a3440,Math.cos(q)*2.65,13.45,Math.sin(q)*2.65);if(k%2===0)add(b,cyl(.07,.07,2.6,8),0x3a3440,Math.cos(q)*1.75,14.2,Math.sin(q)*1.75)}
-add(b,lathe([[2.3,15.4],[2.1,15.6],[1.6,16.5],[.7,17.1],[.15,17.3],[0,17.3]]),0x26324f,0,0,0);add(b,ball(.3),0xe8b04a,0,17.5,0);add(b,cyl(.03,.06,1.2,8),0xe8b04a,0,18.1,0);
 const top=part(b,new T.OctahedronGeometry(2),0x3a3f55,0,14,0);top.userData.fica=true;
 const ray=new T.Mesh(new T.CylinderGeometry(1,1,160,8,1,true),new T.MeshBasicMaterial({color:0x8fd8ff,transparent:true,opacity:.35,fog:false}));ray.position.y=94;b.add(ray);
 beacons.push({x,y,z,top,ray,lit:false});

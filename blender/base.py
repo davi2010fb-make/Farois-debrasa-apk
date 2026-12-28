@@ -25,7 +25,7 @@ class Parte:
         for v in V:
             c=cor(v) if callable(cor) else cor
             s.V.append(m@v if m else v);s.C.append(rgb(c))
-        s.F+=[tuple(i+n for i in f) for f in F];return s
+        s.F+=[(f[0]+n,f[k]+n,f[k+1]+n) for f in F for k in range(1,len(f)-1)];return s
 def anel(y,rx,rz,z=0,x=0,n=12,amp=0,k=0):
     return [Vector((x+math.sin(a)*rx*(1+amp*math.sin(a*k)),y,z+math.cos(a)*rz*(1+amp*math.sin(a*k)))) for a in [i*math.tau/n for i in range(n)]]
 def loft(aneis,tampa=True,sub=1,solid=0,aberto=False):

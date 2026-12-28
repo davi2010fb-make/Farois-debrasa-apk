@@ -11,7 +11,7 @@ const sl=H(p.x+dx/len,p.z+dz/len)-H(p.x,p.z);if(sl>.85&&p.y<H(p.x,p.z)+.5){cph+=
 return false}
 const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;toastT=3;sfx(660,.6,'sine')};
 const mark=new T.Mesh(new T.ConeGeometry(.6,1.2,4),new T.MeshBasicMaterial({color:0xffd23f}));mark.rotation.x=Math.PI;mark.visible=false;S.add(mark);
-const baus=MAPA.map(l=>{const g=new T.Group(),x=l.x+9,z=l.z+9;g.position.set(x,H(x,z),z);S.add(g);add(g,box(2,1.1,1.4),0x7a4a26,0,.55,0);const lid=add(g,box(2.1,.45,1.5),0xe8b04a,0,1.3,0);lid.userData.fica=true;return{x,z,lid,g}});
+const baus=MAPA.map(l=>{const g=new T.Group(),x=l.x+9,z=l.z+9;g.position.set(x,H(x,z),z);S.add(g);peca5(g,'bauBase');const lid=peca5(g,'bauTampa',0,1.05,-.7);lid.userData.fica=true;return{x,z,lid,g}});
 const MISSOES=[['Acenda os cinco faróis',()=>beacons.filter(b=>b.lit).length,5,50],['Descubra 6 lugares',()=>found.size,6,15],['Vença 10 sentinelas',()=>kills,10,20],['Abra 5 baús',()=>chests.size,5,20],['Explore os 18 lugares',()=>found.size,18,60],['Consiga o gancho na Árvore-Mãe',()=>mata.g,1,20],['Encontre a Lanterna dos Sussurros',()=>brejo.l,1,20],['Vença a Senhora do Lodo',()=>brejo.b,1,60],['Vença o Guardião das Raízes',()=>mata.b,1,50]];
 function world(p,dt){MAPA.forEach((l,i)=>{if(!found.has(i)&&Math.hypot(p.x-l.x,p.z-l.z)<l.raio){found.add(i);toast('Descobriu: '+l.nome)}});
 baus.forEach((b,i)=>{const open=chests.has(i);b.lid.rotation.x+=((open?-1.9:0)-b.lid.rotation.x)*Math.min(1,dt*6);if(!open&&Math.hypot(p.x-b.x,p.z-b.z)<3){chests.add(i);inv.maca++;if(i%3===0)inv.elixir++;em+=5;toast(i%3===0?'Maçã, elixir e 5 brasas':'Maçã e 5 brasas');save()}});
@@ -29,11 +29,4 @@ function mira(){if(lock){lock=null;return}let bd=30;for(const f of foes){const d
 addEventListener('keydown',e=>{if(e.repeat||mode!=='play'||!on)return;if(e.code==='KeyQ')mira();if(e.code==='KeyH')use('maca');if(e.code==='KeyI'){pause();bag()}});
 $('lk').onpointerdown=mira;$('gan').onpointerdown=()=>lancar();$('eat').onpointerdown=()=>use('maca');$('bg').onclick=()=>{if(on){pause();bag()}};
 P.position.set(MAPA[0].x,MAPA[0].y,MAPA[0].z+10);
-beacons.forEach((bc,i)=>{const g=new T.Group();g.position.set(bc.x,bc.y,bc.z);S.add(g);const em=(m,c)=>m.material.emissive.set(c);
-for(let k=0;k<70;k++){const t=k/70,a=k*.55+i,r=2.75-t*.75,x=Math.cos(a)*r,z=Math.sin(a)*r,y=1.2+t*10;
-if(i===0){add(g,ball(.24,8),k%3?0x4f8a3c:0x8cc63f,x,y,z,1,.55,1);if(k%9===0)add(g,ball(.12,8),0xff9ac0,x*1.1,y+.2,z*1.1)}
-if(i===1&&k%2===0)add(g,box(.5,.16,.14),k%4?0xe9b566:0x2f8a9a,x,5.1+(k%10)*.02,z).rotation.y=-a+1.57;
-if(i===2)add(g,new T.ConeGeometry(.1,.4+(k%5)*.18,8),0xd8f2ff,Math.cos(k*.09)*2.7,12.25-(k%5)*.09,Math.sin(k*.09)*2.7).rotation.x=3.14;
-if(i===3)add(g,box(.09,.7+(k%4)*.35,.09),0x66744a,Math.cos(k*.09)*2.75,11.8-(k%4)*.17,Math.sin(k*.09)*2.75);
-if(i===4){em(add(g,box(.07,.5,.07),0xff6a20,x,y,z),0xcc3300);if(k%5===0)add(g,new T.ConeGeometry(.2,1,6),0x2a2228,Math.cos(a)*2.9,12.9,Math.sin(a)*2.9).rotation.set(Math.sin(a)*1.2,0,-Math.cos(a)*1.2)}}});
 const clock=new T.Clock();let walk=0;const sm={m:0,r:0},aim=P.position.clone();const vel=V(0,0,0);const last=P.position.clone();let acc=0,frames=0,ratio=Math.min(devicePixelRatio,1.5);stream(P.position,200);

@@ -10,7 +10,7 @@ const trilha=(x,z)=>TRILHAS.some(([c,n])=>{const t=x*c+z*n;return t>0&&t<1250&&M
 const lugar=(x,z,m=0)=>MAPA.find(l=>Math.abs(x-l.x)<l.raio+m&&Math.abs(z-l.z)<l.raio+m&&Math.hypot(x-l.x,z-l.z)<l.raio+m);
 // casas e construções dos Campos (posições locais); o chão é de terra só na praça e nos caminhos
 const PLANTA=[['casaA',-24,-12],['casaB',-25,11],['casaB',24,-13],['casaA',25,11],['casaA',13,28],['casaB',-14,28],['moinho',-4,-32]];
-function terra(x,z){const l=lugar(x,z);if(!l)return false;if(l.b===1)return Math.hypot(x-l.x,z-l.z)<(l===MAPA[5]?22:8)+noise(x/4,z/4)*3;if(l.b!==0)return Math.hypot(x-l.x,z-l.z)<l.raio-6;const u=x-l.x,v=z-l.z,d=Math.hypot(u,v);
+function terra(x,z){const l=lugar(x,z);if(!l)return false;if(l.b===1)return Math.hypot(x-l.x,z-l.z)<(l===MAPA[5]?22:8)+noise(x/4,z/4)*3;if(l.b===4)return Math.hypot(x-l.x,z-l.z)<l.raio-6;if(l.b!==0){const u=x-l.x,v=z-l.z;return Math.hypot(u,v)<13+noise(x/4,z/4)*3||v>0&&v<l.raio&&Math.abs(u)<4+noise(x/3,z/3)}const u=x-l.x,v=z-l.z,d=Math.hypot(u,v);
 if(l!==MAPA[0])return d<7;if(d<13+noise(x/4,z/4)*3)return true;return PLANTA.some(([,a,b])=>{const t=Math.max(0,Math.min(1,(u*a+v*b)/(a*a+b*b)));return t<.82&&Math.hypot(u-a*t,v-b*t)<1.7+noise(x/3,z/3)})}
 function H(x,z){const h=H0(x,z),l=lugar(x,z,30);if(!l)return h;return h+(l.y-h)*smooth((l.raio+30-Math.hypot(x-l.x,z-l.z))/30)}
 // arena do chefe dos Campos: procura, perto da vila, um chão seco e sem relevo forte
