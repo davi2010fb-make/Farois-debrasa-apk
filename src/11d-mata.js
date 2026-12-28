@@ -52,19 +52,19 @@ function gancho(dt,p){if(!puxa)return false;const a=puxa.a;puxa.t+=dt;const d=V(
 vel.set(0,0,0);vy=0;P.rotation.y=Math.atan2(d.x,d.z);if(l<=passo+.6||puxa.t>2){p.y=Math.max(p.y,a.y-1.2);chegou(p,a)}else p.addScaledVector(d,passo/l);return true}
 addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&mode==='play')lancar()});
 function morreRaiz(){mata.b=1;upg.folego=Math.min(5,(upg.folego||0)+1);st=maxSt();for(const e of espinhos){e.viva=false;e.g.visible=e.aviso.visible=false}ancoraR.ativa=false;save();
-cine([[V(ruinaL.x,ruinaL.y+2,ruinaL.z),'As raízes se soltam. A Mata volta a respirar. Seu fôlego aumentou.']],play)}
+cine(quedaChefe(raiz,'Guardião vencido','FÔLEGO +1','As raízes se soltam. A Mata volta a respirar.'),play)}
 // o que mostrar conforme o save
 function aplicaMata(){puxa=null;corda.visible=false;bauG.tampa.rotation.x=mata.g?-1.9:0;premio.visible=!mata.r;cristais.forEach((c,i)=>c.material.color.set(mata.c[i]?0x8fd8ff:0x3a4a60));
 const aberto=mata.c.every(Boolean);portao.position.y=aberto?-6.4:0;portao.solido.top=aberto?-999:ruinaL.y+14;raiz.hp=mata.b?0:raiz.tipo.hp;raiz.m.visible=!mata.b;raiz.stun=0;raiz.body.rotation.x=0;ancoraR.ativa=false;for(const e of espinhos){e.viva=false;e.g.visible=e.aviso.visible=false}}
 function vidaMata(dt,p){const t=clock.elapsedTime;
 for(const c of pulos)if(vy<=0&&Math.abs(p.y-c.top)<.9&&Math.hypot(p.x-c.x,p.z-c.z)<c.r){p.y=c.top+.2;vy=24;gliding=false;squash=-.3;sfx(260,.3,'sine');sfx(390,.3,'sine')}
-if(!(mata.i&1)&&Math.hypot(p.x-arvoreL.x,p.z-arvoreL.z)<75){mata.i|=1;save();cine([[V(arvoreL.x,arvoreL.y+5,arvoreL.z),'A Árvore-Mãe. Dizem que ela guarda o que os guardiões antigos usavam para ir de galho em galho.']],play);return}
-if(!mata.g&&Math.hypot(p.x-bauG.x,p.z-bauG.z)<3.2){if(guardasA.every(f=>f.hp<=0)){mata.g=1;save();aplicaMata();cine([[V(bauG.x,H(bauG.x,bauG.z),bauG.z),'Você encontrou o Gancho de Luz! Perto de um anel azul, toque em Gancho (tecla F, ou L2 no controle).']],play);return}else if(toastT<=0)toast('O baú está preso: vença os guardiões da árvore')}
+if(!(mata.i&1)&&Math.hypot(p.x-arvoreL.x,p.z-arvoreL.z)<75){mata.i|=1;save();cine(visita(arvoreL.x,arvoreL.z,'A Árvore-Mãe','MATA CERRADA','A Árvore-Mãe. Dizem que ela é mais velha que o primeiro farol.','Ela guarda o que os guardiões antigos usavam para ir de galho em galho.'),play);return}
+if(!mata.g&&Math.hypot(p.x-bauG.x,p.z-bauG.z)<3.2){if(guardasA.every(f=>f.hp<=0)){mata.g=1;save();aplicaMata();cine(ganhaItem(bauG,'Gancho de Luz','Você encontrou o Gancho de Luz!','Perto de um anel azul, toque em Gancho (tecla F, ou L2 no controle).',formaGancho),play);return}else if(toastT<=0)toast('O baú está preso: vença os guardiões da árvore')}
 if(!mata.r&&p.distanceTo(premio.position)<3.2){mata.r=1;premio.visible=false;upg.vida=Math.min(5,(upg.vida||0)+1);hp=maxHp();toast('Semente da Árvore-Mãe: +1 coração');save()}
 cristais.forEach((c,i)=>{if(mata.c[i]||swing<=.2||Math.hypot(p.x-c.position.x,p.z-c.position.z)>3.6||Math.abs(p.y+1.5-c.position.y)>3)return;mata.c[i]=1;faisca(c.position.x,c.position.y,c.position.z,20,0x8fd8ff);[523,659,784].forEach((n,k)=>setTimeout(()=>sfx(n,.8),k*110));save();aplicaMata();
-if(mata.c.every(Boolean))cine([[V(ruinaL.x,ruinaL.y+2,ruinaL.z+24),'Os três cristais acenderam. O portão das ruínas se abriu.']],play);else toast('Cristal aceso: '+mata.c.filter(Boolean).length+' de 3')});
+if(mata.c.every(Boolean))cine(visita(ruinaL.x,ruinaL.z+24,'O portão se abre','RUÍNAS DA MATA','Os três cristais acenderam.','O portão das ruínas se abriu. Algo se mexe lá dentro.'),play);else toast('Cristal aceso: '+mata.c.filter(Boolean).length+' de 3')});
 const dentro=Math.hypot(p.x-ruinaL.x,p.z-ruinaL.z)<21;
-if(dentro&&!mata.b&&!(mata.i&2)){mata.i|=2;cine([[V(ruinaL.x,ruinaL.y+3,ruinaL.z),'O Guardião das Raízes. A casca é dura demais: puxe a copa dele com o gancho e acerte o coração.']],play);return}
+if(dentro&&!mata.b&&!(mata.i&2)){mata.i|=2;cine(entradaChefe(raiz,'Guardião das Raízes','SENHOR DA MATA','A casca é dura demais: puxe a copa dele com o gancho e acerte o coração.'),play);return}
 for(const e of espinhos){if(!e.viva)continue;e.t+=dt;e.aviso.visible=e.t>0&&e.t<.8;e.aviso.material.opacity=.4+.5*Math.sin(t*20)**2;e.g.visible=e.t>.8;const sobe=e.t<.8?0:e.t<1.6?Math.min(1,(e.t-.8)*8):1-(e.t-1.6)*3;e.g.position.y=H(e.g.position.x,e.g.position.z)-4+4*Math.max(0,sobe);
 if(!e.bateu&&e.t>.8&&e.t<1.3&&Math.hypot(p.x-e.g.position.x,p.z-e.g.position.z)<1.9&&p.y-e.aviso.position.y<3)e.bateu=ferir(raiz.tipo.dano);if(e.t>2){e.viva=false;e.g.visible=false}}
 ancoraR.ativa=dentro&&raiz.stun<=0&&raiz.hp>0&&mata.g===1;

@@ -54,7 +54,7 @@ beacons.forEach((b,i)=>{if(!i)return;[['cuspidora','vespa','escudeira'][(i-1)%3]
 const arena=ARENA;{const g=new T.Group();S.add(g);for(let i=0;i<9;i++){const a=i*.698,x=arena.x+Math.cos(a)*27,z=arena.z+Math.sin(a)*27,m=bicho(g,'menir',x,H(x,z)-.3,z);m.rotation.y=-a-1.57;solidos.push({x,z,hw:.8,hd:0,a:0,top:H(x,z)+4.5})}g.userData.arena=1}
 const ancia=poe('ancia',arena.x,arena.z);
 for(const f of foes){f.barra=barraVida();if(f.nome===undefined)f.nome='sentinela'}
-function morreAncia(){anciaMorta=true;upg.vida=Math.min(5,(upg.vida||0)+1);hp=maxHp();toast('Sentinela Anciã vencida! +1 coração');[262,330,392,523].forEach((n,i)=>setTimeout(()=>sfx(n,1.2),i*170));save()}
+function morreAncia(){anciaMorta=true;upg.vida=Math.min(5,(upg.vida||0)+1);hp=maxHp();toast('Sentinela Anciã vencida! +1 coração');[262,330,392,523].forEach((n,i)=>setTimeout(()=>sfx(n,1.2),i*170));save();cine(quedaChefe(ancia,'Sentinela Anciã vencida','+1 CORAÇÃO','A pedra mais velha dos Campos volta a dormir.'),play)}
 function bloqueia(f,forte){if(bloqueiaBrejo(f))return true;if(f.nome==='raiz'){if(f.stun>0)return false;faisca(P.position.x,P.position.y+2,P.position.z,5,0xc9bda0);sfx(200,.08,'square');if(poupado<=0){toast('A casca é dura! Use o gancho no anel acima dele');poupado=8}return true}if(f.nome!=='escudeira'||forte||f.stun>0||f.wind<=0&&f.cool>1.3)return false;const a=Math.atan2(P.position.x-f.m.position.x,P.position.z-f.m.position.z)-f.m.rotation.y;
 if(Math.cos(a)<.35)return false;faisca(f.m.position.x+Math.sin(f.m.rotation.y)*1.6,f.m.position.y+2,f.m.position.z+Math.cos(f.m.rotation.y)*1.6,7,0xbfd0ff);sfx(900,.09,'square');treme=.15;if(poupado<=0){toast('Escudo! Dê a volta, use o giro ou ataque do alto');poupado=12}return true}
 function combate(dt,p){invul-=dt;poupado-=dt;

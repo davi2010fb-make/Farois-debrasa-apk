@@ -44,3 +44,8 @@ for(const s of[-1,1]){for(const z of[-6,0,6,12])ergue(l,'canal',s*9,z,0,[[0,0,1.
 {const l=MAPA[17];for(const z of[-12,-2,8,18,28])for(const s of[-1,1])for(const x of[9,18])ergue(l,'estrepe',s*x,z+(x>10?5:0),0,[[0,0,3.1,.8,2]]);
 ergue(l,'vigia',0,-24,0,[[0,0,2.4,2.4,10]]);degrau(l,0,-24,2.6,10.3);escalaveis.push([l.x,l.z-24,2.9,l.y+chao(l,0,-24)+10.4]);
 for(const s of[-1,1]){ergue(l,'vigia',s*24,-22,0,[[0,0,2.4,2.4,10]]);ergue(l,'piraCinza',s*6,-15,0,redondo(1.4,4.2))}}
+// os baús especiais usam o mesmo modelo, maiores e com um anel de luz da cor do item
+for(const[b,cor]of[[bauG,0x8fd8ff],[bauL,0xbfff70]]){b.g.clear();b.g.scale.setScalar(1.25);peca5(b.g,'bauBase');b.tampa=peca5(b.g,'bauTampa',0,1.05,-.7);
+const anel_=new T.Mesh(new T.RingGeometry(1.6,1.85,32),new T.MeshBasicMaterial({color:cor,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));anel_.rotation.x=-Math.PI/2;anel_.position.y=.12;anel_.userData.fica=1;b.g.add(anel_)}
+// o baú especial é o centro da cena: não some quando a câmera chega perto
+{const m=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0a0705},{recorta:false});for(const b of[bauG,bauL])b.g.traverse(o=>{if(o.material===vilaMat)o.material=m})}

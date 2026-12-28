@@ -84,13 +84,13 @@ function apagar(n){for(const b of braseiros.slice(0,n))b.on=false}
 function bloqueiaBrejo(f){if(f.nome==='fatuo'&&!iluminado(f)){if(poupado<=0){toast('O golpe atravessa o espírito. Use a luz');poupado=7}return true}
 if(f.nome==='senhora'&&!(f.solta>0)){faisca(P.position.x,P.position.y+2,P.position.z,5,0x9ad060);sfx(150,.1,'sine');if(poupado<=0){toast('A lama a protege. Acenda os quatro braseiros com a lanterna');poupado=8}return true}return false}
 function morreSenhora(){brejo.b=1;acesa=true;upg.vida=Math.min(5,(upg.vida||0)+1);hp=maxHp();lama.visible=false;raioL=0;for(const b of braseiros)b.on=true;save();
-cine([[V(caisL.x,caisL.y+2,caisL.z),'A lama se desfaz em água limpa. O Brejo parou de sussurrar. +1 coração.']],play)}
+cine(quedaChefe(senhora,'Senhora do Lodo vencida','+1 CORAÇÃO','A lama se desfaz em água limpa. O Brejo parou de sussurrar.'),play)}
 function aplicaBrejo(){acesa=false;brasaT=8;raioL=0;lama.visible=false;bauL.tampa.rotation.x=brejo.l?-1.9:0;senhora.hp=brejo.b?0:senhora.tipo.hp;senhora.m.visible=!brejo.b;senhora.solta=0;senhora.body.rotation.x=0;for(const b of braseiros)b.on=!!brejo.b;semente.visible=false;for(const f of foes)if(f.nome==='afogado')f.sai=0;
 $('lan').classList.toggle('tem',!!brejo.l)}
 function vidaBrejo(dt,p){const perto=(l,r)=>Math.hypot(p.x-l.x,p.z-l.z)<r;
-if(!(brejo.i&1)&&perto(vilaP,70)){brejo.i|=1;save();cine([[V(vilaP.x,vilaP.y+3,vilaP.z),'Vila Palafita. No Brejo dos Sussurros, quem anda sem luz não volta.']],play);return}
-if(!brejo.l&&Math.hypot(p.x-bauL.x,p.z-bauL.z)<3.2){if(guardasL.every(f=>f.hp<=0)){brejo.l=1;acesa=true;save();aplicaBrejo();acesa=true;cine([[V(bauL.x,H(bauL.x,bauL.z),bauL.z),'A Lanterna dos Sussurros! Toque em Lanterna (tecla L, ou seta para cima no controle) para acender e apagar.']],play);return}else if(toastT<=0)toast('O baú está preso: vença os três afogados')}
-if(!(brejo.i&2)&&!brejo.b&&perto(caisL,21)){brejo.i|=2;save();cine([[V(caisL.x,caisL.y+4,caisL.z),brejo.l?'A Senhora do Lodo. Com a lanterna acesa, golpeie os quatro braseiros.':'A Senhora do Lodo. Sem uma luz, nada a atinge. Procure no Poço dos Sussurros.']],play);return}
+if(!(brejo.i&1)&&perto(vilaP,70)){brejo.i|=1;save();cine(visita(vilaP.x,vilaP.z,'Vila Palafita','BREJO DOS SUSSURROS','Aqui as casas andam em pernas de pau.','No Brejo, quem anda sem luz não volta.'),play);return}
+if(!brejo.l&&Math.hypot(p.x-bauL.x,p.z-bauL.z)<3.2){if(guardasL.every(f=>f.hp<=0)){brejo.l=1;acesa=true;save();aplicaBrejo();acesa=true;cine(ganhaItem(bauL,'Lanterna dos Sussurros','A Lanterna dos Sussurros!','Toque em Lanterna (tecla L, ou seta para cima no controle) para afastar a escuridão.',formaLanterna),play);return}else if(toastT<=0)toast('O baú está preso: vença os três afogados')}
+if(!(brejo.i&2)&&!brejo.b&&perto(caisL,21)){brejo.i|=2;save();cine(entradaChefe(senhora,'Senhora do Lodo','RAINHA DO BREJO',brejo.l?'Com a lanterna acesa, golpeie os quatro braseiros.':'Sem uma luz, nada a atinge. Procure no Poço.'),play);return}
 for(const q of degraus)q.top=acesa&&brejo.l?q.alto:-999;
 if(acesa&&!brejo.s&&p.distanceTo(semente.position)<3.2){brejo.s=1;upg.folego=Math.min(5,(upg.folego||0)+1);st=maxSt();toast('Semente dos Sussurros: mais fôlego');save()}
 braseiros.forEach(b=>{if(b.on||swing<=.2||Math.hypot(p.x-b.x,p.z-b.z)>3.8||Math.abs(p.y+1.5-b.y)>3.5)return;if(!acesa){if(toastT<=0)toast('O braseiro pede o fogo da lanterna');return}b.on=true;faisca(b.x,b.y+.8,b.z,18,0xffb040);sfx(392,.6);sfx(523,.6);
