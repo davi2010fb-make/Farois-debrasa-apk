@@ -13,7 +13,7 @@ const ambiente=(()=>{if(FX.detalhe===0)return null;const c=new T.Scene();c.add(n
 fragmentShader:'varying vec3 d;void main(){vec3 c=d.y>0.?mix(vec3(.95,.78,.62),vec3(.28,.52,.85),pow(d.y,.55)):mix(vec3(.55,.48,.36),vec3(.2,.2,.14),-d.y);c+=vec3(3.,2.2,1.3)*pow(max(dot(d,normalize(vec3(-1.,.45,.4))),0.),90.);gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'})));
 const p=new T.PMREMGenerator(R),t=p.fromScene(c,.02).texture;p.dispose();return t})();
 // base: material comum (detalhe baixo) ou PBR; "chao" não tem atributos por vértice
-function materialPBR(o,{chao=false,recorta=true}={}){
+function materialPBR(o,{chao=false,recorta=true,liso=false}={}){
 if(FX.detalhe===0){const m=new T.MeshLambertMaterial(o);if(recorta&&!chao)m.onBeforeCompile=vazar;return m}
 const m=new T.MeshStandardMaterial(Object.assign({roughness:.9,metalness:0,envMap:ambiente,envMapIntensity:.32},o));
 m.onBeforeCompile=sh=>{if(recorta&&!chao)vazar(sh);sh.uniforms.tDet={value:texDetalhe};
@@ -27,6 +27,7 @@ float cam=floor(vPbr.w+.5),alt,forca,mancha;
 if(cam<.5){alt=tx.r;forca=.34;mancha=.3;}else if(cam<1.5){alt=tx.g;forca=.2;mancha=.26;}else if(cam<2.5){alt=tx.b;forca=.1;mancha=.12;}
 else{float verde=smoothstep(.0,.06,diffuseColor.g-diffuseColor.r);alt=mix(tx.r,tx.b,verde);forca=mix(.055,.13,verde);mancha=mix(.12,.2,verde);alt=mix(mix(tx.r,tx.b,.4),tx.b,verde);
 diffuseColor.rgb*=.9+.2*texture2D(tDet,vOb.xz*.017).b;}
+${liso?'mancha*=.2;forca*=.2;':''}
 diffuseColor.rgb*=1.+(alt-.5)*mancha;`)
 .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(vPbr.x+(.5-alt)*.25,.12,1.);')
 .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=vPbr.y;')
@@ -35,7 +36,7 @@ diffuseColor.rgb*=1.+(alt-.5)*mancha;`)
 vec3 gr=sign(det)*(dFdx(alt)*gx+dFdy(alt)*gy)*forca*(1.-smoothstep(25.,70.,length(vViewPosition)));normal=normalize(abs(det)*normal-gr);}`)
 .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vPbr.z;')};
 if(chao){const antes=m.onBeforeCompile;m.onBeforeCompile=sh=>{antes(sh);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor*=.15;')}}
-m.customProgramCacheKey=()=>'pbr'+chao+recorta;return m}
+m.customProgramCacheKey=()=>'pbr'+chao+recorta+liso;return m}
 ground=materialPBR({vertexColors:true,flatShading:true,envMapIntensity:.06},{chao:true});
 // decide, pela cor de cada vértice, se ele é pedra, madeira, tecido, ouro ou luz
 function marcar(g,{luz=[],ouro=[]}={}){const c=g.attributes.color,n=c.count,a=new Float32Array(n*4);

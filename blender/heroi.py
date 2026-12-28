@@ -64,27 +64,8 @@ def ante(s):
 H['bracoE'],H['bracoD'],H['anteE'],H['anteD']=braco(-1),braco(1),ante(-1),ante(1)
 # cabeça (o grupo da cabeça no jogo tem escala 1,28; centro em y=.38)
 h=H['cabeca']=Parte()
-h.junta(loft([anel(-.08,.12,.12,n=14),anel(.1,.115,.11,.01,n=14)],sub=1),PELE)
-def rosto(y,rx,rz,z): return anel(y,rx,rz,z,n=24)
-cab=loft([rosto(.04,.09,.08,.17),rosto(.085,.19,.19,.1),rosto(.17,.3,.31,.055),rosto(.29,.375,.385,.02),rosto(.43,.405,.405,0),rosto(.57,.395,.4,-.015),rosto(.71,.33,.34,-.03),rosto(.8,.19,.2,-.03),rosto(.835,.06,.06,-.03)],sub=1)
-def blush(v):
-    d=min((v-Vector((s*.22,.25,.34))).length for s in(-1,1))
-    return 0xee9f83 if d<.085 else 0xf0b28c if d<.14 else PELE
-h.junta(cab,blush)
-h.junta(tubo([(0,.385,.385),(0,.31,.41),(0,.278,.43),(0,.26,.41)],[.022,.034,.047,.025],9,1,1),0xeeb08a)
-for s in(-1,1):
-    x=s*.155
-    h.junta(elips((x,.385,.344),(.092,.1,.045),14,10),0xfdfbf5)
-    h.junta(elips((x-s*.008,.378,0.383),(.055,.07,.016),12,8),0x2f7f70)
-    h.junta(elips((x-s*.008,.378,0.396),(.031,.043,.01),10,7),0x0d1420)
-    h.junta(elips((x+.014,.41,0.405),(.017,.019,.006),8,6),0xffffff)
-    h.junta(tubo([(x-s*.095,.455,.365),(x,.492,.405),(x+s*.098,.45,.355)],[.01,.019,.01],6,1,1),0x3b2112)
-    h.junta(tubo([(x-s*.1,.53,.385),(x,.578,.41),(x+s*.11,.548,.36)],[.012,.027,.01],7,.6,1),CAB)
-    # orelhas
-    h.junta(elips((s*.405,.335,-.005),(.05,.105,.072),10,8),PELE);h.junta(elips((s*.443,.33,.01),(.016,.062,.042),8,6),0xd9957a)
-h.junta(tubo([(-.075,.178,.372),(-.03,.158,.392),(.03,.158,.392),(.075,.182,.37)],[.007,.015,.015,.007],6,.7,1),0x9c4a3c)
-for i in range(16):
-    s=-1 if i<8 else 1;h.junta(elips((s*(.17+(i%4)*.033),.3-(i%3)*.022,.372-(i%4)*.014),(.0075,.0075,.005),5,4),0xc07a55)
+rosto_real(h,PELE,0x2f7f70,CAB)
+inicio=len(h.V)
 # cabelo: calota e mechas pontudas
 h.junta(loft([anel(.5,.425,.33,-.14,n=18),anel(.66,.39,.37,-.085,n=18),anel(.79,.27,.3,-.06,n=18),anel(.875,.08,.1,-.05,n=18)],sub=1),CAB)
 h.junta(loft([anel(.16,.27,.19,-.2,n=18),anel(.3,.405,.29,-.165,n=18),anel(.46,.43,.32,-.145,n=18),anel(.6,.405,.34,-.11,n=18),anel(.72,.33,.31,-.075,n=18)],sub=1),CAB)
@@ -106,9 +87,10 @@ h.junta(tubo([(.36,.62,-.02),(.47,.82,-.1),(.5,1.0,-.24)],[.009]*3,6),CREME)
 for i in range(8):
     f=i/7;c=(.38+f*.13,.68+f*.33,-.03-f*.22)
     h.junta(elips(c,(.02,.07-.03*f,.075-.035*f),7,5),0xd9452f if i>4 else 0xf5efe0)
+estica(h,sxz=.89,desde=inicio)
 # pálpebras (piscar)
 pl=H['palpebra']=Parte()
-for s in(-1,1): pl.junta(elips((s*.155,-.095,.368),(.099,.1,.048),12,8),PELE);pl.junta(tubo([(s*.06,-.185,.38),(s*.155,-.19,.418),(s*.25,-.18,.37)],[.008,.012,.008],6),0x3b2112)
+for s in(-1,1): pl.junta(elips((s*.122,-.057,.362),(.054,.031,.018),12,8),escurece(PELE,.9));pl.junta(tubo([(s*.07,-.068,.368),(s*.122,-.072,.384),(s*.175,-.066,.364)],[.003,.005,.003],6),0x3b2112)
 # capa (origem no ombro) e ponta do cachecol
 c=H['capa']=Parte()
 def meia(y,r,z,amp):
@@ -122,8 +104,13 @@ for i in range(8):
 for k,v in e.__dict__.items(): pass
 n=len(c.V);c.V+=e.V;c.C+=e.C;c.F+=[tuple(i+n for i in f) for f in e.F];del H['estrela']
 ce=H['cachecol']=Parte();ce.junta(loft([anel(-.22,.085,.018,n=8),anel(-.12,.1,.022,n=8),anel(.02,.085,.025,n=8)],sub=1),lambda v: 0xc9722a if v.y<-.18 else LARANJA)
-offs={'tronco':[(0,0,0)],'coxaE':[(-.25,1.15,0)],'coxaD':[(.25,1.15,0)],'canelaE':[(-.25,.625,0)],'canelaD':[(.25,.625,0)],
- 'bracoE':[(-.56,2.02,0)],'bracoD':[(.56,2.02,0)],'anteE':[(-.56,1.545,0)],'anteD':[(.56,1.545,0)],'capa':[(0,2.14,-.33)]}
+# proporções adultas: pernas e braços longos, tronco um pouco mais estreito
+estica(H['tronco'],1.04,.9,1.15,1.58)
+for k in('coxaE','coxaD','canelaE','canelaD'): estica(H[k],1.36,.9)
+for k in('bracoE','bracoD','anteE','anteD'): estica(H[k],1.2,.87)
+estica(H['capa'],1.22,.88)
+offs={'tronco':[(0,0,0)],'coxaE':[(-.22,1.58,0)],'coxaD':[(.22,1.58,0)],'canelaE':[(-.22,.865,0)],'canelaD':[(.22,.865,0)],
+ 'bracoE':[(-.5,2.48,0)],'bracoD':[(.5,2.48,0)],'anteE':[(-.5,1.91,0)],'anteD':[(.5,1.91,0)],'capa':[(0,2.6,-.3)]}
 oclusao({k:H[k] for k in offs},offs)
-oclusao({'cabeca':H['cabeca']},{'cabeca':[(0,0,0)]},.22,.4)
+oclusao({'cabeca':H['cabeca']},{'cabeca':[(0,0,0)]},.12,.25,grao=0)
 exporta(H,'HEROI','src/04b-heroi-dados.js')

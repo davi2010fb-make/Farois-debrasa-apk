@@ -18,20 +18,11 @@ def pessoa(n,pele,cabelo,roupa,roupa2,calca,sexo='h',chapeu=None,barba=None,idad
         b.junta(loft([anel(-.88,.06,.065),anel(-.72,.075,.08),anel(-.52,.085,.085)],sub=1),pele);b.junta(toro((0,-.54,0),.09,.028,12,5),roupa2)
         b.junta(elips((0,-.96,.01),(.075,.1,.075),8,6,1),pele);b.junta(elips((-s*.05,-.93,.07),(.03,.055,.03),6,4),pele)
     h=pe('cabeca')
-    h.junta(loft([anel(-.08,.11,.11),anel(.12,.105,.1,.01)],sub=1),pele)
-    def r(y,rx,rz,z): return anel(y,rx,rz,z,n=18)
-    h.junta(loft([r(.04,.09,.08,.15),r(.1,.21,.2,.08),r(.2,.31,.31,.04),r(.34,.37,.37,0),r(.5,.38,.38,-.01),r(.66,.32,.33,-.03),r(.76,.18,.19,-.03),r(.8,.05,.05,-.03)],sub=1),
-        lambda v:0xe89a82 if min((v-Vector((q*.21,.27,.31))).length for q in(-1,1))<.08 else pele)
-    h.junta(tubo([(0,.4,.36),(0,.33,.4),(0,.29,.425),(0,.27,.39)],[.022,.035,.055,.025],8,1,1),pele)
-    for s in(-1,1):
-        x=s*.14
-        if idade>1: h.junta(tubo([(x-.055,.415,.345),(x,.44,.368),(x+.055,.415,.34)],[.008,.014,.008],5),0x3b2112)
-        else:
-            h.junta(elips((x,.405,.335),(.07,.078,.04),10,7),0xfdfbf5);h.junta(elips((x,.4,.368),(.04,.052,.014),8,6),0x3a2a1c);h.junta(elips((x+.012,.42,.383),(.013,.015,.006),6,4),0xffffff)
-        h.junta(tubo([(x-s*.075,.505,.352),(x,.535,.372),(x+s*.085,.505,.33)],[.012,.022,.008],5),cabelo)
-        h.junta(elips((s*.37,.36,-.01),(.045,.09,.065),8,6),pele)
-    h.junta(tubo([(-.08,.21,.345),(0,.175,.368),(.08,.21,.345)],[.008,.017,.008],6),0x9c4a3c)
-    h.junta(loft([anel(.34,.385,.26,-.16,n=16),anel(.52,.41,.34,-.09,n=16),anel(.68,.355,.34,-.06,n=16),anel(.8,.22,.23,-.04,n=16),anel(.86,.05,.05,-.04,n=16)],sub=1),cabelo)
+    rosto_real(h,pele,0x4a3020,cabelo,idade>1,sexo=='m')
+    inicio=len(h.V)
+    INTEIRO[0]=True
+    h.junta(loft([anel(.34,.385,.26,-.16,n=16),anel(.52,.41,.34,-.09,n=16),anel(.7,.39,.39,-.05,n=16),anel(.825,.25,.27,-.035,n=16),anel(.885,.07,.07,-.03,n=16)],sub=1),cabelo)
+    INTEIRO[0]=False
     for i in range(6):
         x=-.25+i*.1;h.junta(tubo([(x*.6,.8,.08),(x,.72,.3),(x*1.15,.6+.03*abs(i-2.5),.345)],[.075,.055,.005],6,.5,1),cabelo)
     if sexo=='m':
@@ -45,8 +36,11 @@ def pessoa(n,pele,cabelo,roupa,roupa2,calca,sexo='h',chapeu=None,barba=None,idad
         h.junta(loft([anel(.66,.68,.68,n=20,amp=.03,k=10),anel(.7,.4,.4,n=20),anel(.9,.33,.33,n=20),anel(.98,.18,.18,n=20)],sub=1),0xd9b65a);h.junta(toro((0,.75,0),.385,.04,20,5),0xa8432f)
     if chapeu=='gorro':
         h.junta(loft([anel(.64,.42,.42,-.02,n=18),anel(.82,.38,.38,-.05,n=18),anel(1.0,.23,.23,-.14,n=18),anel(1.1,.08,.08,-.24,n=18)],sub=1),0xe9dfc6);h.junta(toro((0,.66,-.02),.41,.05,20,6),0xbfae8c)
-    offs={n+'corpo':[(0,0,0)],n+'pernaE':[(-.2,1.1,0)],n+'pernaD':[(.2,1.1,0)],n+'bracoE':[(-.52,1.99,0)],n+'bracoD':[(.52,1.99,0)]}
-    oclusao({k:OUT[k] for k in offs},offs,.3,.5,12);oclusao({'c':OUT[n+'cabeca']},{},.2,.35,12)
+    estica(h,1.07,1.0,.36,.36,desde=inicio)
+    estica(OUT[n+'corpo'],1.02,.92,1.1,1.44)
+    for l in 'ED': estica(OUT[n+'perna'+l],1.3,.9);estica(OUT[n+'braco'+l],1.15,.86)
+    offs={n+'corpo':[(0,0,0)],n+'pernaE':[(-.18,1.44,0)],n+'pernaD':[(.18,1.44,0)],n+'bracoE':[(-.48,2.35,0)],n+'bracoD':[(.48,2.35,0)]}
+    oclusao({k:OUT[k] for k in offs},offs,.3,.5,12);oclusao({'c':OUT[n+'cabeca']},{},.12,.22,12,grao=0)
 P1=0xf2c29b;P2=0xc98d66;P3=0x8d5a3c
 pessoa('nilda',P2,0x2b1a12,0x2f7a6a,0xe6b04a,0x40333c,'m',avental=0xf0e2c4)
 pessoa('bento',P1,0xd8d4cc,0x8a6a4a,0x5a3a27,0x3f4658,'h','gorro',0xe4e0d8,avental=0xe9dfc6)

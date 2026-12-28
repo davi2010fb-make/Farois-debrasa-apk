@@ -12,26 +12,26 @@ add(k,ball(w),foot,0,-len/2,w*.55,1.12,.8,1.65);add(k,ball(w*.55),foot,w*.6,-len
 function peca(par,d,esc=4096){const bin=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
 const p=new Int16Array(bin(d[0])),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Float32Array.from(p,v=>v/esc),3));
 g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bin(d[1])),3,true));g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin(d[2])),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(bin(d[3])),1));marcar(g,{ouro:[0xe6b04a]});
-const m=new T.Mesh(g,materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0c0806},{recorta:false}));m.castShadow=true;m.userData.fica=1;par.add(m);return m}
+const m=new T.Mesh(g,materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0c0806},{recorta:false,liso:true}));m.castShadow=true;m.userData.fica=1;par.add(m);return m}
 function membro(par,x,y,len,alto,baixo){const g=new T.Group();g.position.set(x,y,0);par.add(g);peca(g,alto);const k=new T.Group();k.position.set(0,-len/2,0);g.add(k);peca(k,baixo);g.userData.knee=k;return g}
 const P=new T.Group();S.add(P);
 const GOLD=0xe8b04a,LEATHER=0x5a3b28;
-const legs=[[-.25,'E'],[.25,'D']].map(([x,l])=>membro(P,x,1.15,1.05,HEROI['coxa'+l],HEROI['canela'+l])),arms=[[-.56,'E'],[.56,'D']].map(([x,l])=>membro(P,x,2.02,.95,HEROI['braco'+l],HEROI['ante'+l]));
+const legs=[[-.22,'E'],[.22,'D']].map(([x,l])=>membro(P,x,1.58,1.43,HEROI['coxa'+l],HEROI['canela'+l])),arms=[[-.5,'E'],[.5,'D']].map(([x,l])=>membro(P,x,2.48,1.14,HEROI['braco'+l],HEROI['ante'+l]));
 peca(P,HEROI.tronco);
-const head=new T.Group();head.position.set(0,2.35,0);P.add(head);head.scale.setScalar(1.28);peca(head,HEROI.cabeca);
+const head=new T.Group();head.position.set(0,2.83,0);P.add(head);head.scale.setScalar(.82);peca(head,HEROI.cabeca);
 const olhos=new T.Group();olhos.position.y=.48;head.add(olhos);peca(olhos,HEROI.palpebra);olhos.visible=false;
-const lamp=new T.Group();lamp.position.set(-.5,1.34,.22);P.add(lamp);add(lamp,cyl(.012,.012,.2,6),LEATHER,0,-.1,0);add(lamp,new T.ConeGeometry(.13,.1,6),0x3a3440,0,-.22,0);
+const lamp=new T.Group();lamp.position.set(-.45,1.77,.2);P.add(lamp);add(lamp,cyl(.012,.012,.2,6),LEATHER,0,-.1,0);add(lamp,new T.ConeGeometry(.13,.1,6),0x3a3440,0,-.22,0);
 add(lamp,ball(.085),0xffc35a,0,-.34,0,1,1.2,1).material.emissive.set(0xbb6600);for(let i=0;i<4;i++)add(lamp,box(.018,.22,.018),0x3a3440,Math.cos(i*1.57)*.1,-.34,Math.sin(i*1.57)*.1);add(lamp,cyl(.11,.09,.05,6),0x3a3440,0,-.47,0);
-const tails=[];let link=P;for(let i=0;i<5;i++){const g=new T.Group();g.position.set(i?0:.22,i?-.19:2.22,i?0:-.42);link.add(g);peca(g,HEROI.cachecol).scale.set(1.1-i*.13,1,1);tails.push(g);link=g}
-const cape=new T.Group();cape.position.set(0,2.14,-.33);P.add(cape);peca(cape,HEROI.capa);
-const staff=new T.Group();staff.position.set(.82,1.3,.3);P.add(staff);add(staff,lathe([[0,-1],[.05,-.98],[.06,0],[.075,.2],[.06,.5],[.065,1.2],[.1,1.5],[0,1.52]]),LEATHER,0,0,0);for(const h of[-.95,-.1,.02,.14,1.35])add(staff,ring(.075,.025),GOLD,0,h,0).rotation.x=1.57;
+const tails=[];let link=P;for(let i=0;i<5;i++){const g=new T.Group();g.position.set(i?0:.2,i?-.19:2.68,i?0:-.38);link.add(g);peca(g,HEROI.cachecol).scale.set(1.1-i*.13,1,1);tails.push(g);link=g}
+const cape=new T.Group();cape.position.set(0,2.6,-.3);P.add(cape);peca(cape,HEROI.capa);
+const staff=new T.Group();staff.position.set(.74,1.7,.3);P.add(staff);add(staff,lathe([[0,-1],[.05,-.98],[.06,0],[.075,.2],[.06,.5],[.065,1.2],[.1,1.5],[0,1.52]]),LEATHER,0,0,0);for(const h of[-.95,-.1,.02,.14,1.35])add(staff,ring(.075,.025),GOLD,0,h,0).rotation.x=1.57;
 add(staff,ring(.3,.045),GOLD,0,1.78,0);for(const x of[-.2,.2])add(staff,capsule(.02,.08,.3),GOLD,x,1.62,0).rotation.z=x*2.6;
 const gem=add(staff,ball(.19,6),0xffb347,0,1.78,0,.85,1.35,.85);gem.material.emissive.set(0xcc5500);
-const wing=new T.Group();wing.position.set(0,2.6,-.6);wing.visible=false;P.add(wing);for(const d of[-1,1]){for(let i=0;i<9;i++){const q=add(wing,ball(.45),i%2?0xffe2b0:0xf4c678,d*(.5+i*.34),.3+i*.06,-.1-i*.045,.42,.05,1.6-i*.11);q.rotation.z=d*.18;q.rotation.y=d*i*.07}add(wing,capsule(.07,.04,2.9),LEATHER,d*.2,.34,.3).rotation.z=d*1.74}
+const wing=new T.Group();wing.position.set(0,3.05,-.55);wing.visible=false;P.add(wing);for(const d of[-1,1]){for(let i=0;i<9;i++){const q=add(wing,ball(.45),i%2?0xffe2b0:0xf4c678,d*(.5+i*.34),.3+i*.06,-.1-i*.045,.42,.05,1.6-i*.11);q.rotation.z=d*.18;q.rotation.y=d*i*.07}add(wing,capsule(.07,.04,2.9),LEATHER,d*.2,.34,.3).rotation.z=d*1.74}
 ink=false;const rig=new T.Group();for(const c of (P.children||[]).slice())rig.add(c);P.add(rig);
 function gait(l,ph,S,duty,lift,hipH,L,w,lean){let z,y=0;ph%=1;if(ph<duty)z=S*(.5-ph/duty);else{const u=(ph-duty)/(1-duty);z=S*(smooth(u)-.5);y=.28*Math.sin(u*Math.PI)}
 z*=w;const dy=Math.max(.2,hipH-y*w-lift),a=Math.acos(Math.min(.999,Math.hypot(z,dy)/(2*L)));l.rotation.x=-(Math.atan2(z,dy)+a)-lean;l.userData.knee.rotation.x=2*a}
 const TIPOS={sentinela:{hp:3,v:4,dano:10,escala:1,brasas:2},corredora:{hp:2,v:6.5,dano:6,escala:.7,brasas:3},bruta:{hp:7,v:2.8,dano:22,escala:1.5,brasas:8}};
 const SKILLS={vida:{nome:'Vida',max:5,custo:8},folego:{nome:'Fôlego',max:5,custo:6},forca:{nome:'Força',max:3,custo:15}};
 let upg={},em=0,combo=0,lastHit=-9,slam=false,airborne=false,slow=0;const lv=k=>upg[k]||0,maxHp=()=>100+lv('vida')*20,maxSt=()=>100+lv('folego')*20;
-arms[1].userData.knee.add(staff);staff.position.set(.04,-.47,.12);
+arms[1].userData.knee.add(staff);staff.position.set(.035,-.56,.11);

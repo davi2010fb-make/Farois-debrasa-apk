@@ -5,6 +5,7 @@ from mathutils.bvhtree import BVHTree
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def rgb(h): return ((h>>16&255)/255,(h>>8&255)/255,(h&255)/255)
+INTEIRO=[False]  # peças do rosto não são simplificadas
 def malha(verts,faces,sub=0,solid=0):
     me=bpy.data.meshes.new('m');me.from_pydata([tuple(v) for v in verts],[],faces);me.update()
     ob=bpy.data.objects.new('o',me);bpy.context.collection.objects.link(ob)
@@ -12,7 +13,7 @@ def malha(verts,faces,sub=0,solid=0):
         m=ob.modifiers.new('s','SOLIDIFY');m.thickness=solid;m.offset=0
     if sub:
         m=ob.modifiers.new('d','SUBSURF');m.levels=sub
-    if len(faces)*(4**sub)>110:
+    if len(faces)*(4**sub)>110 and not INTEIRO[0]:
         m=ob.modifiers.new('r','DECIMATE');m.ratio=.5
     dg=bpy.context.evaluated_depsgraph_get();ev=ob.evaluated_get(dg);r=ev.to_mesh()
     r.calc_loop_triangles()
@@ -68,7 +69,7 @@ def normais(P):
         a,b,c=(P.V[i] for i in f);q=(b-a).cross(c-a)
         for i in f: N[i]+=q
     return [n.normalized() for n in N]
-def oclusao(partes,offs,raio=.35,forca=.55,amostras=28):
+def oclusao(partes,offs,raio=.35,forca=.55,amostras=28,grao=.07):
     """escurece os cantos: lança raios contra o personagem inteiro na pose de repouso"""
     V=[];F=[]
     for k,P in partes.items():
@@ -88,7 +89,7 @@ def oclusao(partes,offs,raio=.35,forca=.55,amostras=28):
                 tot+=w;h=bvh.ray_cast(p,d,raio)
                 if h[0] is not None: hit+=w*(1-h[3]/raio*.5)
             a=1-forca*(hit/tot if tot else 0)
-            g=1+noise.noise(v*23)*.07   # leve variação de tecido e couro
+            g=1+noise.noise(v*23)*grao   # leve variação de tecido e couro
             P.C[i]=tuple(min(1,c*a*g) for c in P.C[i])
 def exporta(partes,nome,arq,esc=4096):
     out={};tot=0
@@ -140,3 +141,41 @@ def telha(P,p0,u,v,larg,alt,nx,ny,cores,seed=0):
             o=lambda s,t,h: Vector(p0)+u*s+v*t+n*h
             VV=[o(a,y0+.1*th,e),o(m,y0,e*1.15),o(b,y0+.1*th,e),o(a,y1,.02),o(b,y1,.02),o(a,y0+.1*th,0),o(m,y0,0),o(b,y0+.1*th,0)]
             P.junta((VV,[(0,1,3),(1,4,3),(1,2,4),(5,6,0),(6,1,0),(6,7,1),(7,2,1)]),R.choice(cores))
+# --- rosto com proporções humanas (olhos pequenos, maçãs, nariz com dorso, lábios, queixo) ---
+def escurece(c,k): return (int((c>>16&255)*k)<<16)|(int((c>>8&255)*k)<<8)|int((c&255)*k)
+def rosto_real(h,pele,iris,sob,fechados=False,mulher=False):
+    INTEIRO[0]=True
+    h.junta(loft([anel(-.1,.125,.125,-.01,n=16),anel(.03,.115,.12,0,n=16),anel(.14,.12,.12,.02,n=16)],sub=1),escurece(pele,.93))
+    A=[(.0,.07,.06,.21),(.035,.14,.13,.17),(.1,.215,.23,.1),(.2,.285,.31,.045),(.31,.33,.35,.01),(.42,.335,.36,-.005),(.53,.345,.372,-.015),(.65,.34,.375,-.025),(.75,.28,.31,-.03),(.82,.17,.19,-.03),(.855,.05,.05,-.03)]
+    def tom(v):
+        d=min((v-Vector((q*.12,.425,.35))).length for q in(-1,1))
+        if d<.085: return escurece(pele,.9)
+        if not mulher and v.y<.2 and v.z>.12: return escurece(pele,.95)
+        m=min((v-Vector((q*.2,.29,.3))).length for q in(-1,1))
+        if m<.1: return (pele&0xff0000)|(int((pele>>8&255)*.9)<<8)|int((pele&255)*.9)
+        return pele
+    h.junta(loft([anel(y,rx,rz,z,n=30) for y,rx,rz,z in A],sub=1),tom)
+    # nariz: dorso, ponta e asas
+    h.junta(tubo([(0,.47,.335),(0,.39,.366),(0,.31,.398),(0,.285,.392)],[.018,.022,.028,.02],10,.9,1),pele)
+    for s in(-1,1): h.junta(elips((s*.03,.284,.372),(.024,.019,.024),8,6),escurece(pele,.95))
+    for s in(-1,1):
+        x=s*.122
+        if fechados: h.junta(tubo([(x-.05,.425,.352),(x,.432,.37),(x+.05,.425,.35)],[.005,.009,.004],6),0x3b2112)
+        else:
+            h.junta(elips((x,.423,.338),(.05,.027,.028),12,8),0xece7df)
+            h.junta(elips((x-s*.004,.423,.3645),(.023,.024,.006),12,8),iris)
+            h.junta(elips((x-s*.004,.423,.3705),(.011,.012,.003),8,6),0x0b0f14)
+            h.junta(elips((x+.008,.431,.3735),(.005,.005,.002),6,4),0xffffff)
+            h.junta(tubo([(x-s*.053,.425,.352),(x-s*.018,.449,.37),(x+s*.022,.449,.37),(x+s*.056,.427,.348)],[.005,.011,.011,.004],7,.8,1),escurece(pele,.82))
+            h.junta(tubo([(x-s*.053,.425,.352),(x,.452,.373),(x+s*.056,.427,.35)],[.002,.004,.002],6),0x2a1a10)
+            h.junta(tubo([(x-s*.048,.408,.354),(x,.394,.367),(x+s*.048,.41,.352)],[.004,.008,.003],6),escurece(pele,.9))
+        h.junta(tubo([(x-s*.066,.478,.362),(x+s*.005,.498,.375),(x+s*.082,.478,.334)],[.008,.012 if mulher else .016,.004],7,.6,1),sob)
+        # orelhas
+        h.junta(elips((s*.34,.36,-.02),(.038,.095,.058),10,8),pele);h.junta(elips((s*.368,.355,-.008),(.012,.055,.032),8,6),escurece(pele,.82))
+    lab=0xb4584c if mulher else escurece((pele&0xff0000)|0x6050|((pele&255)//3),.96)
+    h.junta(tubo([(-.078,.19,.338),(-.028,.205,.372),(0,.199,.374),(.028,.205,.372),(.078,.19,.338)],[.003,.011,.009,.011,.003],7,.7,1),escurece(lab,.86))
+    h.junta(tubo([(-.066,.184,.343),(0,.165,.37),(.066,.184,.343)],[.004,.015,.004],7,.7,1),lab)
+    INTEIRO[0]=False
+def estica(P,sy=1,sxz=1,y0=0,y1=0,desde=0):
+    for i in range(desde,len(P.V)):
+        v=P.V[i];P.V[i]=Vector((v.x*sxz,y1+(v.y-y0)*sy,v.z*sxz))

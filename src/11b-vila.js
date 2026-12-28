@@ -1,5 +1,6 @@
 // Campos: vila, moinho, pomar e mirante (modelos do Blender em 04c e 04d)
 const vilaMat=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0a0705});
+const genteMat=materialPBR({vertexColors:true,side:T.DoubleSide,emissive:0x0c0806},{liso:true,recorta:false});
 // o que acende e o que é metal em cada conjunto de modelos
 const JANELA=[0xffd98a,.75],LAMPIAO=[0xffc861,1.1],POSTE=[0xffd070,1.1],RUNA=[0x8fd8ff,.9];
 const LUZES={casaA:{luz:[JANELA,LAMPIAO]},casaB:{luz:[JANELA,LAMPIAO]},moinho:{luz:[JANELA]},poste:{luz:[POSTE]},torre:{},poco:{},barraca:{},pas:{ouro:[0xe6b04a]},
@@ -40,9 +41,9 @@ pos.filter((_,i)=>i%2===0).slice(0,8).forEach(([x,z])=>{const m=new T.Mesh(new T
 // ---------- moradores ----------
 let quest=0,perto_=null,conversa=null;
 function morador(id,nome,x,z,falas,esc=1){const g=new T.Group();vilaL.g.add(g);g.position.set(x,0,z);g.scale.setScalar(esc);
-const peca_=(par,p,px,py)=>{const h=new T.Group();h.position.set(px,py,0);par.add(h);const m=new T.Mesh(geo(MORADORES,id+p,4096),vilaMat);m.castShadow=true;m.userData.fica=1;h.add(m);return h};
-const corpo=new T.Group();g.add(corpo);peca_(corpo,'corpo',0,0);const cab=peca_(corpo,'cabeca',0,2.25);cab.scale.setScalar(1.22);
-return{nome,g,corpo,cab,pernas:[peca_(g,'pernaE',-.2,1.1),peca_(g,'pernaD',.2,1.1)],bracos:[peca_(corpo,'bracoE',-.52,1.99),peca_(corpo,'bracoD',.52,1.99)],falas,casa:[x,z],f:x}}
+const peca_=(par,p,px,py)=>{const h=new T.Group();h.position.set(px,py,0);par.add(h);const m=new T.Mesh(geo(MORADORES,id+p,4096),genteMat);m.castShadow=true;m.userData.fica=1;h.add(m);return h};
+const corpo=new T.Group();g.add(corpo);peca_(corpo,'corpo',0,0);const cab=peca_(corpo,'cabeca',0,2.61);cab.scale.setScalar(.86);
+return{nome,g,corpo,cab,pernas:[peca_(g,'pernaE',-.18,1.44),peca_(g,'pernaD',.18,1.44)],bracos:[peca_(corpo,'bracoE',-.48,2.35),peca_(corpo,'bracoD',.48,2.35)],falas,casa:[x,z],f:x}}
 const MORA=[
 morador('nilda','Dona Nilda',11,-5,()=>quest===0?['Você deve ser o guardião! Minhas maçãs ficaram todas no Pomar Velho.','Traga 5 maçãs para mim e eu separo um elixir e umas brasas para você.']:quest===1?inv.maca>=5?(inv.maca-=5,inv.elixir+=1,em+=25,quest=2,save(),['Maçãs fresquinhas! Aqui está o combinado: um elixir e 25 brasas.']):['Faltam maçãs: preciso de 5 e você tem '+inv.maca+'. Elas caem das árvores no Pomar Velho.']:['A feira voltou a ter cheiro de torta. Obrigada, guardião.']),
 morador('bento','Seu Bento, o moleiro',-4,-23,()=>beacons.some(b=>b.lit)?['Vi a luz daqui de cima! As pás até giram mais leves.','Ainda faltam '+beacons.filter(b=>!b.lit).length+' faróis. Do alto de um farol aceso o vento leva você longe.']:['Meu moinho mói no escuro desde que os faróis apagaram.','Antes de subir num farol, vença as sentinelas em volta dele. Golpeie três vezes seguidas: o último bate mais forte.']),
