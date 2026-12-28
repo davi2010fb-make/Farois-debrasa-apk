@@ -69,7 +69,7 @@ inicio=len(h.V)
 # cabelo: calota e mechas pontudas
 h.junta(loft([anel(.5,.425,.33,-.14,n=18),anel(.66,.39,.37,-.085,n=18),anel(.79,.27,.3,-.06,n=18),anel(.875,.08,.1,-.05,n=18)],sub=1),CAB)
 h.junta(loft([anel(.16,.27,.19,-.2,n=18),anel(.3,.405,.29,-.165,n=18),anel(.46,.43,.32,-.145,n=18),anel(.6,.405,.34,-.11,n=18),anel(.72,.33,.31,-.075,n=18)],sub=1),CAB)
-def mecha(raiz,meio,ponta,r,c): h.junta(tubo([raiz,meio,ponta],[r,r*.72,.004],7,.5,1),c)
+def mecha(raiz,meio,ponta,r,c): h.junta(tubo([raiz,meio,ponta],[r*1.35,r*1.05,.012],9,.55,1),c)
 for i,(x0,x1,y1) in enumerate([(-.02,-.18,.63),(.04,-.07,.59),(.1,.06,.625),(.14,.19,.58),(.17,.31,.60),(-.06,-.3,.55),(.19,.385,.49),(-.1,-.39,.47)]):
     mecha((x0,.83,.1),((x0+x1)/2,.75,.41),(x1,y1,.405 if abs(x1)<.25 else .33),.085,CAB2 if i%3==0 else CAB)
 for s in(-1,1):
@@ -90,7 +90,7 @@ for i in range(8):
 estica(h,sxz=.89,desde=inicio)
 # pálpebras (piscar)
 pl=H['palpebra']=Parte()
-for s in(-1,1): pl.junta(elips((s*.122,-.057,.362),(.054,.031,.018),12,8),escurece(PELE,.9));pl.junta(tubo([(s*.07,-.068,.368),(s*.122,-.072,.384),(s*.175,-.066,.364)],[.003,.005,.003],6),0x3b2112)
+for s in(-1,1): pl.junta(elips((s*.125,-.06,.367),(.071,.047,.02),12,8),escurece(PELE,.93));pl.junta(tubo([(s*.06,-.07,.378),(s*.125,-.078,.396),(s*.192,-.066,.368)],[.003,.005,.003],6),0x3b2112)
 # capa (origem no ombro) e ponta do cachecol
 c=H['capa']=Parte()
 def meia(y,r,z,amp):
