@@ -1,13 +1,13 @@
 // texturas PBR: geradas aqui, projetadas em três eixos (os modelos não têm UV)
 const FX=(()=>{try{const o=JSON.parse(localStorage.getItem('fb-opt'))||{};return{detalhe:o.detail??1,ligado:o.fx!==0}}catch(e){return{detalhe:1,ligado:true}}})();
-const texDetalhe=(()=>{const N=128,d=new Uint8Array(N*N*4);
+const texDetalhe=(()=>{const N=256,d=new Uint8Array(N*N*4);
 const val=(x,y,p)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);const h=(a,b)=>hash((a%p+p)%p+p*7,(b%p+p)%p);return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
 const fbm=(x,y,p)=>val(x*p,y*p,p)*.55+val(x*p*2,y*p*2,p*2)*.3+val(x*p*4,y*p*4,p*4)*.15;
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/N,v=y/N,k=(y*N+x)*4;
 let d1=9,d2=9;const cx=u*5,cy=v*5;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const i=Math.floor(cx)+a,j=Math.floor(cy)+b,ii=(i+5)%5,jj=(j+5)%5,e=Math.hypot(cx-i-hash(ii,jj),cy-j-hash(jj+9,ii));if(e<d1){d2=d1;d1=e}else if(e<d2)d2=e}
 const pedra=Math.min(1,(d2-d1)*3)*.6+fbm(u,v,8)*.4,veio=.5+.5*Math.sin((u*14+fbm(u,v,4)*3.5)*6.2832),madeira=veio*.55+fbm(u*3%1,v,8)*.45;
 d[k]=pedra*255;d[k+1]=madeira*255;d[k+2]=fbm(u,v,16)*255;d[k+3]=255}
-const t=new T.DataTexture(d,N,N,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t})();
+const t=new T.DataTexture(d,N,N,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t})();
 // céu usado como ambiente dos materiais (reflexo suave nos metais e nas sombras)
 const ambiente=(()=>{if(FX.detalhe===0)return null;const c=new T.Scene();c.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
 fragmentShader:'varying vec3 d;void main(){vec3 c=d.y>0.?mix(vec3(.95,.78,.62),vec3(.28,.52,.85),pow(d.y,.55)):mix(vec3(.55,.48,.36),vec3(.2,.2,.14),-d.y);c+=vec3(3.,2.2,1.3)*pow(max(dot(d,normalize(vec3(-1.,.45,.4))),0.),90.);gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'})));

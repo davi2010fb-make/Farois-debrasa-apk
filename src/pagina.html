@@ -118,6 +118,8 @@ body.cena #cap{z-index:7;background:linear-gradient(#0000,#000d);bottom:0;font-s
 @media(orientation:portrait){#toast{padding:0 16px;top:16%}}
 #acao{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom,0px));margin:0;padding:8px 16px;font-size:14px;border-radius:24px;border:2px solid #ffd98a;background:#101a33e6;color:#fff4dc;z-index:5;white-space:nowrap}
 body:not(.jogando) #acao{display:none!important}#arco,#bombaB{display:none}@media(pointer:coarse){body.jogando #arco,body.jogando #bombaB{display:block}}
+#msg,#pz{animation:entra .18s ease-out}@keyframes entra{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+#btns button{transition:transform .1s,background .15s}#btns button:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){#msg,#pz{animation:none}}
 </style>
 </head>
 <body>
