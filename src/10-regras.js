@@ -22,7 +22,7 @@ if(atkT||keys[tec('golpe')])charge+=dt;else{if(charge>.6&&!tired&&spin<=0){spin=
 if(lock){const q=lock.m.position,a=Math.atan2(q.x-p.x,q.z-p.z);if(lock.hp<=0||Math.hypot(q.x-p.x,q.z-p.z)>35)lock=null;else{P.rotation.y=a;const e_=a+Math.PI-yaw;yaw+=Math.atan2(Math.sin(e_),Math.cos(e_))*Math.min(1,dt*4)}}
 mark.visible=!!lock;if(lock){mark.position.copy(lock.m.position);mark.position.y+=6*lock.tipo.escala;mark.rotation.y+=dt*4}
 world(p,dt);
-for(const f of foes){if(f.hp<=0)continue;f.m.visible=Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<120;if(!f.m.visible)continue;const q=f.m.position,d=Math.hypot(p.x-q.x,p.z-q.z);
+for(const f of foes){if(f.hp<=0)continue;f.m.visible=Math.hypot(p.x-f.m.position.x,p.z-f.m.position.z)<170;if(!f.m.visible)continue;const q=f.m.position,d=Math.hypot(p.x-q.x,p.z-q.z);
 f.stun-=fdt;if(f.ia){f.t+=fdt;f.cool-=fdt;f.body.scale.lerp(V(1,1,1),.15);f.ia(f,fdt,d,p);const dy=Math.abs(p.y+1.4-q.y-(f.nome==='vespa'?0:1.6));if(d<3.4+(f.nome==='ancia'?2:f.tipo.escala)&&dy<(f.nome==='ancia'?5:3)&&striking&&f.last!==swingId()){f.last=swingId();hurt(f,(combo===2?2:1)+lv('forca'),combo===2?4:1.5)}continue}const tgt=f.stun>0?q:d<(f.alerta>0?70:35)?p:f.home,tx=tgt.x-q.x,tz=tgt.z-q.z,td=Math.hypot(tx,tz);
 if(td>.3){const r_=Math.atan2(tx,tz)-f.m.rotation.y;f.m.rotation.y+=Math.atan2(Math.sin(r_),Math.cos(r_))*Math.min(1,dt*7)}if(td>2.4&&!(f.wind>0)){q.x+=tx/td*f.tipo.v*fdt;q.z+=tz/td*f.tipo.v*fdt}
 if(d<5&&f.cool>.1&&!(f.stun>0)&&!(f.wind>0)){const l=Math.sin(f.home.x+time*.6)>0?1:-1;q.x+=-(p.z-q.z)/(d||1)*l*f.tipo.v*.6*fdt;q.z+=(p.x-q.x)/(d||1)*l*f.tipo.v*.6*fdt}q.y=H(q.x,q.z);f.cool-=fdt;f.body.scale.lerp(V(1,1,1),.15);

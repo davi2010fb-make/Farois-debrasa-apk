@@ -48,13 +48,14 @@ fragmentShader:`uniform sampler2D tRefl,tDet;uniform float tempo,temRefl,perto,l
 void main(){vec2 p=vW.xz;float a=texture2D(tDet,p*.045+tempo*vec2(.018,.011)).b,b=texture2D(tDet,p*.11-tempo*vec2(.013,.024)).b,c=texture2D(tDet,p*.11+tempo*vec2(.031,-.009)).b,d=texture2D(tDet,p*.045-tempo*vec2(.012,-.016)).b;
 vec3 n=normalize(vec3((a-d)*.55+(b-.5)*.3,1.,(c-d)*.55+(a-.5)*.3));vec3 olho=cameraPosition-vW;float dist=length(olho);olho/=dist;
 float fr=.06+.94*pow(1.-max(dot(olho,n),0.),4.);
-vec3 refl=mix(horizonte,vec3(.3,.55,.85),.35);if(temRefl>.5)refl=texture2DProj(tRefl,vRef+vec4(n.x*vRef.w*.045,n.z*vRef.w*.045,0.,0.)).rgb;
+vec3 refl=mix(horizonte,vec3(.3,.55,.85),.35);if(temRefl>0.)refl=mix(refl,texture2DProj(tRefl,vRef+vec4(n.x*vRef.w*.045,n.z*vRef.w*.045,0.,0.)).rgb,temRefl);
 vec3 fundo=mix(vec3(.07,.26,.3),vec3(.16,.47,.5),a);vec3 cor=mix(fundo,refl,clamp(fr+.18,0.,.92));
 cor+=vec3(1.,.82,.55)*pow(max(dot(reflect(-olho,n),dirSol),0.),180.)*1.4;
 float f=smoothstep(perto,longe,dist);gl_FragColor=vec4(mix(cor,nevoa,f),mix(.86,1.,max(fr,f)));}`});
 sea.material=agua;
-let temAgua=false,vez=0;
-function procuraAgua(p){if(vez++%30)return;temAgua=H(p.x,p.z)<1;for(const d of[18,45,90,150])for(let k=0;k<8&&!temAgua;k++)temAgua=H(p.x+Math.cos(k*.785)*d,p.z+Math.sin(k*.785)*d)<0}
+let temAgua=false,vez=0,semAgua=0,forcaRefl=0;
+function procuraAgua(p){if(vez++%20)return;let ha=H(p.x,p.z)<1;for(const d of[18,40,70,110,170,240,330,430])for(let k=0;k<16&&!ha;k++)ha=H(p.x+Math.cos(k*.3927)*d,p.z+Math.sin(k*.3927)*d)<-.3;
+if(ha){temAgua=true;semAgua=0}else if(++semAgua>12)temAgua=false}
 function espelho(){const y=sea.position.y,s=PW();if(C.position.y<y+.3)return false;
 const w=Math.max(2,Math.round(s.x/(FX.detalhe===2?2:3))),h=Math.max(2,Math.round(s.y/(FX.detalhe===2?2:3)));if(rtEspelho.width!==w||rtEspelho.height!==h)rtEspelho.setSize(w,h);
 const d=V(0,0,-1).applyQuaternion(C.quaternion);camE.position.set(C.position.x,2*y-C.position.y,C.position.z);camE.up.set(0,1,0).applyQuaternion(C.quaternion);camE.up.y*=-1;
@@ -63,12 +64,13 @@ matTex.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(camE.projectionMatrix
 // corta tudo que está abaixo da água (plano oblíquo)
 const pl=new T.Plane(V(0,1,0),-y+.05).applyMatrix4(camE.matrixWorldInverse),cp=new T.Vector4(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant),pm=camE.projectionMatrix.elements,q=new T.Vector4((Math.sign(cp.x)+pm[8])/pm[0],(Math.sign(cp.y)+pm[9])/pm[5],-1,(1+pm[10])/pm[14]);
 cp.multiplyScalar(2/cp.dot(q));pm[2]=cp.x;pm[6]=cp.y;pm[10]=cp.z+1;pm[14]=cp.w;
-const esconde=[sea,grass,flowers,motes],antes=esconde.map(o=>o.visible),auto_=R.shadowMap.autoUpdate;esconde.forEach(o=>o.visible=false);R.shadowMap.autoUpdate=false;sky.position.copy(camE.position);
+const esconde=[sea,grass,longe,flowers,motes],antes=esconde.map(o=>o.visible),auto_=R.shadowMap.autoUpdate;esconde.forEach(o=>o.visible=false);R.shadowMap.autoUpdate=false;sky.position.copy(camE.position);
 R.setRenderTarget(rtEspelho);R.render(S,camE);R.setRenderTarget(null);esconde.forEach((o,i)=>o.visible=antes[i]);R.shadowMap.autoUpdate=auto_;sky.position.copy(C.position);return true}
 const TINTAS=[[1.03,1,.95],[.95,1.03,.99],[1.06,1,.9],[.95,.99,1.07],[.96,1.02,.93],[1.08,.95,.92]];
 let semEspelho=false;
 function desenhar(dt){const liga=opt.fx!==0,foco=shot?shot.p:P.position;agua.uniforms.tempo.value+=dt;agua.uniforms.longe.value=S.fog.far;agua.uniforms.perto.value=S.fog.near;
-procuraAgua(foco);agua.uniforms.temRefl.value=liga&&FX.detalhe>0&&!semEspelho&&temAgua&&espelho()?1:0;
+procuraAgua(foco);const quer=liga&&FX.detalhe>0&&!semEspelho&&temAgua;forcaRefl=Math.max(0,Math.min(1,forcaRefl+(quer?dt:-dt)*.8));
+agua.uniforms.temRefl.value=forcaRefl>0&&espelho()?forcaRefl:0;
 if(!liga||opt.detail===0){R.setRenderTarget(null);R.render(S,C);return}
 preparaAlvos();R.setRenderTarget(rtCena);R.render(S,C);
 C.updateMatrixWorld();const dirS=V(-1,.35,.4).normalize(),vista=dirS.clone().transformDirection(C.matrixWorldInverse),u=pFinal.uniforms;

@@ -13,11 +13,11 @@ for(let i=0;i<pos.count;i++){const a=i%w,b=Math.floor(i/w),u=Math.min(res,Math.m
 pos.setXYZ(i,x,skirt?y-8:y,z);const q=zone(x,z),k=(noise(x/9,z/9)-.5)*.12,bm=biome(x,z),hi=bm!==3&&y>60?0x8a7a70:0;const tr=trilha(x,z)||terra(x,z);for(let n=0;n<3;n++)col.push(tr&&y>.5?k+rgb(bm===3?0xb9c4d0:0xb08d5e)[n]:k+(y<1.5&&bm!==3?rgb(0xe8c88a)[n]:hi?rgb(hi)[n]:mix(q,j=>rgb(BIO[j][1])[n])))}
 g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeBoundingSphere();
 const mesh=new T.Mesh(g,ground);mesh.receiveShadow=true;const k={mesh,res,trees:null};
-if(res>=8){const mx=ox+SZ/2,mz=oz+SZ/2,base=FLORA[biome(mx,mz)][0],sp=base*[1.6,1.2,1][opt.detail],lod=res===48?(opt.detail>0?0:1):res===16?1:2,o=new T.Object3D(),lotes={};k.trunks=[];
-for(let j=Math.ceil(oz/sp);j*sp<oz+SZ;j++)for(let i=Math.ceil(ox/sp);i*sp<ox+SZ;i++){const x=(i+(j&1)*.5)*sp+(hash(i,j)-.5)*3,z=j*sp+(hash(j,i)-.5)*3,y=H(x,z),bm=biome(x,z),[,esc,alt,regra]=FLORA[bm];if(y<(bm===4?-1:2.5)||y>75||!regra(x,z)||trilha(x,z)||posto(x,z,6)||lugar(x,z,6)||beacons.some(q=>Math.hypot(x-q.x,z-q.z)<48)||Math.hypot(x-ARENA.x,z-ARENA.z)<36||(res===8&&(i+j&1)))continue;
+if(res>=8){const mx=ox+SZ/2,mz=oz+SZ/2,base=FLORA[biome(mx,mz)][0],sp=base*[1.6,1.2,1][opt.detail],lod=res===48?(opt.detail>0?0:1):res>=24?1:2,o=new T.Object3D(),lotes={};k.trunks=[];
+for(let j=Math.ceil(oz/sp);j*sp<oz+SZ;j++)for(let i=Math.ceil(ox/sp);i*sp<ox+SZ;i++){const x=(i+(j&1)*.5)*sp+(hash(i,j)-.5)*3,z=j*sp+(hash(j,i)-.5)*3,y=H(x,z),bm=biome(x,z),[,esc,alt,regra]=FLORA[bm];if(y<(bm===4?-1:2.5)||y>75||!regra(x,z)||trilha(x,z)||posto(x,z,6)||lugar(x,z,6)||beacons.some(q=>Math.hypot(x-q.x,z-q.z)<48)||Math.hypot(x-ARENA.x,z-ARENA.z)<36||(res===12&&(i+j&1)))continue;
 const e=esc*(.82+hash(i*3,j)*.4),nome=ESPECIES[bm][noise(x/55+3,z/55)>.62?1:0],l=lotes[nome]||(lotes[nome]=[]);if(l.length>=220)continue;o.position.set(x,y-.25,z);o.scale.set(e,e*alt,e);o.rotation.y=i*1.7+j*2.3;o.updateMatrix();l.push(o.matrix.clone());k.trunks.push([x,z,.45*e,y+TOPO[bm]*e*alt])}
 k.trees=Object.entries(lotes).map(([nome,l])=>{const t=floraCopia(nome+lod),m=new T.InstancedMesh(t,leaf,l.length);l.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=res===48&&opt.detail>0;m.receiveShadow=res===48;m.customDepthMaterial=floraSombra;t.boundingSphere=new T.Sphere(V(mx,H(mx,mz)+18,mz),175);S.add(m);return m})}
-if(res>=16&&opt.detail>0){const mx=ox+SZ/2,mz=oz+SZ/2,bm=biome(mx,mz),o=new T.Object3D(),l=[],poe_=(x,z,e,ry)=>{const y=H(x,z);if(y<1||y>68||posto(x,z,2)||lugar(x,z,2)||l.length>=60)return;o.position.set(x,y-.15*e,z);o.scale.set(e,e*(.8+hash(x|0,z|0)*.4),e);o.rotation.y=ry;o.updateMatrix();l.push(o.matrix.clone())};
+if(res>=24&&opt.detail>0){const mx=ox+SZ/2,mz=oz+SZ/2,bm=biome(mx,mz),o=new T.Object3D(),l=[],poe_=(x,z,e,ry)=>{const y=H(x,z);if(y<1||y>68||posto(x,z,2)||lugar(x,z,2)||l.length>=60)return;o.position.set(x,y-.15*e,z);o.scale.set(e,e*(.8+hash(x|0,z|0)*.4),e);o.rotation.y=ry;o.updateMatrix();l.push(o.matrix.clone())};
 // marcos ao longo das trilhas, alternando os lados
 TRILHAS.forEach(([c,n])=>{for(let t=20;t<1250;t+=22){const lado=(t/22&1)?1:-1,d=-Math.sin(t/60)*6+lado*6.6,x=c*t+n*d,z=n*t-c*d;if(x>=ox&&x<ox+SZ&&z>=oz&&z<oz+SZ){poe_(x,z,.75,t);poe_(x+c*1.3,z+n*1.3,.38,t*2)}}});
 // afloramentos onde o terreno é íngreme
@@ -28,7 +28,7 @@ function drop(k){if(k.rocks){S.remove(k.rocks);k.rocks.dispose&&k.rocks.dispose(
 let center='',queue=[];
 function stream(p,budget){const cx=Math.floor(p.x/SZ),cz=Math.floor(p.z/SZ),id=cx+','+cz;
 if(id!==center){center=id;queue=[];const keep=new Set();
-for(let i=-rad;i<=rad;i++)for(let j=-rad;j<=rad;j++){const d=Math.hypot(i,j);if(d>rad+.3)continue;const key=(cx+i)+','+(cz+j),res=d<1.5?48:d<3.5?16:8;keep.add(key);
+for(let i=-rad;i<=rad;i++)for(let j=-rad;j<=rad;j++){const d=Math.hypot(i,j);if(d>rad+.3)continue;const key=(cx+i)+','+(cz+j),res=d<1.5?48:d<4.3?24:12;keep.add(key);
 const old=chunks.get(key);if(!old||old.res!==res)queue.push({key,x:cx+i,z:cz+j,res,d})}
 for(const [key,k] of chunks)if(!keep.has(key)){drop(k);chunks.delete(key)}
 queue.sort((a,b)=>a.d-b.d)}

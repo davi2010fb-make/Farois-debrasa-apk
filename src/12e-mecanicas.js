@@ -124,7 +124,7 @@ if(s.t<=0||g.y<H(g.x,g.z))s.g.visible=false}
 for(const s of bombas){if(!s.g.visible)continue;const g=s.g.position;s.t-=dt;s.v.y-=22*dt;g.addScaledVector(s.v,dt);const chao_=Math.max(H(g.x,g.z),-.8)+.34;if(g.y<chao_){g.y=chao_;s.v.y=Math.abs(s.v.y)*.3;s.v.x*=.5;s.v.z*=.5}s.g.rotation.x+=dt*7;s.g.scale.setScalar(s.t<.5&&Math.sin(s.t*40)>0?1.3:1);if(s.t<=0){s.g.visible=false;explode(g.clone())}}
 for(const n of nos){const d=Math.hypot(p.x-n.x,p.z-n.z);if(n.volta>0){n.volta-=dt;n.m.visible=false;continue}n.m.visible=d<110;if(d<1.9&&Math.abs(p.y-n.y)<2.5){ganha(n.tipo,1);n.volta=150;n.m.visible=false;faisca(n.x,n.y+.6,n.z,8,0xffd98a);toast(`Colhido: ${COLETA[n.tipo][1]} (${inv[n.tipo]})`)}}
 for(const r of rochas)r.m.visible=!abertos.has(r.id);
-for(const g of grupos)g.g.visible=Math.hypot(p.x-g.p.x,p.z-g.p.z)<420;
+for(const g of grupos)g.g.visible=Math.hypot(p.x-g.p.x,p.z-g.p.z)<[330,480,640][opt.detail];
 for(const g of grupos)if(!abertos.has('p'+g.p.id)&&Math.hypot(p.x-g.p.x,p.z-g.p.z)<28){abertos.add('p'+g.p.id);cartaz(g.p.nome,g.p.k?'SANTUÁRIO DESCOBERTO':'ACAMPAMENTO DESCOBERTO')}
 for(const f of foes){f.alerta-=dt;if(f.hp>0){f.pago=false}else if(!f.pago&&f.die>0){f.pago=true;ganha('minerio',f.elite||f.nome==='colosso'?3:Math.random()<.5?1:0);ganha('flecha',f.elite||f.nome==='colosso'?6:2);if(f.elite||f.nome==='colosso')ganha('bomba',1)}}
 if(pesca){if(Math.hypot(p.x-pesca.de.x,p.z-pesca.de.z)>.8||!ato){pesca=null;boia.visible=false}else{if(pesca.fisga>0){pesca.fisga-=dt;boia.position.y=-1.1+Math.sin(time*30)*.1;if(pesca.fisga<=0){toast('O peixe escapou');pesca.t=2+Math.random()*3}}else{boia.position.y=-.75+Math.sin(time*3)*.06;if((pesca.t-=dt)<=0){pesca.fisga=1.1;sfx(700,.12,'sine')}}}}

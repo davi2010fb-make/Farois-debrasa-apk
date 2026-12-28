@@ -1,3 +1,6 @@
+// a sombra anda de texel em texel: sem isso as bordas "fervem" enquanto o jogador caminha
+const SOL_D=V(-100,45,40),SOL_X=V(0,1,0).cross(SOL_D).normalize(),SOL_Y=SOL_D.clone().normalize().cross(SOL_X),SOL_P=V(0,0,0);
+function prendeSol(p){const t=120/(sun.shadow.mapSize.x||1024);SOL_P.copy(p);for(const e of[SOL_X,SOL_Y]){const d=SOL_P.dot(e);SOL_P.addScaledVector(e,Math.round(d/t)*t-d)}sun.position.copy(SOL_P).add(SOL_D);sun.target.position.copy(SOL_P)}
 // junta as malhas de cada grupo (ou osso) que usam o mesmo tipo de material
 function assar(no){for(const c of no.children.slice())if(c.isGroup||c.isMesh&&c.children.length)assar(c);
 const lotes={};for(const m of no.children){if(!m.isMesh||m.isInstancedMesh||m.children.length||m.userData.fica||!m.material.isMeshLambertMaterial)continue;const q=m.material;(lotes[q.emissive.getHex()+'_'+q.side+'_'+q.flatShading]||=[]).push(m)}
@@ -25,7 +28,7 @@ if(!air_&&mv>.8&&(before<.5)!==(walk<.5)){if(r_>.5)puff(p,2);passoSom()}
 if(wasAir&&!air_){squash=.25;puff(p,6)}if(!wasAir&&air_)squash=-.18;wasAir=air_;squash*=Math.exp(-9*dt);
 P.scale.set(1+squash*.6,1-squash,1+squash*.6);hero.value.copy(p);
 for(const m of puffs){if(!m.visible)continue;const u=m.userData;u.t+=dt*2.2;m.scale.setScalar(.6+u.t*1.6);m.position.y+=dt;m.material.opacity=.7*(1-u.t);if(u.t>=1)m.visible=false}
-const bz=biome(p.x,p.z);flies.forEach((g,i)=>{g.visible=bz<2;const a=t_*.3+i*2.1,x=p.x+Math.sin(a)*(6+i),z=p.z+Math.cos(a*1.3)*(5+i);g.position.set(x,H(x,z)+1.5+Math.sin(t_*2+i)*.6,z);g.rotation.y=a;g.children&&g.children.forEach((w,j)=>w.rotation.y=Math.sin(t_*18+i)*(j?1:-1))});
+const bz=biome(p.x,p.z);flies.forEach((g,i)=>{g.visible=bz<2;const a=t_*.3+i*2.1,x=p.x+Math.sin(a)*(6+i),z=p.z+Math.cos(a*1.3)*(5+i);g.position.set(x,H(x,z)+1.5+Math.sin(t_*2+i)*.6,z);g.rotation.y=Math.atan2(Math.cos(a)*(6+i),-Math.sin(a*1.3)*1.3*(5+i));const bate=.25+Math.sin(t_*19+i)*.95;g.children[0].rotation.z=bate;g.children[1].rotation.z=-bate});
 ease(head,swing>0?.15:-rig.rotation.x*.7+Math.sin(t_*1.3)*.03,10);ease(head,-rig.rotation.y*.8+(mv<.1&&swing<=0?Math.sin(t_*.45)*Math.max(0,Math.sin(t_*.21))*.75:0),9,'y');
 olhos.visible=(t_%3.7)<.13||((t_+.3)%9.1)<.1;
 tails.forEach((g,i)=>ease(g,(i?.05:.25+mv*.6+r_*.7)+Math.sin(t_*8-i*.9)*(.05+mv*.16),13-i));
@@ -41,11 +44,11 @@ b.position.y=-.1+.05*Math.abs(Math.sin(u.ph*6.283))*w+Math.sin(t_*1.6+f.b)*.03*(
 u.legs.forEach((l,i)=>gait(l,u.ph+i*.5,.7,.55,0,.85+b.position.y,.425,w,b.rotation.x));
 u.arms.forEach((a,i)=>{const arm=f.wind>0?-2.6:f.cool>.6?-.5:Math.cos(u.ph*6.283+i*Math.PI)*.45*w;ease(a,arm,f.cool>.6?28:9);ease(a.userData.knee,f.wind>0?-.9:-.25,9)})}
 if(Math.hypot(p.x-aim.x,p.z-aim.z)>20)aim.copy(p);const ch=Math.min(1,dt*14);aim.x+=(p.x-aim.x)*ch;aim.z+=(p.z-aim.z)*ch;aim.y+=(p.y-aim.y)*Math.min(1,dt*8);
-const fx_=shot?shot.p:p;for(const l of MAPA)l.g.visible=Math.hypot(l.x-fx_.x,l.z-fx_.z)<330;for(const b of baus)b.g.visible=Math.hypot(b.x-fx_.x,b.z-fx_.z)<120;
+const fx_=shot?shot.p:p,ve=[330,480,640][opt.detail];for(const l of MAPA)l.g.visible=Math.hypot(l.x-fx_.x,l.z-fx_.z)<ve;for(const b of baus)b.g.visible=Math.hypot(b.x-fx_.x,b.z-fx_.z)<170;
 const cp=Math.cos(pitch),sx=Math.cos(yaw)*1.8,sz=-Math.sin(yaw)*1.8;
 C.position.set(aim.x+sx+Math.sin(yaw)*cp*dist,aim.y+3+Math.sin(pitch)*dist,aim.z+sz+Math.cos(yaw)*cp*dist);
 C.position.y=Math.max(C.position.y,H(C.position.x,C.position.z)+1.5,1);C.lookAt(aim.x+sx,aim.y+2.6,aim.z+sz);
-cam(dt);animaCombate(dt);animaMata(dt);animaBrejo(dt);ambient(shot?shot.p:p,dt);sea.position.set(p.x,Math.sin(clock.elapsedTime)*.12,p.z);
-sun.position.set(p.x-100,p.y+45,p.z+40);sun.target.position.copy(p);animaCinema(dt);gatilhos();
+cam(dt);animaCombate(dt);animaMata(dt);animaBrejo(dt);ambient(shot?shot.p:p,dt);sea.position.set(p.x,Math.sin(clock.elapsedTime*.8)*.035,p.z);
+prendeSol(p);animaCinema(dt);gatilhos();
 acc+=dt;if(++frames===90){const fps=frames/acc;if(fps<26)semEspelho=true;if(fps<40&&ratio>.7){ratio-=.2;R.setPixelRatio(ratio);size()}$('fps').textContent=Math.round(fps)+' fps';frames=acc=0}
 desenhar(dt)})();
