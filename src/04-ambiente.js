@@ -24,8 +24,9 @@ for(const[p,c]of[[[x+dz*w,0,z-dx*w],.62],[[x-dz*w,0,z+dx*w],.62],[[x+dx*.25,h,z+
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));return g})();
 const longe=new T.InstancedMesh(moita,gmLonge,11000);longe.frustumCulled=false;S.add(longe);
 let lx=1e9,lz=1e9;const celas2=new Map();
+const LIMPO=new Set(); // quadrados sem capim, para os itens aparecerem
 const COR_CAPIM=[0x9ccc55,0x4f8a3c,0xc9a050,0xdfe8ee,0x7a8a45,0x6a4a40];
-const temCapim=(x,z,y,bm,i,j)=>!(trilha(x,z)||posto(x,z,-10)||(lugar(x,z)&&(lugar(x,z).b>1||terra(x,z)))||y<1.5||y>60||((bm===2||bm===5)&&hash(i,j+7)<.93));
+const temCapim=(x,z,y,bm,i,j)=>!(LIMPO.has(Math.round(x/1.3)+','+Math.round(z/1.3))||trilha(x,z)||posto(x,z,-10)||(lugar(x,z)&&(lugar(x,z).b>1||terra(x,z)))||y<1.5||y>60||((bm===2||bm===5)&&hash(i,j+7)<.93));
 function semeiaLonge(p){const R1=[0,100,128][opt.detail];if(!R1){longe.count=0;return}if(Math.hypot(p.x-lx,p.z-lz)<5)return;lx=p.x;lz=p.z;let n=0;const step=2.3;if(celas2.size>50000)celas2.clear();
 for(let i=Math.floor((lx-R1)/step);i*step<lx+R1;i++)for(let j=Math.floor((lz-R1)/step);j*step<lz+R1&&n<11000;j++){const x=(i+hash(i,j))*step,z=(j+hash(j,i))*step,d=Math.hypot(x-lx,z-lz);if(d>R1||d<26)continue;const key=i*65536+j;let c=celas2.get(key);if(c===undefined){const bm=biome(x,z),y=H(x,z);celas2.set(key,c=temCapim(x,z,y,bm,i,j)?[bm,y]:null)}if(!c)continue;
 go.position.set(x,c[1]-.05,z);go.rotation.y=i+j*2;go.scale.setScalar(.8+noise(x/7,z/7)*.8);go.updateMatrix();longe.setMatrixAt(n,go.matrix);gc.setHex(COR_CAPIM[c[0]]);longe.setColorAt(n++,gc)}

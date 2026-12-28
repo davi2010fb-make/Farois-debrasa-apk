@@ -36,9 +36,18 @@ for(const r of rochas)if(!abertos.has(r.id)&&Math.hypot(q.x-r.x,q.z-r.z)<6.5){ab
 // ---------- coleta ----------
 const COLETA={flor:['colFlor','Flor de brasa'],cogumelo:['colCogumelo','Cogumelo'],minerio:['colMinerio','Minério azul']};
 const nos=[];
-function semeia(x,z,tipos,n,r,seed){for(let i=0;i<n;i++){const a=seed+i*2.4,q=r*(.75+hash(i,seed|0)*.35),px=x+Math.cos(a)*q,pz=z+Math.sin(a)*q,y=H(px,pz);if(y<.3)continue;const tipo=tipos[i%tipos.length],m=peca6(S,COLETA[tipo][0],px,y-.05,pz,a);m.scale.setScalar(1.25);nos.push({x:px,z:pz,y,tipo,m,volta:0})}}
+// brilho que flutua sobre o que dá para colher
+const brilho=cor=>{const s=new T.Sprite(new T.SpriteMaterial({map:bola,color:cor,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));s.scale.setScalar(1.1);S.add(s);return s};
+const limpa=(x,z)=>{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)LIMPO.add((Math.round(x/1.3)+a)+','+(Math.round(z/1.3)+b))};
+const BRILHO_DE={flor:0xff9a3a,cogumelo:0xff6a5a,minerio:0x5ac8ff};
+// o item colhido voa até o herói
+const voos=[...Array(5)].map(()=>{const s=brilho(0xffffff);s.visible=false;return{s,t:1,de:V(0,0,0)}});let vv=0;
+function voa(x,y,z,cor){const v=voos[vv++%5];v.de.set(x,y,z);v.t=0;v.s.material.color.setHex(cor);v.s.visible=true}
+function semeia(x,z,tipos,n,r,seed){for(let i=0;i<n;i++){const a=seed+i*2.4,q=r*(.75+hash(i,seed|0)*.35),px=x+Math.cos(a)*q,pz=z+Math.sin(a)*q,y=H(px,pz);if(y<.3)continue;const tipo=tipos[i%tipos.length],m=peca6(S,COLETA[tipo][0],px,y-.05,pz,a,pertoMat);m.scale.setScalar(2.1);limpa(px,pz);nos.push({x:px,z:pz,y,tipo,m,luz:brilho(BRILHO_DE[tipo]),volta:0})}}
 const DO_BIOMA=[['flor','cogumelo'],['cogumelo','flor'],['minerio','flor'],['minerio'],['cogumelo','flor'],['minerio']];
 MAPA.forEach((l,i)=>semeia(l.x,l.z,DO_BIOMA[l.b],5,Math.min(34,l.raio*.8),i*1.7));
+const talo=new T.MeshLambertMaterial({color:0x5a3a1e}),folha=new T.MeshLambertMaterial({color:0x4f9a3a,side:T.DoubleSide});
+for(const a of macasChao){a.m.scale.set(1.35,1.25,1.35);const c=new T.Mesh(new T.CylinderGeometry(.025,.035,.2,5),talo);c.position.y=.32;c.rotation.z=.25;const f=new T.Mesh(new T.CircleGeometry(.12,8),folha);f.scale.y=.5;f.position.set(.11,.34,0);f.rotation.z=.6;a.m.add(c,f);a.m.position.y=.42;limpa(a.x,a.z);a.luz=brilho(0xff5a4a)}
 // ---------- postos: acampamentos e santuários de cada bioma ----------
 const fogueiras=[],rochas=[],santuarios=[],grupos=[];
 const solido=(x,z,hw,hd,a,top)=>solidos.push({x,z,hw,hd,a,top});
@@ -122,7 +131,9 @@ g.addScaledVector(s.v,dt);s.g.rotation.set(-Math.atan2(s.v.y,Math.hypot(s.v.x,s.
 for(const f of foes){if(f.hp<=0)continue;const q=f.m.position;if(Math.hypot(g.x-q.x,g.z-q.z)<1.1+f.tipo.escala*(f.nome==='colosso'||f.nome==='ancia'?1.8:.5)&&g.y>q.y-.5&&g.y<q.y+f.tipo.alt*f.tipo.escala+.8){hurt(f,2+lv('forca'),1.2);s.t=0;break}}
 if(s.t<=0||g.y<H(g.x,g.z))s.g.visible=false}
 for(const s of bombas){if(!s.g.visible)continue;const g=s.g.position;s.t-=dt;s.v.y-=22*dt;g.addScaledVector(s.v,dt);const chao_=Math.max(H(g.x,g.z),-.8)+.34;if(g.y<chao_){g.y=chao_;s.v.y=Math.abs(s.v.y)*.3;s.v.x*=.5;s.v.z*=.5}s.g.rotation.x+=dt*7;s.g.scale.setScalar(s.t<.5&&Math.sin(s.t*40)>0?1.3:1);if(s.t<=0){s.g.visible=false;explode(g.clone())}}
-for(const n of nos){const d=Math.hypot(p.x-n.x,p.z-n.z);if(n.volta>0){n.volta-=dt;n.m.visible=false;continue}n.m.visible=d<110;if(d<1.9&&Math.abs(p.y-n.y)<2.5){ganha(n.tipo,1);n.volta=150;n.m.visible=false;faisca(n.x,n.y+.6,n.z,8,0xffd98a);toast(`Colhido: ${COLETA[n.tipo][1]} (${inv[n.tipo]})`)}}
+for(const v of voos){if(!v.s.visible)continue;v.t+=dt*3;const k=Math.min(1,v.t);v.s.position.set(v.de.x+(p.x-v.de.x)*k,v.de.y+(p.y+2.2-v.de.y)*k+Math.sin(k*3.14)*1.6,v.de.z+(p.z-v.de.z)*k);v.s.scale.setScalar(1.2-k*.7);if(k>=1)v.s.visible=false}
+for(const n of nos){const d=Math.hypot(p.x-n.x,p.z-n.z);if(n.volta>0){n.volta-=dt;n.m.visible=n.luz.visible=false;continue}n.m.visible=n.luz.visible=d<130;if(d<130){const k=Math.sin(time*3+n.x);n.luz.position.set(n.x,n.y+1.25+k*.18,n.z);n.luz.scale.setScalar(.8+k*.18)}if(d<1.9&&Math.abs(p.y-n.y)<2.5){ganha(n.tipo,1);n.volta=150;n.m.visible=n.luz.visible=false;voa(n.x,n.y+1,n.z,BRILHO_DE[n.tipo]);sfx(n.tipo==='minerio'?880:660,.09,'sine');faisca(n.x,n.y+.6,n.z,8,0xffd98a);toast(`Colhido: ${COLETA[n.tipo][1]} (${inv[n.tipo]})`)}}
+for(const a of macasChao){const v=a.m.visible&&Math.hypot(p.x-a.x,p.z-a.z)<130;a.luz.visible=v;if(v)a.luz.position.set(a.x,H(a.x,a.z)+1.3+Math.sin(time*3+a.z)*.18,a.z)}
 for(const r of rochas)r.m.visible=!abertos.has(r.id);
 for(const g of grupos)g.g.visible=Math.hypot(p.x-g.p.x,p.z-g.p.z)<[330,480,640][opt.detail];
 for(const g of grupos)if(!abertos.has('p'+g.p.id)&&Math.hypot(p.x-g.p.x,p.z-g.p.z)<28){abertos.add('p'+g.p.id);cartaz(g.p.nome,g.p.k?'SANTUÁRIO DESCOBERTO':'ACAMPAMENTO DESCOBERTO')}
