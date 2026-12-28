@@ -1,7 +1,15 @@
 const mem={};const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const opt=Object.assign({music:2,sfx:3,amb:2,detail:1,sens:2,fx:1},store.get('fb-opt'));
 let AC,slot=1,kills=0,time=0,shot=null,mode='title',rad=6,auto=0,note=0;
-function beep(f,d,v,type='triangle'){if(!AC||!v)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v*.04,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+// todo som entra e sai suave (sem estalo); ondas ásperas passam por um filtro
+function beep(f,d,v,type='triangle'){if(!AC||!v||AC.state!=='running')return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.04,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+d+.015);g.gain.linearRampToValueAtTime(0,t+d+.035);
+let fim=g;if(type==='square'||type==='sawtooth'){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.max(500,f*3);g.connect(lp);fim=lp}o.connect(g);fim.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+// passo: um chiado curto e abafado no lugar do bip
+let chiado_=null;
+function passoSom(){if(!AC||!opt.sfx||AC.state!=='running')return;if(!chiado_){chiado_=AC.createBuffer(1,Math.floor(AC.sampleRate*.12),AC.sampleRate);const a=chiado_.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+const t=AC.currentTime,s=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain();s.buffer=chiado_;s.playbackRate.value=.85+Math.random()*.3;lp.type='lowpass';lp.frequency.value=380+Math.random()*160;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(opt.sfx*.03,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+.1);s.connect(lp);lp.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+.11)}
 const sfx=(f,d,t)=>beep(f,d,opt.sfx,t);
 function audio(){try{if(!AC){AC=new AudioContext();setInterval(()=>{const n=[220,261.6,293.7,329.6,392,440];beep(n[(note*3+(note>>2))%6],1.6,opt.music*.6,'sine');if(note++%8===0)beep(110,4,opt.music*.7,'sine')},520)}AC.resume()}catch(e){}}
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);

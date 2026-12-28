@@ -21,7 +21,7 @@ arms.forEach((a,i)=>{if(pose)return;const hitting=i&&swing>0;ease(a,hitting?(t<.
 const hold=-(arms[1].rotation.x+arms[1].userData.knee.rotation.x+rig.rotation.x);
 ease(staff,swing>0?(t<.3?-.3:t<.6?2:1.2):air_?hold+1.2:hold+.1+r_*.7,swing>0?30:18);
 ease(rig,swing>0?(t<.3?-.45:t<.7?.45:0):sw*.12,22,'y');
-if(!air_&&mv>.8&&(before<.5)!==(walk<.5)){if(r_>.5)puff(p,2);sfx(90,.05,'sine')}
+if(!air_&&mv>.8&&(before<.5)!==(walk<.5)){if(r_>.5)puff(p,2);passoSom()}
 if(wasAir&&!air_){squash=.25;puff(p,6)}if(!wasAir&&air_)squash=-.18;wasAir=air_;squash*=Math.exp(-9*dt);
 P.scale.set(1+squash*.6,1-squash,1+squash*.6);hero.value.copy(p);
 for(const m of puffs){if(!m.visible)continue;const u=m.userData;u.t+=dt*2.2;m.scale.setScalar(.6+u.t*1.6);m.position.y+=dt;m.material.opacity=.7*(1-u.t);if(u.t>=1)m.visible=false}

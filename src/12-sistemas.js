@@ -9,7 +9,10 @@ if(!tired&&!gliding){const list=beacons.map(b=>[b.x,b.z,2.7,b.y+12.6]).concat(es
 for(const t of list){const ex=t[0]-p.x,ez=t[1]-p.z,d=Math.hypot(ex,ez);if(d<t[2]+.8&&p.y<t[3]-1&&(ex*dx+ez*dz)/(d*len||1)>.85){if((grab+=dt)>.22){climb=t;grab=0;p.y+=.3;return true}return false}}grab=0}
 const sl=H(p.x+dx/len,p.z+dz/len)-H(p.x,p.z);if(sl>.85&&p.y<H(p.x,p.z)+.5){cph+=dt*9;if(tired){p.x-=dx*5*dt;p.z-=dz*5*dt}else{st-=12*dt;p.x+=dx*2.8*dt;p.z+=dz*2.8*dt}p.y=H(p.x,p.z);vy=0;P.rotation.y=Math.atan2(dx,dz);return true}
 return false}
-const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;toastT=3;sfx(660,.6,'sine')};
+// só recompensas tocam o sininho; avisos comuns aparecem calados
+const PREMIO_=/^(Maçã|Missão concluída|Semente|Cristal aceso|Braseiro aceso|Sentinela)/;let sino_='',sinoT_=0;
+const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;toastT=3;const agora=performance.now();
+if(PREMIO_.test(t)&&(t!==sino_||agora-sinoT_>8000)){sino_=t;sinoT_=agora;sfx(523,.3,'sine');setTimeout(()=>sfx(784,.45,'sine'),90)}};
 const mark=new T.Mesh(new T.ConeGeometry(.6,1.2,4),new T.MeshBasicMaterial({color:0xffd23f}));mark.rotation.x=Math.PI;mark.visible=false;S.add(mark);
 const baus=MAPA.map(l=>{const g=new T.Group(),x=l.x+9,z=l.z+9;g.position.set(x,H(x,z),z);S.add(g);peca5(g,'bauBase');const lid=peca5(g,'bauTampa',0,1.05,-.7);lid.userData.fica=true;return{x,z,lid,g}});
 const MISSOES=[['Acenda os cinco faróis',()=>beacons.filter(b=>b.lit).length,5,50],['Descubra 6 lugares',()=>found.size,6,15],['Vença 10 sentinelas',()=>kills,10,20],['Abra 5 baús',()=>chests.size,5,20],['Explore os 18 lugares',()=>found.size,18,60],['Consiga o gancho na Árvore-Mãe',()=>mata.g,1,20],['Encontre a Lanterna dos Sussurros',()=>brejo.l,1,20],['Vença a Senhora do Lodo',()=>brejo.b,1,60],['Vença o Guardião das Raízes',()=>mata.b,1,50]];
