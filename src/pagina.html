@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Faróis de Brasa</title>
+<meta name="claude:search" content="Jogo 3D de ação e aventura em uma ilha aberta. Explore, derrote sentinelas de pedra, acenda cinco faróis e plane entre eles. Funciona com toque, teclado e mouse ou controle.">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2b4a;color:#fff4dc;font-family:'Alegreya Sans',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{display:block}
+#hud{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));text-shadow:0 1px 3px #000;font-weight:800;font-size:17px}
+.bar{width:170px;height:8px;background:#0007;margin-top:6px}.bar i{display:block;height:100%;background:#e5533d}#st i{background:#ffd166}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#14203acc}
+h1{font:600 52px 'Grenze Gotisch',serif;margin:0 0 8px}
+p{max-width:34em;line-height:1.5;margin:6px 0}
+button{font:800 18px 'Alegreya Sans',sans-serif;border:0;background:#ffb347;color:#2a1a10;padding:13px 30px;border-radius:4px;margin-top:14px}
+.tb{position:fixed;width:68px;height:68px;border-radius:50%;padding:0;margin:0;background:#fff3;color:#fff;border:2px solid #fff8;font-size:14px;display:none;touch-action:none}
+#atk{right:22px;bottom:calc(30px + env(safe-area-inset-bottom,0px))}#dg{right:22px;bottom:calc(140px + env(safe-area-inset-bottom,0px))}#jmp{right:104px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#msg{background:linear-gradient(90deg,#101a33ee,#101a3355);align-items:flex-start;padding:24px 8vw;text-align:left;overflow:auto;justify-content:safe center}
+#btns{display:flex;flex-direction:column;gap:8px;min-width:240px}#btns button{margin:0;text-align:left}button:focus-visible{outline:3px solid #fff}
+#cap{position:fixed;left:0;right:0;bottom:0;padding:26px 20px calc(30px + env(safe-area-inset-bottom,0px));background:#000c;text-align:center;font-size:20px;display:none}
+#pz{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top,0px));margin:0;padding:8px 14px;font-size:14px;display:none}
+#wheel{position:fixed;width:58px;height:58px;transform:rotate(-90deg);pointer-events:none;opacity:0;transition:opacity .3s}#wheel circle{fill:none;stroke-width:7}#arc{stroke:#6ee04a}
+#hearts{font-size:24px;color:#ff4d5e;letter-spacing:2px}#obj{font-size:14px;max-width:62vw}#quest{margin-top:6px;font-size:13px;color:#ffe08a;border-left:3px solid #e8b04a;padding-left:8px;max-width:60vw}
+#toast{position:fixed;left:0;right:0;top:22%;text-align:center;font:600 28px 'Grenze Gotisch',serif;text-shadow:0 2px 6px #000;pointer-events:none;transition:opacity .4s;opacity:0}
+h1{color:#ffd98a;border-bottom:1px solid #e8b04a88;padding-bottom:6px}
+#btns button{background:#0e1a30cc;color:#fff4dc;border:1px solid #e8b04a66;border-left:4px solid #e8b04a;min-width:270px}#btns button:hover,#btns button:focus{background:#e8b04a;color:#2a1a10}
+.tb{background:#0e1a3099;border-color:#e8b04acc;font-weight:800;box-shadow:0 3px 10px #0006}.tb:active{background:#e8b04a;transform:scale(.92)}#atk{width:82px;height:82px}
+#lk{right:112px;bottom:calc(170px + env(safe-area-inset-bottom,0px))}#eat{right:22px;bottom:calc(236px + env(safe-area-inset-bottom,0px))}
+#bg{position:fixed;right:84px;top:calc(10px + env(safe-area-inset-top,0px));margin:0;padding:8px 14px;font-size:14px;display:none}
+#msg{z-index:20;background:linear-gradient(100deg,#0b1228f2,#1b2547aa 55%,#3a1f3044);overflow:hidden;padding:0}
+#card{position:relative;max-height:100%;overflow:auto;box-sizing:border-box;padding:18px 7vw;width:min(520px,100%)}
+#msg.painel #card{margin:0 4vw;padding:16px 22px;background:#101a33e6;border:2px solid #e8b04a;border-radius:6px;box-shadow:0 0 0 5px #101a33,0 0 0 6px #e8b04a66,0 18px 50px #000a;max-height:92%}
+#msg h1{font-size:clamp(30px,9vh,46px);margin:0 0 6px;text-shadow:0 0 18px #ff9a3c88}#msg.titulo h1{font-size:clamp(44px,15vh,78px);line-height:1;border:0;animation:brilho 2.4s ease-in-out infinite alternate}
+#msg p{margin:4px 0 10px;font-size:15px}
+#stats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#stats span{border:1px solid #e8b04a88;border-radius:20px;padding:3px 10px;font-size:13px;background:#0006}
+#btns{gap:7px;min-width:0}#btns button{min-width:0;width:100%;max-width:340px;padding:10px 14px;transition:transform .15s,background .15s;animation:entra .35s both}#btns button:hover,#btns button:focus-visible{transform:translateX(10px)}
+#btns button[data-i]::before{content:attr(data-i);display:inline-block;width:28px}
+#fx,#fx u,#fx i{position:absolute;pointer-events:none}#fx{inset:0}
+#fx u{right:-30vmax;top:-30vmax;width:90vmax;height:90vmax;border-radius:50%;background:conic-gradient(#ffd98a33,#ffd98a00 40deg,#ffd98a00 180deg,#ffd98a22 200deg,#ffd98a00 240deg,#ffd98a00);animation:gira 14s linear infinite}
+#fx i{bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff7a20;animation:sobe linear infinite}
+@keyframes sobe{to{transform:translate(40px,-110vh) scale(.3);opacity:0}}@keyframes gira{to{transform:rotate(360deg)}}@keyframes brilho{to{text-shadow:0 0 34px #ffb347}}@keyframes entra{from{opacity:0;translate:-24px 0}}
+@media(prefers-reduced-motion:reduce){#fx,#msg *{animation:none!important}}
+.tb{display:none;font-size:11px;line-height:1.1;padding:0}.tb big{display:block;font-size:24px}
+@media(pointer:coarse){body.jogando .tb{display:block}}
+#atk,#jmp,#dg,#lk,#eat{right:auto;bottom:auto;position:fixed}
+#atk{right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:84px;height:84px}
+#jmp{right:calc(120px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:70px;height:70px}
+#dg{right:calc(114px + env(safe-area-inset-right,0px));bottom:calc(108px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
+#lk{right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(128px + env(safe-area-inset-bottom,0px));width:56px;height:56px}
+#eat{right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(194px + env(safe-area-inset-bottom,0px));width:56px;height:56px}
+#hud{left:calc(14px + env(safe-area-inset-left,0px))}#obj,#quest{max-width:min(44vw,360px)}#obj{background:#0005;border-radius:4px;padding:3px 8px;margin-top:2px}
+#pz,#bg{background:#101a33cc;color:#fff4dc;border:1px solid #e8b04a;border-radius:20px}#bg{right:110px}
+#joy{display:none;position:fixed;width:110px;height:110px;margin:-55px;border:2px solid #fff6;border-radius:50%;background:#fff1;pointer-events:none}#joy b{position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:#e8b04acc}
+#msg.painel #card{width:min(640px,100%);padding:12px 20px}#msg.painel h1{font-size:30px}#msg.painel #btns button{max-width:none;padding:9px 12px;font-size:16px}
+@media(orientation:landscape){#msg.painel #btns{display:grid;grid-template-columns:1fr 1fr}}
+body:not(.jogando) #toast{display:none}
+body.jogando #gan,#gan{display:none;position:fixed;right:calc(196px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:70px;height:70px;border-color:#8fd8ff;background:#0e2a44cc}
+@media(pointer:coarse){body.jogando #gan.tem{display:block}}
+body:not(.jogando) #chefe{display:none!important}
+#dano{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:inset 0 0 90px 30px #d0202a}
+#chefe{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(92px + env(safe-area-inset-top,0px));width:min(420px,62vw);text-align:center;pointer-events:none;font:600 20px 'Grenze Gotisch',serif;text-shadow:0 2px 5px #000}
+#chefe div{height:12px;background:#000a;border:2px solid #e8b04a;border-radius:8px;overflow:hidden}#chefe i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5ab8ff,#c8ecff);transition:width .2s}
+#talk{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));margin:0;border-radius:24px;border:2px solid #e8b04a;background:#101a33e6;color:#fff4dc;z-index:5}
+#dlg{display:none;position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(620px,92vw);box-sizing:border-box;padding:14px 18px 10px;background:#101a33f2;border:2px solid #e8b04a;border-radius:8px;box-shadow:0 10px 30px #000a;font-size:18px;line-height:1.4}
+#dlg b{display:block;color:#ffd98a;font:600 24px 'Grenze Gotisch',serif}#dlg small{display:block;text-align:right;opacity:.6;font-size:12px;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="hud"><div id="hearts"></div><div id="obj"></div><div id="quest"></div></div><svg id="wheel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" pathLength="100" stroke="#0008"/><circle id="arc" cx="20" cy="20" r="15" pathLength="100"/></svg><div id="toast"></div><button class="tb" id="lk"><big>◎</big>Mira</button><button class="tb" id="eat">Maçã</button><button class="tb" id="gan"><big>⚓</big>Gancho</button><button id="bg">Bolsa</button>
+<button class="tb" id="atk"><big>⚔</big>Golpe</button><button class="tb" id="jmp"><big>⤒</big>Pulo</button><button class="tb" id="dg"><big>💨</big>Esquiva</button>
+<div id="msg"><div id="fx"><u></u><i style="left:0%;animation-delay:-0s;animation-duration:7s"></i><i style="left:53%;animation-delay:-7s;animation-duration:8s"></i><i style="left:6%;animation-delay:-3s;animation-duration:9s"></i><i style="left:59%;animation-delay:-10s;animation-duration:10s"></i><i style="left:12%;animation-delay:-6s;animation-duration:11s"></i><i style="left:65%;animation-delay:-2s;animation-duration:7s"></i><i style="left:18%;animation-delay:-9s;animation-duration:8s"></i><i style="left:71%;animation-delay:-5s;animation-duration:9s"></i><i style="left:24%;animation-delay:-1s;animation-duration:10s"></i><i style="left:77%;animation-delay:-8s;animation-duration:11s"></i><i style="left:30%;animation-delay:-4s;animation-duration:7s"></i><i style="left:83%;animation-delay:-0s;animation-duration:8s"></i><i style="left:36%;animation-delay:-7s;animation-duration:9s"></i><i style="left:89%;animation-delay:-3s;animation-duration:10s"></i><i style="left:42%;animation-delay:-10s;animation-duration:11s"></i><i style="left:95%;animation-delay:-6s;animation-duration:7s"></i><i style="left:48%;animation-delay:-2s;animation-duration:8s"></i><i style="left:1%;animation-delay:-9s;animation-duration:9s"></i><i style="left:54%;animation-delay:-5s;animation-duration:10s"></i><i style="left:7%;animation-delay:-1s;animation-duration:11s"></i><i style="left:60%;animation-delay:-8s;animation-duration:7s"></i><i style="left:13%;animation-delay:-4s;animation-duration:8s"></i></div><div id="card"><h1 id="ttl"></h1><p id="txt"></p><div id="stats"></div><div id="btns"></div></div></div><div id="cap"></div><button id="talk">Falar</button><div id="dano"></div><div id="chefe"><span>Sentinela Anciã</span><div><i></i></div></div><div id="dlg"><b></b><span></span><small>toque para continuar ▶</small></div><button id="pz">II Pausa</button><div id="joy"><b></b></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/*JOGO*/</script>
+</body>
+</html>

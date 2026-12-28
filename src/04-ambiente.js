@@ -1,0 +1,22 @@
+// grama com vento, partículas do bioma
+const gm=sway(toon({vertexColors:true,side:T.DoubleSide}),'max(position.y,0.)*.22',true);
+const grass=new T.InstancedMesh(tree([[new T.ConeGeometry(.09,1,3,1,true),0,.5,0xffffff],[new T.ConeGeometry(.08,.75,3,1,true),.25,.35,0xdddddd],[new T.ConeGeometry(.08,.6,3,1,true),-.22,.3,0xcccccc]]),gm,14000),go=new T.Object3D(),gc=new T.Color();grass.frustumCulled=false;grass.receiveShadow=true;S.add(grass);
+const flowers=new T.InstancedMesh(tree([[cy(.02,.03,.5),0,.25,0x6a9a40],[orb(.13),0,.55,0xffffff],[orb(.06),0,.66,0xffdd44]]),gm,900);flowers.frustumCulled=false;S.add(flowers);
+const puffs=[...Array(20)].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:0xfff2d8,transparent:true,depthWrite:false}));m.visible=false;m.userData.t=1;S.add(m);return m});
+let pn=0,step_=0,wasAir=false,squash=0;
+function puff(p,k){for(let i=0;i<k;i++){const m=puffs[pn++%20];m.position.set(p.x+(Math.random()-.5),p.y+.2,p.z+(Math.random()-.5));m.userData.t=0;m.visible=true}}
+const flies=[...Array(10)].map((_,i)=>{const g=new T.Group();for(const d of[-1,1]){const w=new T.Mesh(new T.CircleGeometry(.17,8),new T.MeshBasicMaterial({color:i%2?0xffe066:0x9fe0ff,side:T.DoubleSide}));w.position.x=d*.15;w.rotation.x=-1.57;g.add(w)}S.add(g);return g});
+let gx=1e9,gz=1e9;const cells=new Map();
+function sow(p){const step=[0,1.2,.85][opt.detail];if(!step){grass.count=flowers.count=0;return}if(Math.hypot(p.x-gx,p.z-gz)<3)return;gx=p.x;gz=p.z;let n=0,fn=0;const R0=43;if(cells.size>60000)cells.clear();
+for(let i=Math.floor((gx-R0)/step);i*step<gx+R0;i++)for(let j=Math.floor((gz-R0)/step);j*step<gz+R0&&n<14000;j++){const x=(i+hash(i,j))*step,z=(j+hash(j,i))*step;if(Math.hypot(x-gx,z-gz)>R0)continue;const key=step+','+i+','+j;let cell=cells.get(key);if(!cell)cells.set(key,cell=[biome(x,z),H(x,z)]);const bm=cell[0],y=cell[1];if(trilha(x,z)||(lugar(x,z)&&(lugar(x,z).b>1||terra(x,z)))||y<1.5||y>60||((bm===2||bm===5)&&hash(i,j+7)<.93))continue;
+go.position.set(x,y,z);go.rotation.y=i+j;go.scale.setScalar(.6+noise(x/7,z/7)*.9);go.updateMatrix();grass.setMatrixAt(n,go.matrix);if(fn<900&&(bm<2||bm===3)&&hash(i+3,j)<(bm?.02:.05)){go.scale.setScalar(.8+hash(i,j));go.updateMatrix();flowers.setMatrixAt(fn,go.matrix);gc.setHex([0xffffff,0xff7a9a,0xffd23f,0x8fb8ff][Math.floor(hash(j+1,i)*4)]);flowers.setColorAt(fn++,gc)}gc.setHex([0x9ccc55,0x4f8a3c,0xc9a050,0xdfe8ee,0x7a8a45,0x6a4a40][bm]);grass.setColorAt(n++,gc)}
+grass.count=n;flowers.count=fn;flowers.instanceMatrix.needsUpdate=true;if(flowers.instanceColor)flowers.instanceColor.needsUpdate=true;grass.instanceMatrix.needsUpdate=true;if(grass.instanceColor)grass.instanceColor.needsUpdate=true}
+const dust=new Float32Array(600),dg=new T.BufferGeometry(),da=new T.BufferAttribute(dust,3);dg.setAttribute('position',da);
+for(let i=0;i<600;i++)dust[i]=(hash(i,9)-.5)*60;
+const bola=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,2,16,16,15);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,32,32);return new T.CanvasTexture(c)})();
+const dm=new T.PointsMaterial({size:.4,map:bola,transparent:true,depthWrite:false,opacity:.9}),motes=new T.Points(dg,dm);motes.frustumCulled=false;S.add(motes);
+const tone=new T.Color();
+function ambient(p,dt){const bm=biome(p.x,p.z);wind.value+=dt;sow(p);tone.setHex(BIO[bm][3]);S.fog.color.lerp(tone,dt);S.background.lerp(tone,dt);horizon.value.lerp(tone,dt);dm.color.setHex(BIO[bm][4]);
+const fall=bm===3?-6:bm===5?4:0;for(let i=0;i<600;i+=3){dust[i]+=(bm===2?14:1)*dt;dust[i+1]+=(fall+Math.sin(wind.value+i)*.6)*dt;if(dust[i]>30)dust[i]-=60;if(dust[i+1]>18)dust[i+1]-=20;if(dust[i+1]<-2)dust[i+1]+=20}
+da.needsUpdate=true;motes.position.copy(p);soundscape(bm,p,dt)}
+const sea=new T.Mesh(new T.PlaneGeometry(2000,2000),new T.MeshPhongMaterial({color:0x2f7f95,transparent:true,opacity:.85,shininess:90,specular:0xffc890}));sea.rotation.x=-Math.PI/2;S.add(sea);

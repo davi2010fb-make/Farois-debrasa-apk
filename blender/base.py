@@ -1,0 +1,142 @@
+# utilidades de modelagem no Blender; coordenadas do jogo (y para cima, z para a frente)
+import bpy,bmesh,math,random,base64,struct,json
+from mathutils import Vector,Matrix,noise
+from mathutils.bvhtree import BVHTree
+random.seed(7)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+def rgb(h): return ((h>>16&255)/255,(h>>8&255)/255,(h&255)/255)
+def malha(verts,faces,sub=0,solid=0):
+    me=bpy.data.meshes.new('m');me.from_pydata([tuple(v) for v in verts],[],faces);me.update()
+    ob=bpy.data.objects.new('o',me);bpy.context.collection.objects.link(ob)
+    if solid:
+        m=ob.modifiers.new('s','SOLIDIFY');m.thickness=solid;m.offset=0
+    if sub:
+        m=ob.modifiers.new('d','SUBSURF');m.levels=sub
+    if len(faces)*(4**sub)>110:
+        m=ob.modifiers.new('r','DECIMATE');m.ratio=.5
+    dg=bpy.context.evaluated_depsgraph_get();ev=ob.evaluated_get(dg);r=ev.to_mesh()
+    r.calc_loop_triangles()
+    V=[Vector(v.co) for v in r.vertices];F=[tuple(t.vertices) for t in r.loop_triangles]
+    ev.to_mesh_clear();bpy.data.objects.remove(ob);return V,F
+class Parte:
+    def __init__(s): s.V=[];s.F=[];s.C=[]
+    def junta(s,vf,cor,m=None):
+        V,F=vf;n=len(s.V)
+        for v in V:
+            c=cor(v) if callable(cor) else cor
+            s.V.append(m@v if m else v);s.C.append(rgb(c))
+        s.F+=[tuple(i+n for i in f) for f in F];return s
+def anel(y,rx,rz,z=0,x=0,n=12,amp=0,k=0):
+    return [Vector((x+math.sin(a)*rx*(1+amp*math.sin(a*k)),y,z+math.cos(a)*rz*(1+amp*math.sin(a*k)))) for a in [i*math.tau/n for i in range(n)]]
+def loft(aneis,tampa=True,sub=1,solid=0,aberto=False):
+    n=len(aneis[0]);V=[v for a in aneis for v in a];F=[]
+    for j in range(len(aneis)-1):
+        for i in range(n if not aberto else n-1):
+            a=j*n+i;b=j*n+(i+1)%n;F.append((a,b,b+n,a+n))
+    if tampa:
+        F.append(tuple(range(n))[::-1]);F.append(tuple(range((len(aneis)-1)*n,len(aneis)*n)))
+    return malha(V,F,sub,solid)
+def elips(c,r,n=12,m=8,sub=0):
+    a=[anel(c[1]-r[1]*math.cos(math.pi*j/m),r[0]*math.sin(math.pi*j/m),r[2]*math.sin(math.pi*j/m),c[2],c[0],n) for j in range(1,m)]
+    return loft(a,True,sub)
+def tubo(pts,raios,n=8,achata=1,sub=0):
+    a=[];P=[Vector(p) for p in pts]
+    for i,p in enumerate(P):
+        t=(P[min(i+1,len(P)-1)]-P[max(i-1,0)]).normalized()
+        u=t.orthogonal().normalized();v=t.cross(u)
+        if a:  # evita torção
+            u=(ant-t*ant.dot(t)).normalized();v=t.cross(u)
+        ant=u
+        a.append([p+(u*math.cos(k*math.tau/n)+v*math.sin(k*math.tau/n)*achata)*raios[i] for k in range(n)])
+    return loft(a,True,sub)
+def toro(c,R,r,n=24,m=6,sz=1,eixo='y'):
+    V=[];F=[]
+    for i in range(n):
+        a=i*math.tau/n
+        for j in range(m):
+            b=j*math.tau/m;q=R+r*math.cos(b)
+            p=(math.sin(a)*q,r*math.sin(b),math.cos(a)*q*sz)
+            if eixo=='z': p=(p[0],p[2],p[1])
+            V.append(Vector(c)+Vector(p))
+    for i in range(n):
+        for j in range(m):
+            a=i*m+j;b=((i+1)%n)*m+j;d=i*m+(j+1)%m;e=((i+1)%n)*m+(j+1)%m;F.append((a,b,e,d))
+    return malha(V,F)
+def normais(P):
+    N=[Vector() for _ in P.V]
+    for f in P.F:
+        a,b,c=(P.V[i] for i in f);q=(b-a).cross(c-a)
+        for i in f: N[i]+=q
+    return [n.normalized() for n in N]
+def oclusao(partes,offs,raio=.35,forca=.55,amostras=28):
+    """escurece os cantos: lança raios contra o personagem inteiro na pose de repouso"""
+    V=[];F=[]
+    for k,P in partes.items():
+        for o in offs.get(k,[]):
+            n=len(V);V+=[v+Vector(o) for v in P.V];F+=[tuple(i+n for i in f) for f in P.F]
+    bvh=BVHTree.FromPolygons(V,F)
+    dirs=[]
+    for i in range(amostras*2):
+        z=1-2*(i+.5)/(amostras*2);a=i*2.39996;r=math.sqrt(1-z*z);dirs.append(Vector((r*math.cos(a),r*math.sin(a),z)))
+    for k,P in partes.items():
+        o=Vector(offs.get(k,[(0,0,0)])[0]);N=normais(P)
+        for i,v in enumerate(P.V):
+            n=N[i];p=v+o+n*.008;hit=tot=0
+            for d in dirs:
+                w=d.dot(n)
+                if w<=.15: continue
+                tot+=w;h=bvh.ray_cast(p,d,raio)
+                if h[0] is not None: hit+=w*(1-h[3]/raio*.5)
+            a=1-forca*(hit/tot if tot else 0)
+            g=1+noise.noise(v*23)*.07   # leve variação de tecido e couro
+            P.C[i]=tuple(min(1,c*a*g) for c in P.C[i])
+def exporta(partes,nome,arq,esc=4096):
+    out={};tot=0
+    for k,P in partes.items():
+        N=normais(P);tot+=len(P.F);assert len(P.V)<65536,k
+        b=lambda fmt,l: base64.b64encode(struct.pack('<%d%s'%(len(l),fmt),*l)).decode()
+        out[k]=[b('h',[round(c*esc) for v in P.V for c in v]),b('b',[round(c*127) for n in N for c in n]),
+                b('B',[round(c*255) for col in P.C for c in col]),b('H',[i for f in P.F for i in f])]
+    open(arq,'w').write(f'const {nome}={json.dumps(out,separators=(",",":"))};\n')
+    print(nome,'triângulos:',tot,{k:len(P.F) for k,P in partes.items()})
+# --- construções ---
+def gira(p,a):  # em torno de y
+    c,s=math.cos(a),math.sin(a);return Vector((p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c))
+def caixa(c,t,ry=0,rz=0,rx=0,passo=9,fino=0):
+    """caixa com arestas vivas; passo = tamanho máximo de cada quadrado; fino = quanto o topo estreita"""
+    V=[];F=[];M=Matrix.Rotation(ry,3,'Y')@Matrix.Rotation(rz,3,'Z')@Matrix.Rotation(rx,3,'X')
+    for e in range(3):
+        for s in(-1,1):
+            u,v=(e+1)%3,(e+2)%3;nu=max(1,math.ceil(t[u]/passo));nv=max(1,math.ceil(t[v]/passo));b=len(V)
+            for i in range(nu+1):
+                for j in range(nv+1):
+                    p=[0,0,0];p[e]=s*t[e]/2;p[u]=(i/nu-.5)*t[u];p[v]=(j/nv-.5)*t[v]
+                    k=1-fino*(p[1]/t[1]+.5);p[0]*=k;p[2]*=k
+                    V.append(M@Vector(p)+Vector(c))
+            for i in range(nu):
+                for j in range(nv):
+                    a=b+i*(nv+1)+j;q=(a,a+nv+1,a+nv+2,a+1);q=q if s>0 else q[::-1];F+=[(q[0],q[1],q[2]),(q[0],q[2],q[3])]
+    return V,F
+def pedra(c,r,seed=0,n=7,m=5):
+    V,F=elips((0,0,0),r,n,m)
+    return [Vector((v.x,v.y,v.z))*(1+.28*noise.noise(v*(1.3/max(r))+Vector((seed*3.1,seed,0))))+Vector(c) for v in V],F
+def folhagem(c,r,seed,sub=2):
+    bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1)
+    V=[];
+    for v in bm.verts:
+        d=v.co.normalized();k=1+.34*noise.noise(d*2.3+Vector((seed*5.7,seed,1)))+.13*noise.noise(d*6+Vector((seed,2,3)))
+        V.append(Vector((d.x*r[0]*k,d.y*r[1]*k,d.z*r[2]*k))+Vector(c))
+    F=[tuple(v.index for v in f.verts) for f in bm.faces];bm.free();return V,F
+def telha(P,p0,u,v,larg,alt,nx,ny,cores,seed=0):
+    """fileiras de telhas sobre um plano: p0 canto de baixo, u direção da beirada, v subida"""
+    u=Vector(u).normalized();v=Vector(v).normalized();n=v.cross(u).normalized()
+    if n.y<0: n=-n
+    R=random.Random(seed);tw=larg/nx;th=alt/ny
+    for j in range(ny):
+        for i in range(-1 if j%2 else 0,nx):
+            a=i*tw+(tw/2 if j%2 else 0);b=a+tw*.97;a=max(0,a);b=min(larg,b)
+            if b-a<tw*.2: continue
+            y0=j*th-.06*th+R.uniform(-.05,.05)*th;y1=(j+1)*th+th*.12;e=.16+R.uniform(0,.05);m=(a+b)/2
+            o=lambda s,t,h: Vector(p0)+u*s+v*t+n*h
+            VV=[o(a,y0+.1*th,e),o(m,y0,e*1.15),o(b,y0+.1*th,e),o(a,y1,.02),o(b,y1,.02),o(a,y0+.1*th,0),o(m,y0,0),o(b,y0+.1*th,0)]
+            P.junta((VV,[(0,1,3),(1,4,3),(1,2,4),(5,6,0),(6,1,0),(6,7,1),(7,2,1)]),R.choice(cores))
